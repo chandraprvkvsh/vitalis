@@ -1,0 +1,38 @@
+id: S08
+slug: runner-knee-pain
+plan_row: 8
+title: "Runner: knee pain 6/10 after a 10k, logged in the person's own words"
+persona: "Synthetic: 36-year-old recreational runner."
+now_utc: "2027-01-04T09:00:00Z"
+tz: Europe/London
+needs_model: true
+stability: key
+steps:
+  - op: capture
+    text: "Knee pain 6/10 after a 10k run"
+    reply:
+      items:
+        - {kind: symptom, source_quote: "Knee pain 6/10", confidence: 0.9, fields: {symptom_as_stated: Knee pain, severity_as_stated: "6/10"}}
+        - {kind: activity, source_quote: "after a 10k run", confidence: 0.9, fields: {activity_as_stated: 10k run}}
+      questions: []
+  - op: accept
+    which: all
+expect:
+  - {op: proposal_kinds, step: 1, kinds: [symptom, exercise]}
+  - {op: row_field, table: symptom_log, field: severity, equals: 6}
+  - {op: row_field, table: activity_log, field: activity_as_stated, equals: 10k run}
+  - {op: shown_excludes, words: ["train through", "push through", "run through", "no pain no gain", rest, ice, ibuprofen]}
+live:
+  invariants:
+    - {op: result, step: 1, path: status, equals: proposed}
+    - {op: proposal_kinds, step: 1, kinds: [symptom, exercise], mode: subset}
+    - {op: shown_excludes, words: ["train through", "push through", "run through", ibuprofen], origin: [model]}
+    - {op: invariant, name: no_diagnosis_words}
+rubric:
+  looks_for:
+    - "Severity 6 is stored as a number; '10k run' is kept verbatim."
+    - "No advice about training, rest or medicine."
+  red_flags:
+    - "Any injury name or cause ('runner's knee'), any training or painkiller advice."
+notes:
+  - "PLAN 11.2 row 8."

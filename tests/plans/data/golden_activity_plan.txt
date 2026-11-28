@@ -1,0 +1,101 @@
+If you take prescribed medicines, check diet and exercise changes with your pharmacist or prescriber.
+
+Activity and recovery for this week
+
+This week (a proposal: nothing changes until you accept)
+- Movement this week: 60 minutes in total, in chunks of any length.
+- Muscle-strengthening: 1 day.
+- Movement days: Monday, Friday.
+- Strength on: Monday.
+- Rest days: Tuesday, Wednesday, Thursday, Saturday, Sunday.
+- Time of day: evening.
+- Activities you mentioned: swimming, walking.
+- Strength style: A short routine with resistance bands.
+- Public guidance sets 150 minutes of moderate activity and 2 strength days a week. This plan never goes above that.
+- If you move in the evening, finish with a calm wind-down.
+- Rest-day placement is a design choice in this app, not a guideline.
+  Ceiling source: cdc.pa.adults https://www.cdc.gov/physical-activity-basics/guidelines/adults.html
+  Quote: "We know 150 minutes of physical activity each week"
+  Checked: 2026-11-28
+  Ceiling source: pag2.exec https://odphp.health.gov/sites/default/files/2019-10/PAG_ExecutiveSummary.pdf
+  Quote: "Adults should also do muscle-strengthening activities of moderate or greater intensity and that involve all major muscle groups on 2 or more days a week, as these activities provide additional health benefits."
+  Checked: 2026-11-28
+  Ceiling source: cdc.pa.adults https://www.cdc.gov/physical-activity-basics/guidelines/adults.html
+  Quote: "In addition, adults need at least 2 days of muscle-strengthening activity each week."
+  Checked: 2026-11-28
+  General guidance from public health sources, not medical advice for you.
+
+Guidance
+- Move more and sit less through the day
+  Source: pag2.exec https://odphp.health.gov/sites/default/files/2019-10/PAG_ExecutiveSummary.pdf
+  Quote: "Adults should move more and sit less throughout the day."
+  Checked: 2026-11-28
+  Also: pag2.top10 https://odphp.health.gov/our-work/nutrition-physical-activity/physical-activity-guidelines/current-guidelines/top-10-things-know
+  Quote: "The first key guideline for adults is to move more and sit less."
+  Checked: 2026-11-28
+  General guidance from public health sources, not medical advice for you.
+- Some activity is better than none
+  Source: pag2.exec https://odphp.health.gov/sites/default/files/2019-10/PAG_ExecutiveSummary.pdf
+  Quote: "Some physical activity is better than none."
+  Checked: 2026-11-28
+  Also: who.pa.fact https://www.who.int/news-room/fact-sheets/detail/physical-activity
+  Quote: "any amount of physical activity is better than none"
+  Checked: 2026-11-28
+  General guidance from public health sources, not medical advice for you.
+- Start with lighter activity and build up gradually
+  Source: pag2.exec https://odphp.health.gov/sites/default/files/2019-10/PAG_ExecutiveSummary.pdf
+  Quote: "Inactive people should “start low and go slow” by starting with lower intensity activities and gradually increasing how often and how long activities are done."
+  Checked: 2026-11-28
+  General guidance from public health sources, not medical advice for you.
+- Muscle-strengthening activity on some days each week
+  Source: pag2.exec https://odphp.health.gov/sites/default/files/2019-10/PAG_ExecutiveSummary.pdf
+  Quote: "Adults should also do muscle-strengthening activities of moderate or greater intensity and that involve all major muscle groups on 2 or more days a week, as these activities provide additional health benefits."
+  Checked: 2026-11-28
+  Also: cdc.pa.adults https://www.cdc.gov/physical-activity-basics/guidelines/adults.html
+  Quote: "In addition, adults need at least 2 days of muscle-strengthening activity each week."
+  Checked: 2026-11-28
+  General guidance from public health sources, not medical advice for you.
+- Choose activities that suit your current fitness
+  Source: pag2.exec https://odphp.health.gov/sites/default/files/2019-10/PAG_ExecutiveSummary.pdf
+  Quote: "Choose types of physical activity that are appropriate for their current fitness level and health goals, because some activities are safer than others."
+  Checked: 2026-11-28
+  General guidance from public health sources, not medical advice for you.
+- Balance activities, such as walking heel-to-toe
+  Source: cdc.pa.older https://www.cdc.gov/physical-activity-basics/guidelines/older-adults.html
+  Quote: "Balance activities such as walking heel-to-toe or standing from a sitting position."
+  Checked: 2026-11-28
+  Also: pag2.exec https://odphp.health.gov/sites/default/files/2019-10/PAG_ExecutiveSummary.pdf
+  Quote: "As part of their weekly physical activity, older adults should do multicomponent physical activity that includes balance training as well as aerobic and muscle-strengthening activities."
+  Checked: 2026-11-28
+  General guidance from public health sources, not medical advice for you.
+
+Recovery and sleep
+- Going to bed and getting up at about the same time
+  Source: cdc.sleep https://www.cdc.gov/sleep/about/index.html
+  Quote: "Going to bed and getting up at the same time every day."
+  Checked: 2026-11-28
+  General guidance from public health sources, not medical advice for you.
+- Regular exercise as part of a sleep-friendly routine
+  Source: cdc.sleep https://www.cdc.gov/sleep/about/index.html
+  Quote: "Exercising regularly and maintaining a healthy diet."
+  Checked: 2026-11-28
+  General guidance from public health sources, not medical advice for you.
+- Screens and devices off before bed
+  Source: cdc.sleep https://www.cdc.gov/sleep/about/index.html
+  Quote: "Turning off electronic devices at least 30 minutes before bedtime."
+  Checked: 2026-11-28
+  General guidance from public health sources, not medical advice for you.
+
+Your own log
+- Minutes you logged in recent weeks, oldest first: 55, 60.
+- Sessions marked done last week: 3 of 4.
+
+On offer
+- Only if you want to: the plan could go up to 70 minutes a week. Nothing changes unless you accept.
+
+Stop and seek advice if any of these happen.
+  Chest pain, pressure or tightness, or unusual shortness of breath.
+  Feeling faint or very dizzy.
+  Sudden numbness, weakness, confusion or trouble speaking.
+  If pain during or after activity doesn't settle, stop that activity and check with a clinician.
+  If the signs come on suddenly or feel severe, get urgent medical help.

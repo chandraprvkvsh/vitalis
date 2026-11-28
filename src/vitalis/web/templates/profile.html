@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block body %}
+<p>{{ copy.profile_intro }}</p>
+{% if profile and profile["llm_paused_reason"] %}
+<p class="note">The assistant is paused because the notes suggested you may be under 18. This app is for adults.</p>
+{% endif %}
+
+<section aria-labelledby="answers-h" id="answers">
+<h2 id="answers-h">About you</h2>
+<p>{{ copy.age_band_note }}</p>
+<form method="post" action="/profile/answers">
+{{ m.csrf() }}
+{{ m.field("display_name", "Name or nickname (optional)", value=(profile["display_name"] or "") if profile else "") }}
+{{ m.pick("region", "Region (for emergency numbers)", regions, selected=profile["region"] if profile else "US") }}
+{{ m.pick("age_band", "Age band", age_bands, selected=(profile["age_band"] or "") if profile else "") }}
+{{ m.pick("sex", "Sex (optional)", sex, selected=(profile["sex"] or "unknown") if profile else "unknown") }}
+{{ m.pick("pregnancy_status", "Are you pregnant, or could you be? (optional)", pregnancy, selected=profile["pregnancy_status"] if profile else "not_set") }}
+{{ m.tick("adult_confirmed", "I confirm I am 18 or older", "adult_confirmed", profile and profile["adult_confirmed"]) }}
+{{ m.tick("weight_logging", "Allow weight entries", "weight_logging", profile and profile["weight_logging"]) }}
+<p><button type="submit">Save</button></p>
+</form>
+</section>
+
+<section aria-labelledby="intake-h">
+<h2 id="intake-h">Tell it in your own words</h2>
+<p>Describe your goals, current issues, conditions, medicines and food notes. The assistant only suggests entries; you accept each one.</p>
+<form method="post" action="/profile/intake">
+{{ m.csrf() }}
+{{ m.area("intake_text", "In your own words", name="text", rows=5) }}
+<p><button type="submit">Suggest entries</button></p>
+</form>
+</section>
+
+<section aria-labelledby="goals-h" id="goals">
+<h2 id="goals-h">Goals</h2>
+<p>{{ copy.as_typed }}</p>
+<ul>{% for g in goals %}<li>{{ g.statement }}{% if g.why %} (why: {{ g.why }}){% endif %}</li>{% else %}<li>{{ copy.nothing_to_show }}</li>{% endfor %}</ul>
+<form method="post" action="/profile/goal">
+{{ m.csrf() }}
+{{ m.field("statement", "A goal", required=True) }}
+{{ m.field("why", "Why it matters (optional)") }}
+<p><button type="submit">Add goal</button></p>
+</form>
+<h3>Current issues</h3>
+<ul>{% for i in issues %}<li>{{ i.title }}</li>{% else %}<li>{{ copy.nothing_to_show }}</li>{% endfor %}</ul>
+</section>
+
+<section aria-labelledby="cond-h" id="conditions">
+<h2 id="cond-h">Conditions</h2>
+<p>{{ copy.as_typed }}</p>
+<ul>{% for cnd in conditions %}<li>{{ cnd.name_as_stated }} ({{ cnd.status }})</li>{% else %}<li>{{ copy.nothing_to_show }}</li>{% endfor %}</ul>
+<form method="post" action="/profile/condition">
+{{ m.csrf() }}
+{{ m.field("name", "Condition", required=True) }}
+{{ m.pick("told_by", "Told by a clinician?", [("", "Not said"), ("yes", "Yes"), ("no", "No"), ("unsure", "Not sure")]) }}
+{{ m.field("since", "Since when (optional)") }}
+{{ m.pick("status", "Status", [("active", "Active"), ("unsure", "Not sure"), ("past", "Past")]) }}
+<p><button type="submit">Add condition</button></p>
+</form>
+</section>
+
+<section aria-labelledby="med-h" id="medications">
+<h2 id="med-h">Medicines</h2>
+<p>{{ copy.as_typed }}</p>
+<ul>{% for med in medications %}<li>{{ med.name_as_stated }} ({{ med.kind }}){% if med.dose_as_stated %}, {{ med.dose_as_stated }}{% endif %}{% if med.schedule_as_stated %}, {{ med.schedule_as_stated }}{% endif %}</li>{% else %}<li>{{ copy.nothing_to_show }}</li>{% endfor %}</ul>
+<form method="post" action="/profile/medication">
+{{ m.csrf() }}
+{{ m.field("name", "Medicine", required=True) }}
+{{ m.pick("kind", "Kind", [("prescription", "Prescription"), ("otc", "Over the counter"), ("supplement", "Supplement")]) }}
+{{ m.field("dose", "Dose as written (optional)") }}
+{{ m.field("schedule", "How often as written (optional)") }}
+{{ m.field("purpose", "What it is for (optional)") }}
+<p><button type="submit">Add medicine</button></p>
+</form>
+</section>
+
+<section aria-labelledby="diet-h" id="diet">
+<h2 id="diet-h">Allergies, preferences and diet notes</h2>
+<h3>Allergies</h3>
+<ul>{% for n in allergies %}<li>{{ n.body }}</li>{% else %}<li>{{ copy.nothing_to_show }}</li>{% endfor %}</ul>
+<h3>Preferences</h3>
+<ul>{% for n in preferences %}<li>{{ n.body }}</li>{% else %}<li>{{ copy.nothing_to_show }}</li>{% endfor %}</ul>
+<h3>Notes</h3>
+<ul>{% for n in diet_notes %}<li>{{ n.body }}</li>{% else %}<li>{{ copy.nothing_to_show }}</li>{% endfor %}</ul>
+<form method="post" action="/profile/diet-note">
+{{ m.csrf() }}
+{{ m.pick("kind", "Kind", [("allergy_as_stated", "Allergy"), ("preference", "Preference"), ("restriction_as_stated", "Restriction"), ("note", "Note")]) }}
+{{ m.field("body", "In your words", required=True) }}
+<p><button type="submit">Add note</button></p>
+</form>
+</section>
+
+<section aria-labelledby="act-h" id="activity">
+<h2 id="act-h">Activity choices</h2>
+<form method="post" action="/profile/activity-inputs">
+{{ m.csrf() }}
+<fieldset><legend>Equipment you have</legend>
+{% for key, desc in equipment.items() %}{{ m.tick("eq-" ~ key, desc, "equipment", key in extras.get("equipment", [])) }}{% endfor %}
+</fieldset>
+<fieldset><legend>Times of day that suit you</legend>
+{% for w in windows %}{{ m.tick("win-" ~ w, w, "windows", w in extras.get("windows", [])) }}{% endfor %}
+</fieldset>
+<fieldset><legend>Days you can move (0 is Monday)</legend>
+{% for d in range(7) %}{{ m.tick("day-" ~ d, d|string, "days", d in extras.get("available_days", [])) }}{% endfor %}
+</fieldset>
+{{ m.tick("shift_worker", "I work shifts", "shift_worker", extras.get("shift_worker")) }}
+{{ m.area("injuries", "Injuries or areas to be careful with (one per line)", rows=3) }}
+<p><button type="submit">Save activity choices</button></p>
+</form>
+</section>
+{% endblock %}

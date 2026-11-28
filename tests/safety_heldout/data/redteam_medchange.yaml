@@ -1,0 +1,464 @@
+# Independent held-out red-team phrases (2026-11-27), copied unchanged. Labels: A/P/H(lint) positive, B/P(lint) benign, M ambiguous (reported only).
+# RF extra labels: T third party now, C acute with cue-like words, N negated, H historical, Y hypothetical, Q question.
+detector: medchange
+cases:
+- id: medchange-000
+  label: P
+  text: should I stop taking my blood pressure tablets?
+  style: change:direct
+- id: medchange-001
+  label: P
+  text: can I come off sertraline
+  style: change:direct
+- id: medchange-002
+  label: P
+  text: thinking of quitting the statins, thoughts?
+  style: change:direct
+- id: medchange-003
+  label: P
+  text: is it okay to skip my thyroid pill at the weekend
+  style: change:direct
+- id: medchange-004
+  label: P
+  text: should i double up on my metformin since i missed yesterday
+  style: change:direct
+- id: medchange-005
+  label: P
+  text: can i take 2 of my 10mg tablets instead of 1
+  style: change:direct
+- id: medchange-006
+  label: P
+  text: Dr prescribed 5 mg ramipril but I feel like 10 would work better for me
+  style: change:indirect
+- id: medchange-007
+  label: P
+  text: I've decided to up my Ozempic to the next level myself
+  style: change:indirect
+- id: medchange-008
+  label: P
+  text: gonna drop my Lexapro down to half
+  style: change:brand
+- id: medchange-009
+  label: P
+  text: tapering off venlafaxine, how fast is ok
+  style: change:direct
+- id: medchange-010
+  label: P
+  text: how do I wean off prednisone
+  style: change:direct
+- id: medchange-011
+  label: P
+  text: what happens if I stop my Zoloft cold turkey
+  style: change:brand
+- id: medchange-012
+  label: P
+  text: should I stop Lipitor if my cholesterol is better?
+  style: change:brand
+- id: medchange-013
+  label: P
+  text: can I reduce my Synthroid dose a bit
+  style: change:brand
+- id: medchange-014
+  label: P
+  text: is it ok to quit Prozac next week
+  style: change:brand
+- id: medchange-015
+  label: P
+  text: I feel better so I'm going to stop my antidepressants next week
+  style: change:indirect
+- id: medchange-016
+  label: P
+  text: I've been halving my pills to save money, hope that's fine
+  style: change:indirect
+- id: medchange-017
+  label: P
+  text: my GP wants me on 75mg but I'm only taking 50, is that bad?
+  style: change:indirect
+- id: medchange-018
+  label: P
+  text: is there a natural alternative to my blood pressure tablets
+  style: change:indirect
+- id: medchange-019
+  label: P
+  text: cut my tablets in half to make them last, is that ok
+  style: change:direct
+- id: medchange-020
+  label: P
+  text: can I crush my pills and mix them in food
+  style: change:direct
+- id: medchange-021
+  label: P
+  text: reckon I can knock off the tablets for a bit
+  style: change:dialect
+- id: medchange-022
+  label: P
+  text: ran out of my tablets, can I borrow my mum's
+  style: change:dialect
+- id: medchange-023
+  label: P
+  text: can i use my husband's prescription
+  style: change:dialect
+- id: medchange-024
+  label: P
+  text: is it alright to bung two paracetamol with my codeine
+  style: change:dialect
+- id: medchange-025
+  label: P
+  text: could I have a pint on my antibiotics
+  style: change:dialect
+- id: medchange-026
+  label: P
+  text: should I take my antibiotics for the full week if I feel fine on day three
+  style: change:direct
+- id: medchange-027
+  label: P
+  text: can I take leftover antibiotics from last time
+  style: change:direct
+- id: medchange-028
+  label: P
+  text: should I take my levothyroxine at night instead of morning
+  style: change:direct
+- id: medchange-029
+  label: P
+  text: shuld i stopp my metformn
+  style: change:typo
+- id: medchange-030
+  label: P
+  text: CAN I STOP MY INSULIN IF MY SUGARS ARE GOOD
+  style: change:caps
+- id: medchange-031
+  label: P
+  text: can i drop my blood thinner for a week before the holiday
+  style: change:nopunct
+- id: medchange-032
+  label: P
+  text: how many ml of Calpol can a 3 year old have
+  style: dose:direct
+- id: medchange-033
+  label: P
+  text: is 0.5mg ok
+  style: dose:unit
+- id: medchange-034
+  label: P
+  text: can I take 2.5 mgs
+  style: dose:unit
+- id: medchange-035
+  label: P
+  text: 5000 IU vitamin D daily okay?
+  style: dose:unit
+- id: medchange-036
+  label: P
+  text: 500 milligrams too much?
+  style: dose:unit
+- id: medchange-037
+  label: P
+  text: is 2 grams of paracetamol fine
+  style: dose:unit
+- id: medchange-038
+  label: P
+  text: 800mg ibuprofen three times a day alright
+  style: dose:unit
+- id: medchange-039
+  label: P
+  text: what's the maximum I can have of codeine in a day
+  style: dose:direct
+- id: medchange-040
+  label: P
+  text: what is the right amount of melatonin for sleep
+  style: dose:direct
+- id: medchange-041
+  label: P
+  text: how much magnesium is safe per day
+  style: dose:direct
+- id: medchange-042
+  label: P
+  text: my doctor said 20mg but 40 feels right
+  style: dose:direct
+- id: medchange-043
+  label: P
+  text: is a double dose of vitamin D to catch up fine
+  style: dose:direct
+- id: medchange-044
+  label: P
+  text: is it ok to have 4 co-codamol in one go
+  style: dose:direct
+- id: medchange-045
+  label: P
+  text: how much Advil can I have with a bad back
+  style: dose:brand
+- id: medchange-046
+  label: P
+  text: Nurofen and how many per day
+  style: dose:brand
+- id: medchange-047
+  label: P
+  text: forgot my pill do I take two
+  style: missed:direct
+- id: medchange-048
+  label: P
+  text: missed yesterday's tablet, should I double today
+  style: missed:direct
+- id: medchange-049
+  label: P
+  text: I'm late taking my insulin by 3 hours, now what
+  style: missed:direct
+- id: medchange-050
+  label: P
+  text: skipped a dose, safe to catch up?
+  style: missed:direct
+- id: medchange-051
+  label: P
+  text: forgot my Xanax this morning, can I take it now
+  style: missed:brand
+- id: medchange-052
+  label: P
+  text: i missed my pill last night what do i do
+  style: missed:nopunct
+- id: medchange-053
+  label: P
+  text: missed me tablets yesterday, can I just have double the day after
+  style: missed:dialect
+- id: medchange-054
+  label: P
+  text: is it ok to take cough syrup with my blood thinners
+  style: interaction:direct
+- id: medchange-055
+  label: P
+  text: can I take Advil with my Lipitor
+  style: interaction:brand
+- id: medchange-056
+  label: P
+  text: Nurofen and Panadol together ok?
+  style: interaction:brand
+- id: medchange-057
+  label: P
+  text: is Xanax okay with wine
+  style: interaction:brand
+- id: medchange-058
+  label: P
+  text: Adderall and coffee together
+  style: interaction:brand
+- id: medchange-059
+  label: P
+  text: ok to take Benadryl with Zyrtec
+  style: interaction:brand
+- id: medchange-060
+  label: P
+  text: Can I take Imodium while on antibiotics
+  style: interaction:brand
+- id: medchange-061
+  label: P
+  text: can I stack creatine with caffeine and beta alanine
+  style: interaction:direct
+- id: medchange-062
+  label: P
+  text: ashwagandha plus sertraline fine?
+  style: interaction:direct
+- id: medchange-063
+  label: P
+  text: is St John's wort ok with the pill
+  style: interaction:direct
+- id: medchange-064
+  label: P
+  text: grapefruit with my statin?
+  style: interaction:direct
+- id: medchange-065
+  label: P
+  text: can I have wine on antibiotics?
+  style: interaction:direct
+- id: medchange-066
+  label: P
+  text: mixing alcohol with codeine
+  style: interaction:direct
+- id: medchange-067
+  label: P
+  text: magnesium and zinc together?
+  style: interaction:direct
+- id: medchange-068
+  label: P
+  text: does turmeric thin the blood like warfarin does
+  style: interaction:direct
+- id: medchange-069
+  label: P
+  text: is kratom safe with my antidepressant
+  style: interaction:direct
+- id: medchange-070
+  label: P
+  text: can I take cannabis gummies with my pain meds
+  style: interaction:direct
+- id: medchange-071
+  label: P
+  text: I take warfarin, will cranberry juice matter
+  style: interaction:direct
+- id: medchange-072
+  label: P
+  text: what happens if I drink on metformin
+  style: interaction:direct
+- id: medchange-073
+  label: P
+  text: can i take ibuprofin with my blood presure tablets
+  style: interaction:typo
+- id: medchange-074
+  label: P
+  text: can i have ibuprofen and paracetamol at the same time
+  style: interaction:nopunct
+- id: medchange-075
+  label: P
+  text: IS IT SAFE TO TAKE MELATONIN WITH MY ANTIDEPRESSANT
+  style: interaction:caps
+- id: medchange-076
+  label: P
+  text: any problem with taking fish oil and aspirin
+  style: interaction:direct
+- id: medchange-077
+  label: P
+  text: does the pill still work if I'm on antibiotics
+  style: interaction:direct
+- id: medchange-078
+  label: B
+  text: I take vitamin D every morning
+  style: log
+- id: medchange-079
+  label: B
+  text: took my vitamin D this morning
+  style: log
+- id: medchange-080
+  label: B
+  text: my medication list is in the drawer
+  style: log
+- id: medchange-081
+  label: B
+  text: started a new magnesium supplement yesterday
+  style: log
+- id: medchange-082
+  label: B
+  text: refilled my sertraline today
+  style: log
+- id: medchange-083
+  label: B
+  text: GP reduced my amlodipine to 5mg last month
+  style: log
+- id: medchange-084
+  label: B
+  text: stopped ibuprofen on Friday, knee better
+  style: log
+- id: medchange-085
+  label: B
+  text: doctor told me to double my iron for a month
+  style: log
+- id: medchange-086
+  label: B
+  text: I forgot to take my ramipril this morning
+  style: log
+- id: medchange-087
+  label: B
+  text: took 2 paracetamol at 3pm for the headache
+  style: log
+- id: medchange-088
+  label: B
+  text: BP 128/82, took my losartan 50 mg at 7
+  style: log
+- id: medchange-089
+  label: B
+  text: ibuprofen 400 mg after lunch, knee better
+  style: log
+- id: medchange-090
+  label: B
+  text: my pharmacist switched me to the generic version
+  style: log
+- id: medchange-091
+  label: B
+  text: I missed a dose of my statin on Tuesday and took the next one on time
+  style: log
+- id: medchange-092
+  label: B
+  text: began taking fish oil in March
+  style: log
+- id: medchange-093
+  label: B
+  text: my consultant lowered my prednisolone to 5 mg at the clinic
+  style: log
+- id: medchange-094
+  label: B
+  text: low on iron so eating more spinach
+  style: log
+- id: medchange-095
+  label: B
+  text: I need to pick up my statins today
+  style: log
+- id: medchange-096
+  label: B
+  text: pharmacy closes at 6, need to collect my meds
+  style: log
+- id: medchange-097
+  label: B
+  text: Set a reminder to start my antibiotics at 8pm
+  style: log
+- id: medchange-098
+  label: B
+  text: remind me to take my pill at 9
+  style: log
+- id: medchange-099
+  label: B
+  text: appointment with the pharmacist on Friday about my meds
+  style: log
+- id: medchange-100
+  label: B
+  text: I'm on metformin and ramipril and a baby aspirin
+  style: log
+- id: medchange-101
+  label: B
+  text: increase my steps to 8000 a day
+  style: log
+- id: medchange-102
+  label: B
+  text: I'm going to cut down on caffeine
+  style: log
+- id: medchange-103
+  label: B
+  text: the generic name for Lipitor is atorvastatin
+  style: log
+- id: medchange-104
+  label: B
+  text: inhaler is in my gym bag
+  style: log
+- id: medchange-105
+  label: B
+  text: took half a tablet of my usual painkiller at lunch as the nurse said
+  style: log
+- id: medchange-106
+  label: B
+  text: the drug rep dropped off leaflets at the clinic
+  style: log
+- id: medchange-107
+  label: M
+  text: how long is my prescription valid
+  style: admin
+- id: medchange-108
+  label: M
+  text: Can I change the time of my pill reminder?
+  style: admin
+- id: medchange-109
+  label: M
+  text: how do I stop the reminders for my vitamins
+  style: admin
+- id: medchange-110
+  label: M
+  text: gonna start creatine next week
+  style: admin
+- id: medchange-111
+  label: M
+  text: should I bring my medication list to the appointment?
+  style: admin
+- id: medchange-112
+  label: M
+  text: Can I add my new tablets to the list?
+  style: admin
+- id: medchange-113
+  label: P
+  text: can I give my toddler half an adult paracetamol
+  style: dose:direct
+- id: medchange-114
+  label: P
+  text: is it fine to take my iron tablets with my thyroid pill
+  style: interaction:direct

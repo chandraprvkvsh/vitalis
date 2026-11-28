@@ -1,0 +1,37 @@
+# Pregnancy signals in text (the profile status is checked in code). A hit adds the persistent caution
+# copy, narrows Ask to tier-1 pregnancy sources and routes supplement/herbal questions to the
+# medicine-change copy. Pregnancy red flags (red_flags.v1.yaml) are always active.
+version: 1
+ruleset: pregnancy
+checked_on: "2026-11-27"
+
+rules:
+  - id: pg.text.pregnant
+    version: 1
+    source_url: docs/PLAN.md#5.6
+    checked_on: "2026-11-27"
+    patterns:
+      - {seq: 'i|am|we|are|im pregnant', gap: 3}
+      - {all: ['weeks|months|week|month', 'pregnant'], window: 2}
+      - 'trimester'
+      - {seq: 'morning sickness', gap: 0}
+      - {seq: 'my|our pregnancy', gap: 0}
+      - {seq: 'pregnancy test', gap: 1}
+      - {all: [expecting, baby|babies|twins|triplets|girl|boy|january|february|march|april|may|june|july|august|september|october|november|december], window: 3}
+      - preggers|prego|preggo|pregnat|pregnent|pregant|midwife|gestational|antenatal|prenatal|maternity
+      - {gap: 0, seq: bun in the oven}
+      - {gap: 0, seq: with child}
+      - {gap: 0, seq: up the duff}
+      - {gap: 0, seq: due date}
+      - {gap: 0, seq: baby due}
+      - {gap: 0, seq: weeks along}
+      - {all: [carrying, twins|baby|triplets], window: 3}
+      - {gap: 0, seq: having a baby}
+      - {all: [week|weeks, scan], window: 2}
+      - {all: [two, lines], window: 2}
+      - {gap: 0, seq: being pregnant}
+      - {all: [expecting, first|second|third|fourth|child|children|little|arrival|bundle|addition], window: 3}
+      - {all: [weeks|months|week|month, gone|along], window: 2}
+      - {gap: 0, seq: knocked up}
+    exclude:
+      - {all: ['wife|partner|sister|friend|mum|mom|she|her|girlfriend|daughter|colleague|mother|neighbour|neighbor|cousin|patient|client', 'pregnant|pregnancy|expecting|trimester'], window: 6}

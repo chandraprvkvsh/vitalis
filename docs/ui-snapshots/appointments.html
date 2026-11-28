@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Appointments - Vitalis</title>
+<link rel="stylesheet" href="../../src/vitalis/web/static/app.css">
+</head>
+<body>
+<!-- Invented data only (Europe/London, January 2027). No real person. Static snapshot: forms do not work. -->
+<a class="skip" href="#main">Skip to the main content</a>
+<header class="site">
+<p class="brand">Vitalis</p>
+<p class="tagline">A private health logbook on this computer.</p>
+<nav aria-label="Main">
+<ul>
+<li><a href="/">Today</a></li>
+<li><a href="/log">Log</a></li>
+<li><a href="/profile">Profile</a></li>
+<li><a href="/plans">Plans</a></li>
+<li><a href="/trends">Trends</a></li>
+<li><a href="/ask">Ask</a></li>
+<li><a href="/reminders">Reminders</a></li>
+<li><a href="/appointments" aria-current="page">Appointments</a></li>
+<li><a href="/summaries">Summaries</a></li>
+<li><a href="/settings">Settings</a></li>
+<li><a href="/doctor">Doctor</a></li>
+<li><a href="/safety">Safety</a></li>
+</ul>
+</nav>
+</header>
+<main id="main" tabindex="-1">
+<h1>Appointments</h1>
+<p class="note">The reminder helper is not running, so reminders will not arrive until it starts.</p>
+<p>Appointments and the questions you want to ask your clinician.</p>
+<section aria-labelledby="appt-h">
+<h2 id="appt-h">Appointments</h2>
+<ul><li>GP review on 2027-02-01T10:30</li></ul>
+<form method="post" action="/appointments/add">
+<input type="hidden" name="csrf_token" value="SNAPSHOT">
+<p class="field">
+<label for="title">Appointment</label>
+<input id="title" name="title" type="text" value="" required maxlength="200">
+</p>
+
+<p class="field">
+<label for="when">When</label>
+<input id="when" name="when" type="datetime-local" value="" required>
+</p>
+
+<p><button type="submit">Add appointment</button></p>
+</form>
+</section>
+<section aria-labelledby="q-h" id="questions">
+<h2 id="q-h">Questions for your clinician</h2>
+<p>Nothing to show yet.</p><form method="post" action="/appointments/question">
+<input type="hidden" name="csrf_token" value="SNAPSHOT">
+<p class="field">
+<label for="text">A question in your own words</label>
+<textarea id="text" name="text" rows="3" maxlength="300"></textarea>
+</p>
+
+<p class="field">
+<label for="appointment_id">For which appointment (optional)</label>
+<select id="appointment_id" name="appointment_id">
+<option value="" selected>Not tied to one</option>
+<option value="1">GP review (2027-02-01T10:30)</option>
+</select>
+</p>
+<p><button type="submit">Add question</button></p>
+</form>
+</section>
+</main>
+<footer class="site">
+<p class="coverage">This app can&#39;t recognise every emergency or crisis. If you or someone near you may be in danger, call your local emergency number now.</p>
+<p>Vitalis is a personal record and information tool. It is not medical advice and does not replace your clinician or pharmacist.</p>
+<p><a href="/safety">Safety and emergency numbers</a></p>
+</footer>
+</body>
+</html>

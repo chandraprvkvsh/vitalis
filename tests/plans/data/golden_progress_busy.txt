@@ -1,0 +1,57 @@
+Progress
+
+== Activity minutes by week ==
+Minutes planned are the amount in your accepted plan that week. Minutes logged are the ones you entered.
+Minutes planned and minutes logged, by week
+Week starting | Minutes planned | Minutes logged
+2026-11-02 | 60 | 45
+2026-11-09 | 60 | 30
+2026-11-16 | 50 | 50
+2026-11-23 | 50 | 20
+
+== Sleep nights logged ==
+The number of nights you logged each week.
+Nights logged, by week
+Week starting | Nights logged
+2026-11-02 | 5
+2026-11-09 | 6
+2026-11-16 | 7
+2026-11-23 | 2
+
+== Energy entries ==
+The number of energy ratings you entered each week.
+Energy entries, by week
+Week starting | Energy entries
+2026-11-02 | 2
+2026-11-09 | 3
+2026-11-16 | 4
+2026-11-23 | 1
+
+== Symptom entries ==
+Counts only. Nothing here describes what the entries mean.
+Symptom entries, by week
+Week starting | Symptom entries
+2026-11-02 | 0
+2026-11-09 | 1
+2026-11-16 | 2
+2026-11-23 | 0
+
+== Plan items you ticked or skipped ==
+Counts of what you chose on plan items. Items you left alone are not counted.
+Plan items and sessions, by week
+Week starting | Plan items ticked | Plan items skipped | Plan items in total | Sessions marked done | Sessions planned
+2026-11-02 | 4 | 1 | 6 | 3 | 4
+2026-11-09 | 2 | 2 | 6 | 2 | 4
+2026-11-16 | 5 | 0 | 6 | 3 | 3
+
+== Lab results as printed ==
+Shown exactly as printed, with the printed range. This app does not interpret them.
+Lab results exactly as printed on the report
+Test | Value as printed | Unit as printed | Range as printed | Date
+Ferritin | 12 | ug/L | 15 - 150 | 2026-11-28
+Vitamin D | 48 | nmol/L | 50 - 125 | 2026-10-29
+
+== When your plan was adjusted ==
+2026-11-27: We paused changes to your plan because you noted a new symptom.
+2026-11-25: We offered a smaller week because you rated several nights of sleep low.
+2026-11-18: We held your plan this week because you noted low energy.

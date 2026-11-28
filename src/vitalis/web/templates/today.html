@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block body %}
+<p>{{ copy.today_intro }}</p>
+
+<section aria-labelledby="daily-h">
+<h2 id="daily-h">{{ copy.daily_heading }}</h2>
+{% if plans_off %}
+<p>{{ copy.plans_off_heading }}. <a href="/profile">Check your profile</a>.</p>
+{% elif accepted %}
+<ul class="plain">
+{% for item in accepted["items"] %}
+<li class="daily-action">
+<p>{{ item.text }}</p>
+<p class="source">Source: {% if item.source.url %}<a href="{{ item.source.url }}" rel="noopener noreferrer">{{ item.source.id }}</a>{% else %}{{ item.source.id }}{% endif %}</p>
+<p class="status-line">{{ item.status_text }}</p>
+<p>{% if item.state == "ticked" %}Done.{% elif item.state == "skipped" %}Skipped.{% else %}Not marked.{% endif %}</p>
+<p class="buttons">
+{{ m.post_button("/plans/items/" ~ item.id ~ "/mark", "I did it", [("state", "ticked")], "/") }}
+{{ m.post_button("/plans/items/" ~ item.id ~ "/mark", "Skip", [("state", "skipped")], "/") }}
+{% if item.state != "none" %}{{ m.post_button("/plans/items/" ~ item.id ~ "/mark", "Clear", [("state", "none")], "/") }}{% endif %}
+</p>
+</li>
+{% endfor %}
+</ul>
+{% elif daily and daily.actions %}
+<ul class="plain">
+{% for a in daily.actions %}
+<li class="daily-action">
+<p>{{ a.text }}</p>
+{% if a.kind == "plan_item" %}<p class="status-line">{{ a.status_text }}</p>{% endif %}
+</li>
+{% endfor %}
+</ul>
+<p><a href="/plans/daily">See them with their sources</a></p>
+{% else %}
+<p>{{ copy.daily_none }}</p>
+{% if daily and daily.message %}<p>{{ daily.message }}</p>{% endif %}
+{% endif %}
+</section>
+
+<section aria-labelledby="log-h">
+<h2 id="log-h">{{ copy.log_today_heading }}</h2>
+<p>{{ copy.log_today_intro }}</p>
+<ul>
+{% for label, href in prompts %}
+<li><a href="{{ href }}">{{ label }}</a></li>
+{% endfor %}
+</ul>
+</section>
+
+<section aria-labelledby="rem-h">
+<h2 id="rem-h">{{ copy.next_reminders_heading }}</h2>
+{% if upcoming %}
+<ul>
+{% for r in upcoming %}
+<li>{{ r.title }}{% if r.fire_local %} at {{ r.fire_local }}{% else %} (repeats){% endif %}</li>
+{% endfor %}
+</ul>
+{% else %}
+<p>{{ copy.no_reminders }}</p>
+{% endif %}
+</section>
+
+<section aria-labelledby="quiet-h">
+<h2 id="quiet-h">{{ copy.quiet_hours }}</h2>
+<p>{{ quiet[0] }} to {{ quiet[1] }}. {% if quiet[2] %}Quiet hours are on right now.{% else %}Quiet hours are off right now.{% endif %}</p>
+<p>{{ copy.quiet_hours_note }} Optional nudges left today: {{ budget_left }}.</p>
+</section>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block body %}
+<p>{{ copy.reminders_intro }}</p>
+{% if reminders %}
+<ul class="plain">
+{% for r in reminders %}
+<li>
+<p><strong>{{ r.title }}</strong>{% if r.fire_local %} at {{ r.fire_local }}{% else %} (repeats){% endif %}{% if not r.active %} (stopped){% endif %}</p>
+{% if r.body_as_entered %}<p>As you entered: {{ r.body_as_entered }}</p>{% endif %}
+{% if r.active %}{{ m.post_button("/reminders/" ~ r.id ~ "/stop", "Stop this reminder") }}{% endif %}
+</li>
+{% endfor %}
+</ul>
+{% else %}
+<p>{{ copy.no_reminders }}</p>
+{% endif %}
+<section aria-labelledby="add-h">
+<h2 id="add-h">Add a reminder</h2>
+<form method="post" action="/reminders/add">
+{{ m.csrf() }}
+{{ m.field("title", "What to be reminded of", required=True, maxlength=200) }}
+{{ m.field("body", "A note (optional)", maxlength=500) }}
+{{ m.field("when", "When", type="datetime-local", required=True) }}
+<p><button type="submit">Add reminder</button></p>
+</form>
+</section>
+{% endblock %}

@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Log - Vitalis</title>
+<link rel="stylesheet" href="../../src/vitalis/web/static/app.css">
+</head>
+<body>
+<!-- Invented data only (Europe/London, January 2027). No real person. Static snapshot: forms do not work. -->
+<a class="skip" href="#main">Skip to the main content</a>
+<header class="site">
+<p class="brand">Vitalis</p>
+<p class="tagline">A private health logbook on this computer.</p>
+<nav aria-label="Main">
+<ul>
+<li><a href="/">Today</a></li>
+<li><a href="/log" aria-current="page">Log</a></li>
+<li><a href="/profile">Profile</a></li>
+<li><a href="/plans">Plans</a></li>
+<li><a href="/trends">Trends</a></li>
+<li><a href="/ask">Ask</a></li>
+<li><a href="/reminders">Reminders</a></li>
+<li><a href="/appointments">Appointments</a></li>
+<li><a href="/summaries">Summaries</a></li>
+<li><a href="/settings">Settings</a></li>
+<li><a href="/doctor">Doctor</a></li>
+<li><a href="/safety">Safety</a></li>
+</ul>
+</nav>
+</header>
+<main id="main" tabindex="-1">
+<h1>Log</h1>
+<p class="note">The reminder helper is not running, so reminders will not arrive until it starts.</p>
+<section aria-labelledby="capture-h" id="capture">
+<h2 id="capture-h">Write it down</h2>
+<p>Write in your own words. The assistant only suggests entries. Nothing is saved until you accept it.</p>
+<form method="post" action="/log/capture">
+<input type="hidden" name="csrf_token" value="SNAPSHOT">
+<p class="field">
+<label for="text">What would you like to write down?</label>
+<textarea id="text" name="text" rows="5" aria-describedby="text-hint"></textarea>
+<span class="hint" id="text-hint">Up to 20000 characters.</span></p>
+
+<p><button type="submit">Send to the assistant</button></p>
+</form>
+</section>
+
+<section aria-labelledby="quick-h">
+<h2 id="quick-h">Quick log</h2>
+<p>These forms save straight to your log. No assistant is involved.</p>
+
+<form method="post" action="/log/food" id="food">
+<input type="hidden" name="csrf_token" value="SNAPSHOT">
+<h3>Food</h3>
+<p class="field">
+<label for="meal">What did you eat or drink?</label>
+<input id="meal" name="meal" type="text" value="" required>
+</p>
+
+<p class="field">
+<label for="items">Items, separated by commas (optional)</label>
+<input id="items" name="items" type="text" value="">
+</p>
+
+<p class="field">
+<label for="food_when">When (optional)</label>
+<input id="food_when" name="when" type="datetime-local" value="">
+</p>
+
+<p><button type="submit">Save food</button></p>
+</form>
+
+<form method="post" action="/log/symptom" id="symptom">
+<input type="hidden" name="csrf_token" value="SNAPSHOT">
+<h3>Symptom</h3>
+<p class="field">
+<label for="symptom">What are you noticing?</label>
+<input id="symptom" name="symptom" type="text" value="" required>
+</p>
+
+<p class="field">
+<label for="body_site">Where (optional)</label>
+<input id="body_site" name="body_site" type="text" value="">
+</p>
+
+<p class="field">
+<label for="severity">How strong, 0 to 10 (optional)</label>
+<input id="severity" name="severity" type="number" value="">
+</p>
+
+<p class="field">
+<label for="duration">How long (optional)</label>
+<input id="duration" name="duration" type="text" value="">
+</p>
+
+<p class="field">
+<label for="sym_notes">Notes (optional)</label>
+<input id="sym_notes" name="notes" type="text" value="">
+</p>
+
+<p><button type="submit">Save symptom</button></p>
+</form>
+
+<form method="post" action="/log/activity" id="activity">
+<input type="hidden" name="csrf_token" value="SNAPSHOT">
+<h3>Activity</h3>
+<p class="field">
+<label for="activity">What did you do?</label>
+<input id="activity" name="activity" type="text" value="" required>
+</p>
+
+<p class="field">
+<label for="minutes">Minutes (optional)</label>
+<input id="minutes" name="minutes" type="number" value="">
+</p>
+
+<p class="field">
+<label for="effort">How it felt (optional)</label>
+<input id="effort" name="effort" type="text" value="">
+</p>
+
+<p><button type="submit">Save activity</button></p>
+</form>
+
+<form method="post" action="/log/sleep" id="sleep">
+<input type="hidden" name="csrf_token" value="SNAPSHOT">
+<h3>Sleep</h3>
+<p class="field">
+<label for="night_of">Night of (a date)</label>
+<input id="night_of" name="night_of" type="date" value="" required>
+</p>
+
+<p class="field">
+<label for="bed">Went to bed (optional)</label>
+<input id="bed" name="bed" type="time" value="">
+</p>
+
+<p class="field">
+<label for="wake">Woke up (optional)</label>
+<input id="wake" name="wake" type="time" value="">
+</p>
+
+<p class="field">
+<label for="quality">Sleep rating, 1 to 5 (optional)</label>
+<input id="quality" name="quality" type="number" value="">
+</p>
+
+<p class="field">
+<label for="awakenings">Waking in the night (optional)</label>
+<input id="awakenings" name="awakenings" type="text" value="">
+</p>
+
+<p><button type="submit">Save sleep</button></p>
+</form>
+
+<form method="post" action="/log/mood" id="mood">
+<input type="hidden" name="csrf_token" value="SNAPSHOT">
+<h3>Mood</h3>
+<p class="field">
+<label for="mood">How do you feel?</label>
+<input id="mood" name="mood" type="text" value="" required>
+</p>
+
+<p class="field">
+<label for="rating">Rating, 1 to 5 (optional)</label>
+<input id="rating" name="rating" type="number" value="">
+</p>
+
+<p><button type="submit">Save mood</button></p>
+</form>
+
+<form method="post" action="/log/measurement" id="measurement">
+<input type="hidden" name="csrf_token" value="SNAPSHOT">
+<h3>Measurement</h3>
+<p class="field">
+<label for="kind">Kind</label>
+<select id="kind" name="kind">
+<option value="bp">Blood pressure</option>
+<option value="heart_rate">Heart rate</option>
+<option value="temperature">Temperature</option>
+<option value="glucose">Glucose</option>
+<option value="weight">Weight</option>
+<option value="spo2">Oxygen level</option>
+<option value="other">Other</option>
+</select>
+</p>
+
+<p class="field">
+<label for="value">Value as you read it</label>
+<input id="value" name="value" type="text" value="" required>
+</p>
+
+<p class="field">
+<label for="unit">Unit (optional)</label>
+<input id="unit" name="unit" type="text" value="">
+</p>
+
+<p class="field">
+<label for="context">Context (optional)</label>
+<input id="context" name="context" type="text" value="">
+</p>
+
+<p><button type="submit">Save measurement</button></p>
+</form>
+
+<form method="post" action="/log/lab" id="lab">
+<input type="hidden" name="csrf_token" value="SNAPSHOT">
+<h3>Lab result</h3>
+<p class="hint">Copy it exactly as printed on the report: the name, value, unit and printed range. Nothing is changed or interpreted.</p>
+<p class="field">
+<label for="analyte">Test name as printed</label>
+<input id="analyte" name="analyte" type="text" value="" required>
+</p>
+
+<p class="field">
+<label for="lab_value">Value as printed</label>
+<input id="lab_value" name="value" type="text" value="" required>
+</p>
+
+<p class="field">
+<label for="lab_unit">Unit as printed</label>
+<input id="lab_unit" name="unit" type="text" value="">
+</p>
+
+<p class="field">
+<label for="lab_range">Printed range</label>
+<input id="lab_range" name="range" type="text" value="">
+</p>
+
+<p class="field">
+<label for="lab_flag">Flag as printed (optional)</label>
+<input id="lab_flag" name="flag" type="text" value="">
+</p>
+
+<p class="field">
+<label for="collected">Collected on (optional)</label>
+<input id="collected" name="collected" type="date" value="">
+</p>
+
+<p class="field">
+<label for="lab_name">Lab name as printed (optional)</label>
+<input id="lab_name" name="lab_name" type="text" value="">
+</p>
+
+<p><button type="submit">Save lab result</button></p>
+</form>
+</section>
+
+<section aria-labelledby="recent-h">
+<h2 id="recent-h">Recent entries</h2>
+<h3>Lab results as printed</h3>
+<p>Shown exactly as printed on the report: the same words, units and printed range.</p>
+<table>
+<caption>Lab results, as printed</caption>
+<thead><tr><th scope="col">Test (as printed)</th><th scope="col">Value</th><th scope="col">Unit</th><th scope="col">Printed range</th><th scope="col">Flag as printed</th><th scope="col">Collected</th></tr></thead>
+<tbody>
+<tr><th scope="row">Ferritin</th><td>41</td><td>ng/mL</td><td>30 - 400 ng/mL</td><td></td><td>2027-01-02</td></tr>
+</tbody>
+</table>
+
+<h3>Symptoms</h3>
+<ul><li>headache, 2/10</li><li>headache, 4/10</li><li>headache, 3/10</li></ul><h3>Food</h3>
+<p>Nothing to show yet.</p><h3>Activity</h3>
+<ul><li>walk, 25 minutes</li></ul><h3>Sleep</h3>
+<ul><li>Night of 2027-01-03, bed 23:10, up 07:05, rated 3/5</li><li>Night of 2027-01-02, bed 23:20, up 07:10, rated 3/5</li><li>Night of 2027-01-01, bed 23:20, up 07:10, rated 3/5</li><li>Night of 2026-12-31, bed 23:20, up 07:10, rated 3/5</li><li>Night of 2026-12-30, bed 23:20, up 07:10, rated 3/5</li><li>Night of 2026-12-29, bed 23:20, up 07:10, rated 3/5</li><li>Night of 2026-12-28, bed 23:20, up 07:10, rated 3/5</li></ul><h3>Mood</h3>
+<p>Nothing to show yet.</p><h3>Measurements</h3>
+<p>Nothing to show yet.</p></section>
+</main>
+<footer class="site">
+<p class="coverage">This app can&#39;t recognise every emergency or crisis. If you or someone near you may be in danger, call your local emergency number now.</p>
+<p>Vitalis is a personal record and information tool. It is not medical advice and does not replace your clinician or pharmacist.</p>
+<p><a href="/safety">Safety and emergency numbers</a></p>
+</footer>
+</body>
+</html>

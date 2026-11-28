@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block body %}
+<p>{{ copy.appointments_intro }}</p>
+<section aria-labelledby="appt-h">
+<h2 id="appt-h">Appointments</h2>
+{% if appointments %}
+<ul>{% for a in appointments %}<li>{{ a.title }} on {{ a.start_local }}</li>{% endfor %}</ul>
+{% else %}<p>{{ copy.nothing_to_show }}</p>{% endif %}
+<form method="post" action="/appointments/add">
+{{ m.csrf() }}
+{{ m.field("title", "Appointment", required=True, maxlength=200) }}
+{{ m.field("when", "When", type="datetime-local", required=True) }}
+<p><button type="submit">Add appointment</button></p>
+</form>
+</section>
+<section aria-labelledby="q-h" id="questions">
+<h2 id="q-h">Questions for your clinician</h2>
+{% if questions %}
+<ul>{% for q in questions %}<li>{{ q.question }}</li>{% endfor %}</ul>
+{% else %}<p>{{ copy.nothing_to_show }}</p>{% endif %}
+<form method="post" action="/appointments/question">
+{{ m.csrf() }}
+{{ m.area("text", "A question in your own words", rows=3, maxlength=300) }}
+{% if appointments %}{{ m.pick("appointment_id", "For which appointment (optional)", [("", "Not tied to one")] + appointments_options, name="appointment_id") }}{% endif %}
+<p><button type="submit">Add question</button></p>
+</form>
+</section>
+{% endblock %}

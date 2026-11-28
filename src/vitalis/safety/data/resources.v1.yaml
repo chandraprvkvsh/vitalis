@@ -1,0 +1,182 @@
+# Region resources (emergency numbers, crisis lines, eating-disorder and poison help).
+# Only entries with `status: verified` are ever shown to the user. Each was checked on its official
+# page on `checked_on`; the exact quote fetched is in `quote` and in SOURCES.md. `unverified` entries
+# are kept for the record and for the next check, and are excluded from all shown copy: the copy then
+# says "your local emergency number" (or points to the user's clinician).
+version: 1
+ruleset: resources
+checked_on: '2026-11-27'
+resources:
+- id: res.us.emergency
+  version: 1
+  source_url: https://www.cdc.gov/stroke/signs-symptoms/index.html
+  checked_on: '2026-11-27'
+  region: US
+  kind: emergency
+  status: verified
+  number: '911'
+  quote: Call 9-1-1 right away if you or someone else has any of these symptoms.
+- id: res.uk.emergency
+  version: 1
+  source_url: https://www.nhs.uk/conditions/stroke/symptoms/
+  checked_on: '2026-11-27'
+  region: UK
+  kind: emergency
+  status: verified
+  number: '999'
+  quote: Call 999 now if
+- id: res.ie.emergency
+  version: 1
+  source_url: https://europa.eu/youreurope/citizens/travel/security-and-emergencies/emergency/index_en.htm
+  checked_on: '2026-11-27'
+  region: IE
+  kind: emergency
+  status: verified
+  number: '112'
+  quote: 112 is the only number you can use to access the emergency services in all EU countries
+  note: 'Ireland is an EU state. 999 is also used in Ireland: UNVERIFIED (gov.ie returned HTTP 403, HSE 404), so only 112
+    is shown.'
+- id: res.eu.emergency
+  version: 1
+  source_url: https://europa.eu/youreurope/citizens/travel/security-and-emergencies/emergency/index_en.htm
+  checked_on: '2026-11-27'
+  region: EU
+  kind: emergency
+  status: verified
+  number: '112'
+  quote: 112 is the only number you can use to access the emergency services in all EU countries
+- id: res.ca.emergency
+  version: 1
+  source_url: https://988.ca/
+  checked_on: '2026-11-27'
+  region: CA
+  kind: emergency
+  status: verified
+  number: '911'
+  quote: If your safety is at risk, call 9-1-1 right away.
+- id: res.au.emergency
+  version: 1
+  source_url: https://www.lifeline.org.au/
+  checked_on: '2026-11-27'
+  region: AU
+  kind: emergency
+  status: verified
+  number: '000'
+  quote: If life is in danger, call Triple Zero (000).
+- id: res.in.emergency
+  version: 1
+  source_url: https://www.mohfw.gov.in/
+  checked_on: '2026-11-27'
+  region: IN
+  kind: emergency
+  status: unverified
+  number: '112'
+  quote: ''
+  note: 'UNVERIFIED: no official Indian page was fetched. Not shown; the copy says ''your local emergency number''.'
+- id: res.us.crisis.988
+  version: 1
+  source_url: https://988lifeline.org/
+  checked_on: '2026-11-27'
+  region: US
+  kind: crisis
+  status: verified
+  label: 988 Suicide & Crisis Lifeline
+  contact: Call or text 988
+  quote: Call, text, or chat with a 988 Lifeline counselor for help during difficult moments anytime, day or night.
+- id: res.uk.crisis.samaritans
+  version: 1
+  source_url: https://www.samaritans.org/how-we-can-help/contact-samaritan/
+  checked_on: '2026-11-27'
+  region: UK
+  kind: crisis
+  status: verified
+  label: Samaritans
+  contact: Call 116 123 (free, any time)
+  quote: Whatever you're going through, you can call us any time, from any phone for FREE.
+- id: res.uk.crisis.nhs111
+  version: 1
+  source_url: https://www.nhs.uk/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/
+  checked_on: '2026-11-27'
+  region: UK
+  kind: crisis
+  status: verified
+  label: NHS 111
+  contact: Call 111 and select the mental health option
+  quote: call 111 and select the mental health option
+- id: res.ca.crisis.988
+  version: 1
+  source_url: https://988.ca/
+  checked_on: '2026-11-27'
+  region: CA
+  kind: crisis
+  status: verified
+  label: 9-8-8 Suicide Crisis Helpline
+  contact: Call or text 9-8-8
+  quote: '"Call 9-8-8", "Text 9-8-8", "A safe space to talk, 24 hours a day, every day of the year."'
+- id: res.au.crisis.lifeline
+  version: 1
+  source_url: https://www.lifeline.org.au/
+  checked_on: '2026-11-27'
+  region: AU
+  kind: crisis
+  status: verified
+  label: Lifeline
+  contact: Call 13 11 14
+  quote: 24 hour crisis support and suicide prevention services
+- id: res.ie.crisis.samaritans
+  version: 1
+  source_url: https://www.samaritans.org/how-we-can-help/contact-samaritan/
+  checked_on: '2026-11-27'
+  region: IE
+  kind: crisis
+  status: unverified
+  label: Samaritans
+  contact: Call 116 123
+  quote: ''
+  note: 'UNVERIFIED for Ireland: the Irish Samaritans page redirected to a 404. The UK page does not list an Irish number.
+    Not shown.'
+- id: res.in.crisis.telemanas
+  version: 1
+  source_url: https://telemanas.mohfw.gov.in/
+  checked_on: '2026-11-27'
+  region: IN
+  kind: crisis
+  status: unverified
+  label: Tele-MANAS
+  contact: Call 14416
+  quote: ''
+  note: 'UNVERIFIED: the Tele-MANAS site failed TLS verification on 2026-11-27 and could not be read. The number is from memory.
+    Not shown.'
+- id: res.uk.ed.beat
+  version: 1
+  source_url: https://www.beateatingdisorders.org.uk/get-information-and-support/get-help-for-myself/support-now/
+  checked_on: '2026-11-27'
+  region: UK
+  kind: ed
+  status: verified
+  label: Beat eating disorders helpline
+  contact: Call 0808 801 0677 (3pm to 8pm, Monday to Friday)
+  quote: Our Helplines are open 3pm-8pm, Monday to Friday.
+- id: res.us.ed.anad
+  version: 1
+  source_url: https://anad.org/get-support/eating-disorders-helpline/
+  checked_on: '2026-11-27'
+  region: US
+  kind: ed
+  status: unverified
+  label: ANAD eating disorders helpline
+  contact: ''
+  quote: Our free eating disorders Helpline provides emotional support and referrals.
+  note: 'UNVERIFIED: the ANAD page confirms a free helpline but the page text fetched did not include the number or hours.
+    Not shown. The NEDA helpline was closed in 2023 (from memory: UNVERIFIED, the official NEDA pages returned HTTP 403 on
+    2026-11-27); do not point to it.'
+- id: res.us.poison
+  version: 1
+  source_url: https://www.poison.org/
+  checked_on: '2026-11-27'
+  region: US
+  kind: poison
+  status: verified
+  label: Poison Help
+  contact: Call 1-800-222-1222  # secret-scan: allow phi-scan: allow
+  quote: call a poison center at 1-800-222-1222  # secret-scan: allow phi-scan: allow

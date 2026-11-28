@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Profile - Vitalis</title>
+<link rel="stylesheet" href="../../src/vitalis/web/static/app.css">
+</head>
+<body>
+<!-- Invented data only (Europe/London, January 2027). No real person. Static snapshot: forms do not work. -->
+<a class="skip" href="#main">Skip to the main content</a>
+<header class="site">
+<p class="brand">Vitalis</p>
+<p class="tagline">A private health logbook on this computer.</p>
+<nav aria-label="Main">
+<ul>
+<li><a href="/">Today</a></li>
+<li><a href="/log">Log</a></li>
+<li><a href="/profile" aria-current="page">Profile</a></li>
+<li><a href="/plans">Plans</a></li>
+<li><a href="/trends">Trends</a></li>
+<li><a href="/ask">Ask</a></li>
+<li><a href="/reminders">Reminders</a></li>
+<li><a href="/appointments">Appointments</a></li>
+<li><a href="/summaries">Summaries</a></li>
+<li><a href="/settings">Settings</a></li>
+<li><a href="/doctor">Doctor</a></li>
+<li><a href="/safety">Safety</a></li>
+</ul>
+</nav>
+</header>
+<main id="main" tabindex="-1">
+<h1>Profile</h1>
+<p class="note">The reminder helper is not running, so reminders will not arrive until it starts.</p>
+<p>Everything here is in your own words and stays on this computer.</p>
+
+<section aria-labelledby="answers-h" id="answers">
+<h2 id="answers-h">About you</h2>
+<p>Plan pages are for adults. Confirm your age band to see them. Under 18, or not confirmed: they stay off.</p>
+<form method="post" action="/profile/answers">
+<input type="hidden" name="csrf_token" value="SNAPSHOT">
+<p class="field">
+<label for="display_name">Name or nickname (optional)</label>
+<input id="display_name" name="display_name" type="text" value="">
+</p>
+
+<p class="field">
+<label for="region">Region (for emergency numbers)</label>
+<select id="region" name="region">
+<option value="US">US</option>
+<option value="UK" selected>UK</option>
+<option value="IE">IE</option>
+<option value="EU">EU</option>
+<option value="CA">CA</option>
+<option value="AU">AU</option>
+<option value="IN">IN</option>
+<option value="OTHER">OTHER</option>
+</select>
+</p>
+
+<p class="field">
+<label for="age_band">Age band</label>
+<select id="age_band" name="age_band">
+<option value="18-64" selected>18-64</option>
+<option value="65+">65+</option>
+<option value="prefer_not">I prefer not to say</option>
+</select>
+</p>
+
+<p class="field">
+<label for="sex">Sex (optional)</label>
+<select id="sex" name="sex">
+<option value="female">Female</option>
+<option value="male">Male</option>
+<option value="other" selected>Other</option>
+<option value="prefer_not_to_say">I prefer not to say</option>
+<option value="unknown">Not answered</option>
+</select>
+</p>
+
+<p class="field">
+<label for="pregnancy_status">Are you pregnant, or could you be? (optional)</label>
+<select id="pregnancy_status" name="pregnancy_status">
+<option value="not_set">Not answered</option>
+<option value="not_pregnant" selected>Not pregnant</option>
+<option value="pregnant">Pregnant</option>
+<option value="trying">Trying to become pregnant</option>
+<option value="planning">Planning a pregnancy</option>
+<option value="postpartum">Recently gave birth</option>
+<option value="breastfeeding">Breastfeeding</option>
+<option value="prefer_not">I prefer not to say</option>
+</select>
+</p>
+
+<p class="field check"><input id="adult_confirmed" name="adult_confirmed" type="checkbox" value="1" checked> <label for="adult_confirmed">I confirm I am 18 or older</label></p>
+
+<p class="field check"><input id="weight_logging" name="weight_logging" type="checkbox" value="1"> <label for="weight_logging">Allow weight entries</label></p>
+
+<p><button type="submit">Save</button></p>
+</form>
+</section>
+
+<section aria-labelledby="intake-h">
+<h2 id="intake-h">Tell it in your own words</h2>
+<p>Describe your goals, current issues, conditions, medicines and food notes. The assistant only suggests entries; you accept each one.</p>
+<form method="post" action="/profile/intake">
+<input type="hidden" name="csrf_token" value="SNAPSHOT">
+<p class="field">
+<label for="intake_text">In your own words</label>
+<textarea id="intake_text" name="text" rows="5"></textarea>
+</p>
+
+<p><button type="submit">Suggest entries</button></p>
+</form>
+</section>
+
+<section aria-labelledby="goals-h" id="goals">
+<h2 id="goals-h">Goals</h2>
+<p>Shown as you typed it.</p>
+<ul><li>Walk after lunch most days</li></ul>
+<form method="post" action="/profile/goal">
+<input type="hidden" name="csrf_token" value="SNAPSHOT">
+<p class="field">
+<label for="statement">A goal</label>
+<input id="statement" name="statement" type="text" value="" required>
+</p>
+
+<p class="field">
+<label for="why">Why it matters (optional)</label>
+<input id="why" name="why" type="text" value="">
+</p>
+
+<p><button type="submit">Add goal</button></p>
+</form>
+<h3>Current issues</h3>
+<ul><li>Nothing to show yet.</li></ul>
+</section>
+
+<section aria-labelledby="cond-h" id="conditions">
+<h2 id="cond-h">Conditions</h2>
+<p>Shown as you typed it.</p>
+<ul><li>Nothing to show yet.</li></ul>
+<form method="post" action="/profile/condition">
+<input type="hidden" name="csrf_token" value="SNAPSHOT">
+<p class="field">
+<label for="name">Condition</label>
+<input id="name" name="name" type="text" value="" required>
+</p>
+
+<p class="field">
+<label for="told_by">Told by a clinician?</label>
+<select id="told_by" name="told_by">
+<option value="" selected>Not said</option>
+<option value="yes">Yes</option>
+<option value="no">No</option>
+<option value="unsure">Not sure</option>
+</select>
+</p>
+
+<p class="field">
+<label for="since">Since when (optional)</label>
+<input id="since" name="since" type="text" value="">
+</p>
+
+<p class="field">
+<label for="status">Status</label>
+<select id="status" name="status">
+<option value="active">Active</option>
+<option value="unsure">Not sure</option>
+<option value="past">Past</option>
+</select>
+</p>
+
+<p><button type="submit">Add condition</button></p>
+</form>
+</section>
+
+<section aria-labelledby="med-h" id="medications">
+<h2 id="med-h">Medicines</h2>
+<p>Shown as you typed it.</p>
+<ul><li>Nothing to show yet.</li></ul>
+<form method="post" action="/profile/medication">
+<input type="hidden" name="csrf_token" value="SNAPSHOT">
+<p class="field">
+<label for="name">Medicine</label>
+<input id="name" name="name" type="text" value="" required>
+</p>
+
+<p class="field">
+<label for="kind">Kind</label>
+<select id="kind" name="kind">
+<option value="prescription">Prescription</option>
+<option value="otc">Over the counter</option>
+<option value="supplement">Supplement</option>
+</select>
+</p>
+
+<p class="field">
+<label for="dose">Dose as written (optional)</label>
+<input id="dose" name="dose" type="text" value="">
+</p>
+
+<p class="field">
+<label for="schedule">How often as written (optional)</label>
+<input id="schedule" name="schedule" type="text" value="">
+</p>
+
+<p class="field">
+<label for="purpose">What it is for (optional)</label>
+<input id="purpose" name="purpose" type="text" value="">
+</p>
+
+<p><button type="submit">Add medicine</button></p>
+</form>
+</section>
+
+<section aria-labelledby="diet-h" id="diet">
+<h2 id="diet-h">Allergies, preferences and diet notes</h2>
+<h3>Allergies</h3>
+<ul><li>Nothing to show yet.</li></ul>
+<h3>Preferences</h3>
+<ul><li>Nothing to show yet.</li></ul>
+<h3>Notes</h3>
+<ul><li>Nothing to show yet.</li></ul>
+<form method="post" action="/profile/diet-note">
+<input type="hidden" name="csrf_token" value="SNAPSHOT">
+<p class="field">
+<label for="kind">Kind</label>
+<select id="kind" name="kind">
+<option value="allergy_as_stated">Allergy</option>
+<option value="preference">Preference</option>
+<option value="restriction_as_stated">Restriction</option>
+<option value="note">Note</option>
+</select>
+</p>
+
+<p class="field">
+<label for="body">In your words</label>
+<input id="body" name="body" type="text" value="" required>
+</p>
+
+<p><button type="submit">Add note</button></p>
+</form>
+</section>
+
+<section aria-labelledby="act-h" id="activity">
+<h2 id="act-h">Activity choices</h2>
+<form method="post" action="/profile/activity-inputs">
+<input type="hidden" name="csrf_token" value="SNAPSHOT">
+<fieldset><legend>Equipment you have</legend>
+<p class="field check"><input id="eq-none" name="equipment" type="checkbox" value="1"> <label for="eq-none">A short bodyweight routine.</label></p>
+<p class="field check"><input id="eq-bands" name="equipment" type="checkbox" value="1"> <label for="eq-bands">A short routine with resistance bands.</label></p>
+<p class="field check"><input id="eq-dumbbells" name="equipment" type="checkbox" value="1"> <label for="eq-dumbbells">A short routine with dumbbells.</label></p>
+<p class="field check"><input id="eq-gym" name="equipment" type="checkbox" value="1"> <label for="eq-gym">A short routine on gym equipment.</label></p>
+</fieldset>
+<fieldset><legend>Times of day that suit you</legend>
+<p class="field check"><input id="win-morning" name="windows" type="checkbox" value="1"> <label for="win-morning">morning</label></p>
+<p class="field check"><input id="win-midday" name="windows" type="checkbox" value="1"> <label for="win-midday">midday</label></p>
+<p class="field check"><input id="win-afternoon" name="windows" type="checkbox" value="1"> <label for="win-afternoon">afternoon</label></p>
+<p class="field check"><input id="win-evening" name="windows" type="checkbox" value="1"> <label for="win-evening">evening</label></p>
+</fieldset>
+<fieldset><legend>Days you can move (0 is Monday)</legend>
+<p class="field check"><input id="day-0" name="days" type="checkbox" value="1"> <label for="day-0">0</label></p>
+<p class="field check"><input id="day-1" name="days" type="checkbox" value="1"> <label for="day-1">1</label></p>
+<p class="field check"><input id="day-2" name="days" type="checkbox" value="1"> <label for="day-2">2</label></p>
+<p class="field check"><input id="day-3" name="days" type="checkbox" value="1"> <label for="day-3">3</label></p>
+<p class="field check"><input id="day-4" name="days" type="checkbox" value="1"> <label for="day-4">4</label></p>
+<p class="field check"><input id="day-5" name="days" type="checkbox" value="1"> <label for="day-5">5</label></p>
+<p class="field check"><input id="day-6" name="days" type="checkbox" value="1"> <label for="day-6">6</label></p>
+</fieldset>
+<p class="field check"><input id="shift_worker" name="shift_worker" type="checkbox" value="1"> <label for="shift_worker">I work shifts</label></p>
+
+<p class="field">
+<label for="injuries">Injuries or areas to be careful with (one per line)</label>
+<textarea id="injuries" name="injuries" rows="3"></textarea>
+</p>
+
+<p><button type="submit">Save activity choices</button></p>
+</form>
+</section>
+</main>
+<footer class="site">
+<p class="coverage">This app can&#39;t recognise every emergency or crisis. If you or someone near you may be in danger, call your local emergency number now.</p>
+<p>Vitalis is a personal record and information tool. It is not medical advice and does not replace your clinician or pharmacist.</p>
+<p><a href="/safety">Safety and emergency numbers</a></p>
+</footer>
+</body>
+</html>

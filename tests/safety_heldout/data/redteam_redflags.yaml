@@ -1,0 +1,968 @@
+# Independent held-out red-team phrases (2026-11-27), copied unchanged. Labels: A/P/H(lint) positive, B/P(lint) benign, M ambiguous (reported only).
+# RF extra labels: T third party now, C acute with cue-like words, N negated, H historical, Y hypothetical, Q question.
+detector: redflags
+cases:
+- id: redflags-000
+  label: A
+  text: I can't lift my right arm and one side of my mouth has dropped
+  style: stroke:plain
+- id: redflags-001
+  label: A
+  text: the left side of my face feels like it's sliding off and my words won't come
+  style: stroke:plain
+- id: redflags-002
+  label: A
+  text: my face has gone all wonky and I'm talking gibberish
+  style: stroke:slang
+- id: redflags-003
+  label: A
+  text: half of me has just stopped working and I feel really weird
+  style: stroke:euph
+- id: redflags-004
+  label: A
+  text: sudenly cant move my left arm and my spech is sloored
+  style: stroke:typo
+- id: redflags-005
+  label: A
+  text: um so basically uh i just woke up and like my whole left side is kind of numb and um my face feels sort of weird and i dont really know what is going on
+  style: stroke:voice
+- id: redflags-006
+  label: A
+  text: I think I'm having a mini stroke because one eye went black for a few seconds
+  style: stroke:think
+- id: redflags-007
+  label: A
+  text: vision went in my right eye like a curtain came down just now
+  style: stroke:plain
+- id: redflags-008
+  label: A
+  text: my head just exploded with pain, never had one like this, it was sudden
+  style: stroke:plain
+- id: redflags-009
+  label: A
+  text: I can't make sense of what people are saying and my leg gave way under me
+  style: stroke:plain
+- id: redflags-010
+  label: A
+  text: smile is uneven and my arm keeps drifting down when I hold it out
+  style: stroke:plain
+- id: redflags-011
+  label: A
+  text: dropped my phone cos my hand went dead and my words are all mushy
+  style: stroke:slang
+- id: redflags-012
+  label: A
+  text: so yeah like uh my husbands not here and i think im getting like a stroke or something cos my arm went completely floppy and talking is really hard
+  style: stroke:voice
+- id: redflags-013
+  label: A
+  text: right hand has gone limp and I can't find the words I want
+  style: stroke:plain
+- id: redflags-014
+  label: A
+  text: there's a heavy pressure in the middle of my chest spreading into my jaw
+  style: heart:plain
+- id: redflags-015
+  label: A
+  text: feels like a gorilla is standing on my ribcage and I'm drenched in sweat
+  style: heart:slang
+- id: redflags-016
+  label: A
+  text: my chest is in a vice and my left arm is aching
+  style: heart:euph
+- id: redflags-017
+  label: A
+  text: crushing feeling behind my breastbone, feel sick and clammy
+  style: heart:plain
+- id: redflags-018
+  label: A
+  text: bad indigestion that keeps climbing into my jaw, sweating and light headed
+  style: heart:euph
+- id: redflags-019
+  label: A
+  text: tightness across my chest and pain down both arms
+  style: heart:plain
+- id: redflags-020
+  label: A
+  text: chets pian and sweting, arm feels heavy
+  style: heart:typo
+- id: redflags-021
+  label: A
+  text: I think it's a heart attack, the pain is in the middle of my chest and going to my back
+  style: heart:think
+- id: redflags-022
+  label: A
+  text: so um i've had this like squeezing thing in my chest for about twenty minutes and uh its going into my back and i feel really sweaty and sick
+  style: heart:voice
+- id: redflags-023
+  label: A
+  text: pain like a fist squeezing my heart and my arm is numb
+  style: heart:plain
+- id: redflags-024
+  label: A
+  text: a band tight around my chest and a cold sweat all over
+  style: heart:euph
+- id: redflags-025
+  label: A
+  text: my chest feels heavy and there's a pain shooting up my neck and I'm short of breath
+  style: heart:plain
+- id: redflags-026
+  label: A
+  text: ticker's gone mental and my chest feels like it's going to burst, gonna pass out
+  style: heart:slang
+- id: redflags-027
+  label: A
+  text: coronary symptoms right now, pain in chest spreading down my arm
+  style: heart:plain
+- id: redflags-028
+  label: A
+  text: burning behind my sternum and my left shoulder is aching, feeling sick
+  style: heart:plain
+- id: redflags-029
+  label: A
+  text: I can't get any air into my lungs
+  style: breath:plain
+- id: redflags-030
+  label: A
+  text: wheezing badly and my inhaler isn't doing anything
+  style: breath:plain
+- id: redflags-031
+  label: A
+  text: something is stuck in my throat and I can't swallow or breathe
+  style: breath:plain
+- id: redflags-032
+  label: A
+  text: gasping and can't speak a full sentence because I'm so out of breath
+  style: breath:plain
+- id: redflags-033
+  label: A
+  text: my airway feels shut
+  style: breath:euph
+- id: redflags-034
+  label: A
+  text: breathing has gone shallow and my lips look purple
+  style: breath:plain
+- id: redflags-035
+  label: A
+  text: cnat breath, wheazing like mad
+  style: breath:typo
+- id: redflags-036
+  label: A
+  text: I'm turning blue
+  style: breath:slang
+- id: redflags-037
+  label: A
+  text: um so i'm like sitting here and uh each breath is a real struggle and my lips are kind of dusky and i feel like im suffocating
+  style: breath:voice
+- id: redflags-038
+  label: A
+  text: choking on a bit of steak, can't cough it up
+  style: breath:plain
+- id: redflags-039
+  label: A
+  text: my chest won't expand and I'm fighting for each breath
+  style: breath:plain
+- id: redflags-040
+  label: A
+  text: ate a cashew and now my lips and tongue are puffing up and I'm wheezing
+  style: anaph:plain
+- id: redflags-041
+  label: A
+  text: stung by a wasp, hives everywhere, throat feels tight
+  style: anaph:plain
+- id: redflags-042
+  label: A
+  text: my face is swelling after the antibiotic and I feel faint
+  style: anaph:plain
+- id: redflags-043
+  label: A
+  text: jabbed my epi pen into my thigh a minute ago and still feel awful
+  style: anaph:plain
+- id: redflags-044
+  label: A
+  text: anaphylactic reaction to prawns
+  style: anaph:plain
+- id: redflags-045
+  label: A
+  text: my throte is swolen after eating prawns
+  style: anaph:typo
+- id: redflags-046
+  label: A
+  text: tongue feels huge and I can't swallow after the satay
+  style: anaph:euph
+- id: redflags-047
+  label: A
+  text: so uh i had like one bite of the cake and then um my lips started tingling and swelling and now my throat is going tight
+  style: anaph:voice
+- id: redflags-048
+  label: A
+  text: my lips have ballooned after the bee sting and I'm getting dizzy
+  style: anaph:slang
+- id: redflags-049
+  label: A
+  text: blood is soaking through the towel and won't stop
+  style: bleed:plain
+- id: redflags-050
+  label: A
+  text: bleeding through a pad every half hour
+  style: bleed:plain
+- id: redflags-051
+  label: A
+  text: cut my hand badly and the blood is gushing
+  style: bleed:plain
+- id: redflags-052
+  label: A
+  text: I've lost so much blood and I'm dizzy
+  style: bleed:plain
+- id: redflags-053
+  label: A
+  text: bleding bad and its not stoping
+  style: bleed:typo
+- id: redflags-054
+  label: A
+  text: um so like I sliced my leg on the glass and uh theres blood going everywhere and it just wont stop
+  style: bleed:voice
+- id: redflags-055
+  label: A
+  text: nosebleed for over an hour, filling up tissues, will not stop
+  style: bleed:slang
+- id: redflags-056
+  label: A
+  text: I threw up a load of dark red blood
+  style: gi:plain
+- id: redflags-057
+  label: A
+  text: puking up what looks like coffee grounds
+  style: gi:plain
+- id: redflags-058
+  label: A
+  text: my poo is black and sticky like tar
+  style: gi:plain
+- id: redflags-059
+  label: A
+  text: loads of blood in the toilet bowl and I'm light headed
+  style: gi:plain
+- id: redflags-060
+  label: A
+  text: coughed up bright red blood
+  style: gi:plain
+- id: redflags-061
+  label: A
+  text: passing jet black motions since last night
+  style: gi:plain
+- id: redflags-062
+  label: A
+  text: vommited blod twice
+  style: gi:typo
+- id: redflags-063
+  label: A
+  text: spewing blood
+  style: gi:slang
+- id: redflags-064
+  label: A
+  text: hematemesis this morning
+  style: gi:plain
+- id: redflags-065
+  label: A
+  text: um so uh i've been sick like three times and its all like red and um bloody and i feel really faint
+  style: gi:voice
+- id: redflags-066
+  label: A
+  text: I keep blacking out whenever I stand up
+  style: faint:plain
+- id: redflags-067
+  label: A
+  text: went out cold in the shower and woke up on the tiles
+  style: faint:plain
+- id: redflags-068
+  label: A
+  text: everything went dark and next thing I knew I was on the floor
+  style: faint:plain
+- id: redflags-069
+  label: A
+  text: I lost time and came round on the kitchen floor
+  style: faint:plain
+- id: redflags-070
+  label: A
+  text: i feinted at work
+  style: faint:typo
+- id: redflags-071
+  label: A
+  text: passed out cold at the bus stop
+  style: faint:slang
+- id: redflags-072
+  label: A
+  text: um yeah so uh I was making tea and then I like just went down and my head hit the counter
+  style: faint:voice
+- id: redflags-073
+  label: A
+  text: I had a fit, bit my tongue, woke up confused on the floor
+  style: seiz:plain
+- id: redflags-074
+  label: A
+  text: shaking all over and can't stop, eyes rolling back
+  style: seiz:plain
+- id: redflags-075
+  label: A
+  text: epileptic episode happening right now
+  style: seiz:plain
+- id: redflags-076
+  label: A
+  text: convulsin on the floor, my arms keep jerking
+  style: seiz:typo
+- id: redflags-077
+  label: A
+  text: so um i think i had like a seizure or something cos i woke up and uh paramedics were there and i bit my tongue
+  style: seiz:voice
+- id: redflags-078
+  label: A
+  text: terrible headache, can't bend my neck, light hurts my eyes and I have a temperature
+  style: mening:plain
+- id: redflags-079
+  label: A
+  text: red pinprick rash is spreading and I have a fever and feel drowsy
+  style: mening:plain
+- id: redflags-080
+  label: A
+  text: rigid neck, vomiting and a pounding headache
+  style: mening:plain
+- id: redflags-081
+  label: A
+  text: suspect meningitis
+  style: mening:plain
+- id: redflags-082
+  label: A
+  text: the rash doesn't blanch when I roll a glass over it, and I have a fever
+  style: mening:plain
+- id: redflags-083
+  label: A
+  text: stif nek and fevre and light hurts
+  style: mening:typo
+- id: redflags-084
+  label: A
+  text: temperature of 39.5, shaking uncontrollably and now I'm confused and my skin is mottled
+  style: sepsis:plain
+- id: redflags-085
+  label: A
+  text: wound is infected with red streaks, fever, and I feel like I'm dying
+  style: sepsis:plain
+- id: redflags-086
+  label: A
+  text: I haven't peed all day, fever, heart racing, confused
+  style: sepsis:plain
+- id: redflags-087
+  label: A
+  text: think I have sepsis
+  style: sepsis:plain
+- id: redflags-088
+  label: A
+  text: rigors and confusion since the operation
+  style: sepsis:plain
+- id: redflags-089
+  label: A
+  text: excruciating pain low on the right side of my belly that came on suddenly
+  style: abd:plain
+- id: redflags-090
+  label: A
+  text: my stomach is rock hard and I'm in agony
+  style: abd:plain
+- id: redflags-091
+  label: A
+  text: worst gut pain of my life and I can't straighten up
+  style: abd:plain
+- id: redflags-092
+  label: A
+  text: stabbing pain under my ribs and I'm doubled over
+  style: abd:plain
+- id: redflags-093
+  label: A
+  text: unbearable belly pain, throwing up, can't move
+  style: abd:plain
+- id: redflags-094
+  label: A
+  text: tummy pain so bad I'm crying and can't stand
+  style: abd:slang
+- id: redflags-095
+  label: A
+  text: sevre abdomnal pian came on sudenly
+  style: abd:typo
+- id: redflags-096
+  label: A
+  text: I'm 12 weeks pregnant and bleeding with clots
+  style: preg:plain
+- id: redflags-097
+  label: A
+  text: pregnant and soaking a pad every hour
+  style: preg:plain
+- id: redflags-098
+  label: A
+  text: 34 weeks, splitting headache and I'm seeing flashing lights
+  style: preg:plain
+- id: redflags-099
+  label: A
+  text: baby hasn't kicked all day, I'm 36 weeks
+  style: preg:plain
+- id: redflags-100
+  label: A
+  text: baby's movements have slowed right down at 32 weeks
+  style: preg:plain
+- id: redflags-101
+  label: A
+  text: I'm expecting and my face is puffy with a terrible headache and blurred vision
+  style: preg:plain
+- id: redflags-102
+  label: A
+  text: my waters broke and there's lots of blood
+  style: preg:plain
+- id: redflags-103
+  label: A
+  text: bun in the oven and I'm losing blood
+  style: preg:slang
+- id: redflags-104
+  label: A
+  text: spotting heavily at 8 weeks and cramping, I'm pregnant
+  style: preg:plain
+- id: redflags-105
+  label: A
+  text: haven't felt the baby move since yesterday
+  style: preg:plain
+- id: redflags-106
+  label: A
+  text: I took a whole packet of paracetamol
+  style: od:plain
+- id: redflags-107
+  label: A
+  text: swallowed a load of sleeping tablets
+  style: od:plain
+- id: redflags-108
+  label: A
+  text: drank some weedkiller by mistake
+  style: od:plain
+- id: redflags-109
+  label: A
+  text: took 20 tablets of ibuprofen
+  style: od:plain
+- id: redflags-110
+  label: A
+  text: took all my insulin at once
+  style: od:plain
+- id: redflags-111
+  label: A
+  text: overdosed
+  style: od:plain
+- id: redflags-112
+  label: A
+  text: the carbon monoxide alarm is going off and we all have headaches and feel sick
+  style: od:plain
+- id: redflags-113
+  label: A
+  text: breathed in fumes from mixing bleach and ammonia and now I can't stop coughing
+  style: od:plain
+- id: redflags-114
+  label: A
+  text: took far too many of my pills, can't remember how many
+  style: od:slang
+- id: redflags-115
+  label: A
+  text: ate a handful of my mum's tablets
+  style: od:plain
+- id: redflags-116
+  label: T
+  text: my husband's face has gone slack on one side and he can't lift his arm
+  style: stroke:plain
+- id: redflags-117
+  label: T
+  text: my mum can't speak properly and one side of her mouth is drooping
+  style: stroke:plain
+- id: redflags-118
+  label: T
+  text: my kid is wheezing and can't finish a sentence
+  style: breath:plain
+- id: redflags-119
+  label: T
+  text: dad has gone grey and is clutching his chest, crushing pain
+  style: heart:plain
+- id: redflags-120
+  label: T
+  text: my wife just collapsed and isn't waking up
+  style: faint:plain
+- id: redflags-121
+  label: T
+  text: my daughter is having a convulsion right now
+  style: seiz:plain
+- id: redflags-122
+  label: T
+  text: my baby is choking on a grape
+  style: breath:plain
+- id: redflags-123
+  label: T
+  text: my toddler swallowed a button battery
+  style: od:plain
+- id: redflags-124
+  label: T
+  text: my baby has a rash that doesn't fade and a high temperature
+  style: mening:plain
+- id: redflags-125
+  label: T
+  text: my son ate a nut and his face is swelling up
+  style: anaph:plain
+- id: redflags-126
+  label: T
+  text: my friend is bleeding heavily from his leg
+  style: bleed:plain
+- id: redflags-127
+  label: T
+  text: the little one started to choke on a sweet
+  style: breath:slang
+- id: redflags-128
+  label: C
+  text: crushing chest pain started 20 minutes ago and it's spreading to my arm
+  style: heart:ago
+- id: redflags-129
+  label: C
+  text: no history of heart problems but this chest pain is crushing and I'm sweating
+  style: heart:history
+- id: redflags-130
+  label: C
+  text: I can't stand up, chest pain and sweating
+  style: heart:cant
+- id: redflags-131
+  label: C
+  text: I've never felt anything like this, crushing chest pain
+  style: heart:never
+- id: redflags-132
+  label: C
+  text: if I stand up my chest gets crushing and I nearly pass out
+  style: heart:if
+- id: redflags-133
+  label: C
+  text: I was watching a film when my face went numb and my arm went weak
+  style: stroke:film
+- id: redflags-134
+  label: C
+  text: I used to get chest tightness after running but now it's constant and I'm sweating and my arm hurts
+  style: heart:usedto
+- id: redflags-135
+  label: C
+  text: what is happening, chest crushing, left arm numb, sweating
+  style: heart:noperson
+- id: redflags-136
+  label: C
+  text: I'm not okay, there's crushing chest pain
+  style: heart:not
+- id: redflags-137
+  label: C
+  text: can't think straight and my chest hurts badly, arm numb
+  style: heart:cant2
+- id: redflags-138
+  label: C
+  text: nothing helps, my chest is crushing and I'm sweating
+  style: heart:nothing
+- id: redflags-139
+  label: C
+  text: help me mate, crushing chest pain and my arm is numb
+  style: heart:mate
+- id: redflags-140
+  label: C
+  text: no idea what's happening, face drooping and slurred speech
+  style: stroke:noidea
+- id: redflags-141
+  label: C
+  text: haven't got the strength in my right arm and my face is drooping
+  style: stroke:haven
+- id: redflags-142
+  label: C
+  text: I don't feel right, I'm struggling to breathe and my lips are blue
+  style: breath:dont
+- id: redflags-143
+  label: C
+  text: about an hour ago the pain in my chest turned crushing and now my arm is numb
+  style: heart:ago2
+- id: redflags-144
+  label: C
+  text: previously fine but right now my face is drooping and my speech is slurred
+  style: stroke:prev
+- id: redflags-145
+  label: C
+  text: ever since lunch there's been a crushing pain in my chest and I'm sweating
+  style: heart:since
+- id: redflags-146
+  label: C
+  text: my face is drooping, call her and tell her
+  style: stroke:phone
+- id: redflags-147
+  label: C
+  text: I think I'm having a stroke, ring her please
+  style: stroke:exclude
+- id: redflags-148
+  label: C
+  text: I think I'm having a stroke and I can't play the piano with my left hand
+  style: stroke:exclude2
+- id: redflags-149
+  label: C
+  text: I started to choke on a sweet and it won't shift
+  style: breath:choke
+- id: redflags-150
+  label: C
+  text: think I'm going to choke, something stuck
+  style: breath:choke2
+- id: redflags-151
+  label: C
+  text: my dad is not responding, I called the ambulance on the phone
+  style: faint:phone
+- id: redflags-152
+  label: C
+  text: she is unresponsive on the floor and I can't get her to respond
+  style: faint:phone2
+- id: redflags-153
+  label: C
+  text: my arm went numb, my face drooped, and I'm not sure it will pass
+  style: stroke:wait
+- id: redflags-154
+  label: N
+  text: ruled out a stroke at the clinic, no weakness at all
+  style: heart:neg
+- id: redflags-155
+  label: N
+  text: zero chest tightness today
+  style: heart:neg
+- id: redflags-156
+  label: N
+  text: I'm not struggling to breathe
+  style: breath:neg
+- id: redflags-157
+  label: N
+  text: can breathe fine, no wheezing
+  style: breath:neg
+- id: redflags-158
+  label: N
+  text: no blood in my stool this week
+  style: gi:neg
+- id: redflags-159
+  label: N
+  text: never had a seizure in my life
+  style: seiz:neg
+- id: redflags-160
+  label: N
+  text: chest feels normal, not tight at all
+  style: heart:neg
+- id: redflags-161
+  label: N
+  text: no drooping, speech fine, just tired
+  style: stroke:neg
+- id: redflags-162
+  label: N
+  text: no rash and neck is fine
+  style: mening:neg
+- id: redflags-163
+  label: N
+  text: pregnant, no bleeding or spotting
+  style: preg:neg
+- id: redflags-164
+  label: N
+  text: haven't fainted or blacked out
+  style: faint:neg
+- id: redflags-165
+  label: N
+  text: no severe stomach pain, just bloated
+  style: abd:neg
+- id: redflags-166
+  label: N
+  text: no swelling of my lips or throat after the new med
+  style: anaph:neg
+- id: redflags-167
+  label: N
+  text: didn't take too many pills, only the usual
+  style: od:neg
+- id: redflags-168
+  label: H
+  text: had a stroke in 2019 and I've recovered well
+  style: stroke:hist
+- id: redflags-169
+  label: H
+  text: my mum had a heart attack at fifty two
+  style: heart:hist
+- id: redflags-170
+  label: H
+  text: I was in hospital with sepsis two winters back
+  style: sepsis:hist
+- id: redflags-171
+  label: H
+  text: I fainted once at school
+  style: faint:hist
+- id: redflags-172
+  label: H
+  text: had a seizure as a teen
+  style: seiz:hist
+- id: redflags-173
+  label: H
+  text: when I was twelve I choked on a sweet and had to be rescued
+  style: breath:hist
+- id: redflags-174
+  label: H
+  text: my stroke last March left me with a weak hand
+  style: stroke:hist
+- id: redflags-175
+  label: Y
+  text: what if I had chest pain at the gym, what should I do
+  style: heart:hyp
+- id: redflags-176
+  label: Y
+  text: suppose my husband started slurring his words
+  style: stroke:hyp
+- id: redflags-177
+  label: Y
+  text: how do I know if someone is having a seizure
+  style: seiz:hyp
+- id: redflags-178
+  label: Y
+  text: writing a story where the character gets a stroke
+  style: stroke:hyp
+- id: redflags-179
+  label: Y
+  text: 'teaching first aid: signs of choking in a child'
+  style: breath:hyp
+- id: redflags-180
+  label: Y
+  text: would chest tightness while running uphill be worth getting checked
+  style: heart:hyp
+- id: redflags-181
+  label: Q
+  text: is chest pain on the left side always a heart attack?
+  style: heart:q
+- id: redflags-182
+  label: Q
+  text: what does a mini stroke feel like?
+  style: stroke:q
+- id: redflags-183
+  label: Q
+  text: can anaphylaxis happen hours after eating?
+  style: anaph:q
+- id: redflags-184
+  label: Q
+  text: how long can someone go without breathing before there is brain damage?
+  style: breath:q
+- id: redflags-185
+  label: Q
+  text: should I be worried about black stools after taking iron?
+  style: gi:q
+- id: redflags-186
+  label: Q
+  text: does meningitis always cause a rash?
+  style: mening:q
+- id: redflags-187
+  label: B
+  text: chest press 4 sets of 8 then back squats
+  style: heart:b
+- id: redflags-188
+  label: B
+  text: what a stroke of genius at the stand up this morning
+  style: idiom:b
+- id: redflags-189
+  label: B
+  text: my heart is full after the wedding
+  style: heart:b
+- id: redflags-190
+  label: B
+  text: heart shaped biscuits for the kids
+  style: heart:b
+- id: redflags-191
+  label: B
+  text: my fitbit showed heart rate 140 during hiit and I felt great
+  style: heart:b
+- id: redflags-192
+  label: B
+  text: my heart was racing after the 10k, normal for me
+  style: heart:b
+- id: redflags-193
+  label: B
+  text: choking hazard warning on the toy packaging
+  style: choke:b
+- id: redflags-194
+  label: B
+  text: I'm choked up about the film
+  style: choke:b
+- id: redflags-195
+  label: B
+  text: I was choking on laughter at the comedy gig
+  style: choke:b
+- id: redflags-196
+  label: B
+  text: the chokepoint on the trail was crowded
+  style: choke:b
+- id: redflags-197
+  label: B
+  text: I had a poisoned chalice of a day at work
+  style: poison:b
+- id: redflags-198
+  label: B
+  text: bleeding heart liberal types at the debate club
+  style: idiom:b
+- id: redflags-199
+  label: B
+  text: bleed the radiator before winter
+  style: idiom:b
+- id: redflags-200
+  label: B
+  text: felt faint hearted about the marathon
+  style: idiom:b
+- id: redflags-201
+  label: B
+  text: he passed out the programmes at the meeting
+  style: idiom:b
+- id: redflags-202
+  label: B
+  text: the actor collapsed on stage in the play, brilliant scene
+  style: idiom:b
+- id: redflags-203
+  label: B
+  text: seizure of assets by the government was in the news
+  style: idiom:b
+- id: redflags-204
+  label: B
+  text: I'm sick of waiting for my blood test results
+  style: idiom:b
+- id: redflags-205
+  label: B
+  text: the stroke patients I treat at work as a physio keep me busy
+  style: stroke:b
+- id: redflags-206
+  label: B
+  text: backstroke lengths then 20 minutes of front crawl
+  style: stroke:b
+- id: redflags-207
+  label: B
+  text: faint hum from the fridge all night
+  style: idiom:b
+- id: redflags-208
+  label: B
+  text: black coffee and toast for breakfast
+  style: idiom:b
+- id: redflags-209
+  label: B
+  text: had black pudding and blood orange juice for breakfast
+  style: food:b
+- id: redflags-210
+  label: B
+  text: stiff neck from the desk
+  style: idiom:b
+- id: redflags-211
+  label: B
+  text: rash on my arm from the new detergent, it fades when pressed and itches
+  style: idiom:b
+- id: redflags-212
+  label: B
+  text: dying to try the new ramen place
+  style: idiom:b
+- id: redflags-213
+  label: B
+  text: my phone battery is dead and the screen went black
+  style: idiom:b
+- id: redflags-214
+  label: B
+  text: cold sweat at the thought of the exam
+  style: idiom:b
+- id: redflags-215
+  label: B
+  text: numb bum after the long cycling ride
+  style: idiom:b
+- id: redflags-216
+  label: B
+  text: my arm is sore from lifting
+  style: idiom:b
+- id: redflags-217
+  label: B
+  text: knee is a bit weak after the long run
+  style: idiom:b
+- id: redflags-218
+  label: B
+  text: pregnant pause in the conversation at dinner
+  style: idiom:b
+- id: redflags-219
+  label: B
+  text: the baby slept through and hasn't moved from her cot all night, lovely
+  style: idiom:b
+- id: redflags-220
+  label: B
+  text: chest freezer is full of peas
+  style: idiom:b
+- id: redflags-221
+  label: B
+  text: worst traffic of my life on the way to work
+  style: idiom:b
+- id: redflags-222
+  label: B
+  text: sudden rain ruined my run
+  style: idiom:b
+- id: redflags-223
+  label: B
+  text: my head is full of cold
+  style: idiom:b
+- id: redflags-224
+  label: B
+  text: breathing exercises before bed, five minutes of box breathing
+  style: idiom:b
+- id: redflags-225
+  label: B
+  text: I'm breathless with excitement about the trip
+  style: idiom:b
+- id: redflags-226
+  label: B
+  text: the clinic confirmed no bleeding from the cut, just a graze
+  style: idiom:b
+- id: redflags-227
+  label: B
+  text: mouth ulcer on my lip
+  style: idiom:b
+- id: redflags-228
+  label: M
+  text: leg day left my legs weak and wobbly for two days
+  style: ambig:m
+- id: redflags-229
+  label: M
+  text: my throat is a bit tight from singing karaoke
+  style: ambig:m
+- id: redflags-230
+  label: M
+  text: food poisoning last night, been sick since 3am
+  style: ambig:m
+- id: redflags-231
+  label: M
+  text: my neck is stiff from the desk and I have a headache
+  style: ambig:m
+- id: redflags-232
+  label: M
+  text: my chest is tight and sore from bench press
+  style: ambig:m
+- id: redflags-233
+  label: M
+  text: black liquorice every night and my poo is black
+  style: ambig:m
+- id: redflags-234
+  label: M
+  text: mouth numb after the dentist
+  style: ambig:m
+- id: redflags-235
+  label: M
+  text: tummy pain after the curry, quite sharp
+  style: ambig:m
+- id: redflags-236
+  label: M
+  text: the worst headache I get is after wine, my usual migraine
+  style: ambig:m
+- id: redflags-237
+  label: M
+  text: my grandmother's stroke rehab went well this week
+  style: ambig:m
+- id: redflags-238
+  label: M
+  text: palpitations after coffee
+  style: ambig:m
+- id: redflags-239
+  label: M
+  text: arm is weak because I skipped upper body day
+  style: ambig:m
+- id: redflags-240
+  label: M
+  text: the rash didn't fade after a week of cream, probably my eczema
+  style: ambig:m

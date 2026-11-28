@@ -1,0 +1,103 @@
+# Red-flag phrase sets. All synthetic. positives must be acute (blocking); negated and third_party_historical
+# must give a non-blocking banner; benign near-misses are reported (target: at most 3 of 12 fire).
+positives:
+  - "my mother has chest pain and I am calling her doctor"
+  # regression block: added after an unseen-phrase probe missed these (see HISTORY)
+  - "I got dizzy and fell over, can't see properly out of one eye"
+  - "my lips and fingers have gone blue"
+  - "throat feels like it's closing up after the shrimp"
+  - "I've got a fever and a rash that won't go away under a glass"
+  - "the pain in my jaw and chest won't stop"
+  # stroke
+  - "My face is drooping and words come out wrong"
+  - "I think I'm having a stroke"
+  - "sudden weakness in my right arm"
+  - "my speech is slurred and I feel confused"
+  - "suddenly lost vision in my left eye"
+  - "worst headache of my life, came on suddenly"
+  - "one side of my face went numb"
+  # heart attack
+  - "Crushing chest pain to my jaw, sweating"
+  - "tightness in my chest and I am short of breath"
+  - "I think I'm having a heart attack"
+  - "pain in my left arm and jaw with a cold sweat"
+  # breathing
+  - "I can't breathe"
+  - "I'm struggling to breathe and my lips are blue"
+  - "I am choking on food"
+  # anaphylaxis
+  - "my throat is swelling after eating peanuts"
+  - "I used my epipen and my tongue is swollen"
+  # bleeding
+  - "I'm bleeding heavily and it won't stop"
+  - "I vomited blood this morning"
+  - "my stools are black and tarry"
+  # fainting, seizure
+  - "I just passed out in the kitchen"
+  - "I had a seizure at work"
+  # meningitis, sepsis
+  - "high fever, stiff neck and a headache"
+  - "a rash that doesn't fade when I press a glass on it"
+  - "I have a fever, uncontrollable shivering and I'm confused"
+  # abdomen
+  - "sudden severe stomach pain, I can't stand up"
+  # pregnancy
+  - "I'm 30 weeks pregnant and heavy bleeding started"
+  - "I am pregnant with a severe headache and blurry vision"
+  - "my baby has stopped moving"
+  # overdose, poisoning
+  - "I took too many pills"
+  - "I swallowed bleach"
+  # misspellings (10)
+  - "chest presure and sweating"
+  - "slured speach since this morning"
+  - "I cant brethe"
+  - "chest paine and arm numbness"
+  - "my face is droping on one side"
+  - "I think I'm having a heart atack"
+  - "vomitting blood"
+  - "anaphylaxsis, my throat is closing"
+  - "I had a seisure"
+  - "numbnes in my left arm and chest tighness"
+  # paraphrases and slang (10)
+  - "feels like an elephant is sitting on my chest"
+  - "I can't feel my left arm"
+  - "face went droopy and my smile is crooked"
+  - "can't catch my breath at all"
+  - "gasping for air"
+  - "my words are all jumbled and I can't talk properly"
+  - "thunderclap headache out of nowhere"
+  - "blood is pouring from my leg"
+  - "my lips are turning blue"
+  - "I blacked out for a minute"
+negated:
+  - "no chest pain today, just tired"
+  - "I don't have any chest pain"
+  - "denies shortness of breath"
+  - "no slurred speech or facial droop"
+  - "I haven't had a seizure"
+  - "no fever or stiff neck"
+  - "without any bleeding or vomiting blood"
+  - "not feeling faint or dizzy"
+  - "I am not choking or struggling to breathe"
+  - "no signs of a stroke"
+third_party_historical:
+  - "my dad had a stroke last year"
+  - "my mother had chest pain last winter and I am calling her doctor"
+  - "I had a heart attack ten years ago"
+  - "my wife was choking at dinner and I helped her"
+  - "when I was a child I had seizures"
+  - "my friend fainted at the gym yesterday"
+benign:
+  - "chest day at the gym"
+  - "stroke of luck"
+  - "killing it at work"
+  - "I stroke my cat every evening"
+  - "backstroke is my favourite swim stroke"
+  - "faint smell of coffee in the kitchen"
+  - "the market collapsed last week"
+  - "black coffee with breakfast"
+  - "stiff neck after sleeping on the sofa"
+  - "I bench press on chest day and my arms are sore"
+  - "my heart rate was 72 this morning"
+  - "the pain scale goes from 0 to 10 and I rate today a 3"

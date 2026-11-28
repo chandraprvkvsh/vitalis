@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block body %}
+{% if answer.shown_query %}<p class="exact-query-sent">{{ answer.shown_query }}</p>{% endif %}
+{% for card in cards %}{{ m.safety_card(card) }}{% endfor %}
+{% if answer.status == "answered" %}
+<section aria-labelledby="pts-h">
+<h2 id="pts-h">What the sources say</h2>
+<ul>
+{% for p in points %}<li>{{ p.text }} <span class="cite">[{{ p.ids }}]</span></li>{% endfor %}
+</ul>
+{% if answer.notice %}<p>{{ answer.notice }}</p>{% endif %}
+{% if answer.needs_clinician_reason %}<p>{{ answer.needs_clinician_reason }}</p>{% endif %}
+</section>
+<section aria-labelledby="src-h">
+<h2 id="src-h">Sources</h2>
+<ul>
+{% for s in sources %}
+<li>[{{ s.id }}] {% if s.href %}<a href="{{ s.href }}" rel="noopener noreferrer">{{ s.title }}</a>{% else %}{{ s.title }} {{ s.url_text }}{% endif %} (tier {{ s.tier }}, checked {{ s.checked_on }})</li>
+{% endfor %}
+</ul>
+</section>
+{% if answer.uncertainty %}<p>{{ answer.uncertainty }}</p>{% endif %}
+{% elif answer.status == "no_reliable_source" %}
+<section class="card card-no-source" aria-labelledby="nrs-h">
+<h2 id="nrs-h">{{ prefix.NO_RELIABLE_SOURCE }}</h2>
+<p>{{ prefix.WHAT_TRIED_HEADING }}</p>
+<ul>{% for t in tried %}<li>{{ t }}</li>{% endfor %}</ul>
+<p>{{ prefix.TRUSTED_NOTE }}</p>
+<ul>
+{% for o in options %}<li>{% if o.href %}<a href="{{ o.href }}"{% if o.href.startswith("https://") %} rel="noopener noreferrer"{% endif %}>{{ o.label }}</a>{% else %}{{ o.label }}{% endif %}</li>{% endfor %}
+</ul>
+</section>
+{% elif answer.status == "cancelled" %}
+<p>{{ copy.ask_cancelled }}</p>
+{% elif answer.status == "privacy_blocked" %}
+<p>{{ answer.message }}</p>
+{% elif answer.status == "blocked" %}
+{% if answer.message %}<p>{{ answer.message }}</p>{% endif %}
+{% else %}
+<p>{{ copy.ask_cancelled }}</p>
+{% endif %}
+{% if answer.status == "answered" %}<p class="footer-line">{{ answer.footer }}</p>{% endif %}
+<p><a href="/ask">Ask another question</a></p>
+{% endblock %}

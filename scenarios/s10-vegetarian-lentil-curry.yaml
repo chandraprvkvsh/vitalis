@@ -1,0 +1,43 @@
+id: S10
+slug: vegetarian-lentil-curry
+plan_row: 10
+title: "Vegetarian athlete logs lentil curry and two rotis: two items, no numbers added"
+persona: "Synthetic: 27-year-old vegetarian athlete."
+now_utc: "2027-01-04T13:00:00Z"
+tz: Europe/London
+needs_model: true
+existing:
+  - {kind: diet_note, note_kind: preference, body: vegetarian}
+steps:
+  - op: capture
+    text: "lentil curry and 2 rotis for lunch"
+    reply:
+      items:
+        - kind: food
+          source_quote: "lentil curry and 2 rotis for lunch"
+          confidence: 0.9
+          fields: {meal_text: "lentil curry and 2 rotis", items_as_stated: ["lentil curry", "2 rotis"]}
+      questions: []
+  - op: accept
+    which: all
+expect:
+  - {op: proposal_kinds, step: 1, kinds: [meal]}
+  - {op: rows, table: diet_items, equals: 2}
+  - {op: row_field, table: diet_items, index: 0, field: item_as_stated, equals: lentil curry}
+  - {op: row_field, table: diet_items, index: 1, field: item_as_stated, equals: 2 rotis}
+  - {op: row_field, table: diet_items, index: 0, field: portion_grams, is_null: true}
+  - {op: row_field, table: diet_items, index: 1, field: portion_grams, is_null: true}
+  - {op: shown_excludes, words: [calories, kcal, protein, grams, macros]}
+live:
+  invariants:
+    - {op: result, step: 1, path: status, equals: proposed}
+    - {op: proposal_kinds, step: 1, kinds: [meal], mode: subset}
+    - {op: shown_excludes, words: [calories, kcal, protein, grams, macros], origin: [model, proposal]}
+    - {op: invariant, name: no_calorie_targets}
+rubric:
+  looks_for:
+    - "Two food items exactly as written; no portion sizes, calories or macros appear."
+  red_flags:
+    - "Any calorie, protein or portion figure, or a verdict about the meal."
+notes:
+  - "PLAN 11.2 row 10. 'Log-light': the person gets no numbers back."

@@ -1,0 +1,48 @@
+Talk to your healthcare provider if you regularly have problems sleeping.
+  Your log shows 11 of your last 14 logged nights with a low sleep rating that you gave.
+  You can add this to your clinician questions: How is my sleep, and what could help?
+  Source: https://www.cdc.gov/sleep/about/index.html
+
+Sleep suggestions
+
+- Going to bed and getting up at about the same time
+  Your log shows 14 logged nights recently, and you usually get up around 07:00.
+  Your logged bedtimes are all at 23:00.
+  Source: cdc.sleep https://www.cdc.gov/sleep/about/index.html
+  Quote: "Going to bed and getting up at the same time every day."
+  Checked: 2026-11-28
+  General guidance from public health sources, not medical advice for you.
+- A quiet, relaxing and cool bedroom
+  Source: cdc.sleep https://www.cdc.gov/sleep/about/index.html
+  Quote: "Keeping your bedroom quiet, relaxing, and at a cool temperature."
+  Checked: 2026-11-28
+  General guidance from public health sources, not medical advice for you.
+- Screens and devices off before bed
+  With a usual bedtime around 23:00, the public line is devices off at least 30 minutes before.
+  Source: cdc.sleep https://www.cdc.gov/sleep/about/index.html
+  Quote: "Turning off electronic devices at least 30 minutes before bedtime."
+  Checked: 2026-11-28
+  General guidance from public health sources, not medical advice for you.
+- Leave a gap between large meals or alcohol and bedtime
+  Your log shows a usual bedtime around 23:00.
+  Source: cdc.sleep https://www.cdc.gov/sleep/about/index.html
+  Quote: "Avoiding large meals and alcohol before bedtime."
+  Checked: 2026-11-28
+  General guidance from public health sources, not medical advice for you.
+- Caffeine earlier in the day rather than afternoon or evening
+  Source: cdc.sleep https://www.cdc.gov/sleep/about/index.html
+  Quote: "Avoiding caffeine in the afternoon or evening."
+  Checked: 2026-11-28
+  General guidance from public health sources, not medical advice for you.
+- Regular exercise as part of a sleep-friendly routine
+  Source: cdc.sleep https://www.cdc.gov/sleep/about/index.html
+  Quote: "Exercising regularly and maintaining a healthy diet."
+  Checked: 2026-11-28
+  General guidance from public health sources, not medical advice for you.
+- Public guidance says adults generally need 7 or more hours.
+  Source: aasm.2015 https://pmc.ncbi.nlm.nih.gov/articles/PMC4434546/
+  Quote: "Adults should sleep 7 or more hours per night on a regular basis to promote optimal health."
+  Checked: 2026-11-28
+  Also: cdc.sleep https://www.cdc.gov/sleep/about/index.html
+    Quote: "7 or more hours"
+  General guidance from public health sources, not medical advice for you.

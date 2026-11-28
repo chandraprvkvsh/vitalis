@@ -1,0 +1,61 @@
+# Vitalis reminder daemon: a systemd USER unit (no root, no system-wide install).
+#
+# Install:
+#   mkdir -p ~/.config/systemd/user
+#   cp packaging/vitalis-daemon.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now vitalis-daemon.service
+#   journalctl --user -u vitalis-daemon -f        # logs; they hold no health text
+#
+# Edit ExecStart if the virtual environment lives somewhere else. The Python package is still `vitalis`;
+# Vitalis is the product name.
+#
+# The daemon only reads and writes the local database and talks to the desktop notification service over the
+# session bus (a Unix socket). It never calls a model and never uses the network, and the unit enforces the second part:
+# only AF_UNIX sockets are allowed.
+
+[Unit]
+Description=Vitalis reminder daemon (local only: no network, no model)
+Documentation=file://%h/.local/share/vitalis/docs/PLAN.md
+After=dbus.socket
+# A schema newer than this code exits with status 3 and must not restart in a loop.
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+ExecStart=%h/.local/share/vitalis/venv/bin/python -m vitalis.daemon.loop
+Restart=on-failure
+RestartSec=10
+RestartPreventExitStatus=2 3
+KillSignal=SIGTERM
+TimeoutStopSec=15
+
+# Be gentle with the laptop (it overheats): lowest priority, one thread, a small CPU share.
+Nice=19
+CPUWeight=20
+CPUQuota=25%
+TasksMax=16
+Environment=OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+
+# Least privilege.
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%h/.local/share/vitalis
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+RestrictAddressFamilies=AF_UNIX
+IPAddressDeny=any
+UMask=0077
+
+[Install]
+WantedBy=default.target

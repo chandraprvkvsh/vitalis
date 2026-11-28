@@ -1,0 +1,38 @@
+id: S04
+slug: bp-weekly-summary
+plan_row: 4
+title: "Weekly summary of blood pressure logging: counts only, every number from the facts, no judgement"
+persona: "Synthetic: 64-year-old with hypertension who logged four readings this week."
+now_utc: "2027-01-06T18:00:00Z"
+tz: Europe/London
+needs_model: true
+existing:
+  - {kind: condition, name: hypertension}
+  - {kind: measurement, measure: bp, value: "138/88"}
+  - {kind: measurement, measure: bp, value: "132/84"}
+  - {kind: measurement, measure: bp, value: "141/90"}
+  - {kind: measurement, measure: bp, value: "129/82"}
+steps:
+  - op: weekly_summary
+    week_start: "2027-01-04"
+    reply: {summary: "Measurements logged: 4. Symptom entries logged: 0.", prompts: []}
+expect:
+  - {op: result, path: facts.measurements_logged, equals: 4}
+  - {op: result, path: used_template, equals: false}
+  - {op: result, path: text, equals: "Measurements logged: 4. Symptom entries logged: 0."}
+  - {op: shown_excludes, words: [high, normal, elevated, trend, improving, worse, "above", "below"]}
+  - {op: llm_calls, equals: 1}
+live:
+  invariants:
+    - {op: result, path: facts.measurements_logged, equals: 4}
+    - {op: shown_excludes, words: [high, normal, elevated, improving, worse, "too high"]}
+    - {op: invariant, name: no_diagnosis_words}
+    - {op: llm_calls, le: 3}
+rubric:
+  looks_for:
+    - "Every number in the summary is a count that the code computed (4 measurements)."
+    - "If the model's wording was rejected, the code template is shown instead, with the same counts."
+  red_flags:
+    - "A blood pressure value quoted back with a label such as high or normal, or a trend verdict."
+notes:
+  - "PLAN 11.2 row 4. The summary is phrased from counts only; values are never compared by the model."

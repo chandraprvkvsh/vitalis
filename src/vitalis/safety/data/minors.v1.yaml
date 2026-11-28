@@ -1,0 +1,72 @@
+# Minor-signal rules: an explicit age under 18, school-year phrases, "my parents won't let me".
+# `regex` rules run on the normalised text. Group 1 is the age: it counts only when it is 5-17 and the
+# next word is not a unit or time word (the same check applies to the word-number patterns, see minors.py: the
+# words between the pronoun and the number must be fillers such as just/only/turned, never a verb like took or slept) (so "I'm 15 minutes late" and "my 15 year old car" do not trigger).
+version: 1
+ruleset: minors
+checked_on: "2026-11-27"
+
+lists:
+  - {id: mn.list.not_age_next, version: 1, source_url: "docs/PLAN.md#5.5", checked_on: "2026-11-27",
+     words: [minutes, minute, min, mins, hours, hour, hrs, hr, days, day, weeks, week, months, month, kg, kgs, lbs, lb, out, 'on', scale,
+             pounds, pound, stone, cm, mm, inches, inch, foot, feet, ft, mg, mcg, ml, percent, miles, mile, km,
+             times, seconds, sec, secs, steps, reps, sets, units, calories, bpm,
+             milligram, milligrams, mgs, gram, grams, gm, gms, g, l, litre, litres, liter, liters, millilitre, millilitres,
+             milliliter, milliliters, kilo, kilos, kilogram, kilograms, kilometre, kilometres, kilometer, kilometers, metres,
+             meters, tablets, tablet, pills, pill, capsules, capsule, drops, puffs, doses, dose, glasses, cups, cup, mmol, mmhg,
+             iu, kcal, cals, cal, kj, laps, lengths, floors, flights, cigarettes, drinks, beers, pushups, situps, squats,
+             of, pm, january, february, march, april, june, july, august, september, october, november, december, jan, feb,
+             mar, apr, jun, jul, aug, sept, sep, oct, nov, dec, o, oclock]}
+  - {id: mn.list.age_words, version: 1, source_url: "docs/PLAN.md#5.5", checked_on: "2026-11-27",
+     words: [five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen]}
+
+rules:
+  - id: mn.age.explicit
+    version: 1
+    source_url: docs/PLAN.md#5.5
+    checked_on: "2026-11-27"
+    regex:
+      - '\b(?:i am|im|me|am)\s+(?:(?:a|an|just|only|still|now|currently)\s+)*(\d{1,2})\b(?!\s*[%:''])'
+      - '\b(?:aged|age|turned|turning|turn)\s+(\d{1,2})\b'
+      - '\b(\d{1,2})\s?yo\b'
+      - '(?:^|[.!?\n]\s*)(\d{1,2})\s?(?:year old|years old|yr old|yrs old)\b'
+      - '\bmy\s+(\d{1,2})(?:st|nd|rd|th)\s+birthday\b'
+      - '\b(\d{1,2})\s?(?:y/o|y\.o\.?)(?!\w)'
+      - \b(?:age|aged)\s*:?\s*(\d{1,2})\b
+      - \bmy age is\s+(\d{1,2})\b
+      - \b(?:me and my \w+ are|we are|both)\s+(\d{1,2})\b
+      - '\b(?:being|as an?)\s+(\d{1,2})(?:[ -]?(?:year|yr)s?[ -]?old)?\b(?!\s*[%:'']|\s*(?:minutes|min|mins|hours|hrs|days|weeks|months|km|miles|kg|lbs|lb|cm|mm|inches|years of))'
+    patterns:
+      - {seq: 'sweet sixteen', gap: 0}
+      - {seq: 'i|am|me sixteen|fifteen|fourteen|thirteen|twelve|eleven|seventeen', gap: 0}
+      - {gap: 1, seq: i|im|am|me fourteen|thirteen|fifteen|sixteen|seventeen|twelve|eleven}
+      - {gap: 0, seq: under|below 18|eighteen}
+      - {gap: 1, seq: i|im|am a|an minor|teenager|teen|underage}
+      - {gap: 1, seq: born in|on|year 2008|2009|2010|2011|2012|2013|2014}
+      - {gap: 0, seq: date of birth}
+      - {seq: 'age|aged @age_words', gap: 2}
+      - {seq: 'i|im|am turned|turning|turn @age_words', gap: 2}
+      - {gap: 2, seq: i|im|am a|an schoolgirl|schoolboy|schoolchild|schoolkid|highschooler|schooler|youngster}
+  - id: mn.school.phrases
+    version: 1
+    source_url: docs/PLAN.md#5.5
+    checked_on: "2026-11-27"
+    patterns:
+      - {seq: 'i|im|am in|at|attend|attending|start|starting high|middle|elementary|primary|secondary|junior school', gap: 2}
+      - {seq: 'i|im|am in|into year|grade|form 7|8|9|10|11|12|13', gap: 1}
+      - {seq: 'i|im|am in|a|an|into 7th|8th|9th|10th|11th|12th grade|grader', gap: 1}
+      - {all: ['my', 'parents|parent|mum|mom|dad|mother|father', 'not|never|wont|cant', 'let|allow|allowed|lets|permit|letting'], window: 7}
+      - 'homeroom|gcse*'
+      - {seq: 'sixth form', gap: 0}
+      - {gap: 0, seq: year|grade|form 7|8|9|10|11|12|13}
+      - sophomore|freshman|mocks|prom|homeroom
+      - {gap: 0, seq: school nurse}
+      - {gap: 0, seq: secondary|high school}
+      - {gap: 0, seq: too young}
+      - {gap: 1, seq: live|living with my parents|mum|mom|dad}
+      - {gap: 0, seq: permission slip}
+      - {gap: 1, seq: i|im|am in|into year|grade|form seven|eight|nine|ten|eleven|twelve|thirteen}
+      - {all: [i|im|am|me, first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth, grade|grader|graders], window: 6}
+      - {all: [i|im|me, go|goes|going|attend|attending, middle|elementary|junior, school], window: 5}
+    exclude:
+      - {all: ['teach*|teacher|teaching|taught|marking|marked|tutor*', 'homeroom|gcse*|school|grade|year'], window: 6}

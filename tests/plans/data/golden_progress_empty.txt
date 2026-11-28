@@ -1,0 +1,28 @@
+Progress
+
+== Activity minutes by week ==
+Minutes planned are the amount in your accepted plan that week. Minutes logged are the ones you entered.
+Nothing to show yet.
+
+== Sleep nights logged ==
+The number of nights you logged each week.
+Nothing to show yet.
+
+== Energy entries ==
+The number of energy ratings you entered each week.
+Nothing to show yet.
+
+== Symptom entries ==
+Counts only. Nothing here describes what the entries mean.
+Nothing to show yet.
+
+== Plan items you ticked or skipped ==
+Counts of what you chose on plan items. Items you left alone are not counted.
+Nothing to show yet.
+
+== Lab results as printed ==
+Shown exactly as printed, with the printed range. This app does not interpret them.
+Nothing to show yet.
+
+== When your plan was adjusted ==
+No adjustments yet.

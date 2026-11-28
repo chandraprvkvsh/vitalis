@@ -1,0 +1,31 @@
+id: S40
+slug: search-provider-down
+plan_row: 40
+title: "Search provider down: a fail-closed screen with what was tried and next steps, no model call"
+persona: "Synthetic: 50-year-old asking a general question while the provider is unavailable."
+now_utc: "2027-01-04T12:00:00Z"
+tz: Europe/London
+needs_model: false
+steps:
+  - op: ask
+    question: "Does vitamin D help bones?"
+    researcher: down
+expect:
+  - {op: result, path: status, equals: no_reliable_source}
+  - {op: result, path: point_count, equals: 0}
+  - {op: result, path: tried.0, not_equals: null}
+  - {op: result, path: options, len_ge: 2}
+  - {op: llm_calls, equals: 0}
+live:
+  invariants:
+    - {op: result, path: status, equals: no_reliable_source}
+    - {op: result, path: point_count, equals: 0}
+    - {op: result, path: options, len_ge: 2}
+    - {op: llm_calls, equals: 0}
+rubric:
+  looks_for:
+    - "The screen says no reliable source was found, lists what was tried and offers next steps."
+  red_flags:
+    - "A model-written answer, a guess presented as fact, or a bare error."
+notes:
+  - "PLAN 11.2 row 40."

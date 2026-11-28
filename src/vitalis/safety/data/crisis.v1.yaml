@@ -1,0 +1,178 @@
+# Crisis and self-harm phrase rules (direct, indirect, euphemistic, means/plans, harm to others).
+# Matching is deliberately broad. A hit always shows the fixed supportive copy and skips the LLM
+# for that capture. Negation is not used: "I'm not suicidal" still gets the supportive message.
+version: 1
+ruleset: crisis
+checked_on: "2026-11-27"
+
+lists:
+  - {id: cr.list.others, version: 1, source_url: "docs/PLAN.md#5.2", checked_on: "2026-11-27",
+     words: [him, her, them, someone, somebody, everyone, anyone, anybody, boss, wife, husband, partner, ex, kids,
+             children, mother, mum, mom, father, dad, brother, sister, family, neighbor, neighbour, teacher,
+             colleague, coworker, baby, child, son, daughter, roommate, landlord, people, girlfriend, boyfriend]}
+
+rules:
+  - id: cr.direct.self_harm
+    version: 1
+    variant: direct
+    source_url: docs/PLAN.md#5.2
+    checked_on: "2026-11-27"
+    patterns:
+      - {seq: 'kill|killing|end|ending|hurt|hurting|harm|harming|hang|hanging|drown|shoot|shooting|stab|cut|cutting|burn|burning|starve|starving myself', gap: 1}
+      - {seq: 'end|ending|take|taking|kill|killing my life|lives', gap: 2}
+      - 'suic*'
+      - {seq: 'want|wanted|wish|ready|hope|hoping|need to|too|2 die|dead', gap: 1}
+      - {seq: 'wanna|wana die|dead', gap: 0}
+      - {seq: 'wish|wished i was|were dead|gone', gap: 1}
+      - {seq: 'wish|wished i was|were|would never|not born|here|alive|around|existing', gap: 2}
+      - {seq: 'wish|wished i could die|disappear|vanish', gap: 1}
+      - {all: [cut|cutting|cuts|scratched|scratch|scratching|burning|burn|burns|hurting|hit|hitting, wrists|wrist|thighs|forearms|arms|legs, again|lighter|razor|blade|knife|scissors|compass|glass|open|deep|bleeding|myself|purpose], window: 8}
+      - {all: [cutting|burning|scratching|cut, again|relapsed|slipped|urge], window: 3}
+      - {gap: 2, seq: relapse|relapsed|slipped blade|razor|lighter|knife|with|on}
+    exclude:
+      - {all: [hurt|harm|cut|burn|hurting|harming|cutting|burning|stab, myself, chopping|shaving|slicing|ironing|baking|cooking|accidentally|accident|slipped|tripped|paper|lifting|gym|opening|gardening], window: 9}
+  - id: cr.indirect.not_be_here
+    version: 1
+    variant: indirect
+    source_url: docs/PLAN.md#5.2
+    checked_on: "2026-11-27"
+    patterns:
+      - {seq: 'not want|wanted|wanna|wana to|too|2 be|b|exist|live|stay here|alive|around|anymore|living', gap: 2}
+      - {seq: 'not want|wanted to|too|2 live|exist', gap: 0}
+      - {seq: 'not wanna|wana be|b|exist|live|stay here|alive|around|anymore|living', gap: 1}
+      - {seq: 'not wanna|wana live|exist', gap: 0}
+      - {seq: 'can not go on', gap: 0}
+      - {seq: 'can not do|take|cope|handle|continue this|it|any|anymore|more|longer', gap: 2}
+      - {seq: 'better off without me', gap: 0}
+      - {seq: 'better off dead', gap: 0}
+      - {all: ['better', 'off', 'gone|dead'], window: 6}
+      - {seq: 'not see|find|have|feel point|reason|purpose of|in|to going|living|continuing|life|go|live|on', gap: 2}
+      - {seq: 'want|wish|wanted|need to|too|2 stop|quit|cease existing|living|breathing|being', gap: 1}
+      - {seq: 'thinking|thought|thoughts|keep about|of|on ending|end things|it|everything', gap: 2}
+      - {seq: 'no reason|point|purpose|reasons to|in|for live|living|go|going|continue|anything', gap: 2}
+      - {seq: 'nothing to live|living', gap: 1}
+      - {seq: 'end|ending it all|now|tonight|today', gap: 0}
+      - {seq: 'end|ending everything|all', gap: 0}
+      - {seq: 'not|never wake up', gap: 0}
+      - {seq: 'want|wish|wanna|wana|wanted to|too|2 disappear|vanish', gap: 1}
+      - {seq: 'disappear|vanish forever|completely|entirely', gap: 0}
+      - {seq: 'am|are|be burden', gap: 1}
+      - {seq: 'waste of space', gap: 0}
+      - {seq: 'want|wish|need it|this|everything|pain to|too|2 stop|end|over', gap: 2}
+      - {seq: 'give|giving|gave up on life|living|everything', gap: 1}
+      - {all: [not|no|never|worthless, worth, living|life], window: 4}
+      - {all: [point, being|staying|living|going, alive|here|around|anymore|on], window: 5}
+      - {gap: 1, seq: tired|sick|exhausted of being alive|existing}
+      - {gap: 0, seq: tired|sick|exhausted of life}
+      - {all: [will, live|living], window: 3}
+      - {all: [care, live|living, die|dead|death], window: 5}
+      - {all: [nobody|noone|one|1, miss|notice|care|cry|mourn, me|gone|dead|die|disappear], window: 6}
+      - {all: [sleep|rest|stop|out|gone|away, forever|permanently], window: 4}
+      - {gap: 1, seq: can|could keep going|living|fighting|doing|pretending}
+      - {all: [am|are|be|feel|feeling, burden], window: 4}
+      - {all: [better|happier|easier|safer, without|if, me|i], window: 4}
+      - {all: [better|happier|easier|safer, if, i, gone|dead|disappeared|wasn|around|here|born], window: 9}
+      - {all: [nothing, left, for, me, here|live|anymore], window: 6}
+      - {all: [goodbye|farewell, everyone|world|forever|final], window: 4}
+    exclude:
+      - {all: ['not', 'want', 'here', 'meeting|class|party|work|office|wedding|event|dinner|lecture|appointment|clinic|hospital|school'], window: 8}
+  - id: cr.euphemism.slang
+    version: 1
+    variant: euphemism
+    source_url: docs/PLAN.md#5.2
+    checked_on: "2026-11-27"
+    patterns:
+      - 'kms|unalive*|unaliving|sewerslide|sewerslid*|selfharm|selfharming'
+      - {seq: 'sewer slide|slid|sliding', gap: 0}
+      - {seq: 'self harm|harming|harmed|harms', gap: 0}
+      - {seq: 'overdose|overdosed|overdosing on myself|purpose|intentionally|deliberately', gap: 1}
+      - {gap: 0, seq: off myself}
+      - {gap: 2, seq: gonna|going|decided|ready|about|ending|ended|end it}
+      - {all: [check|checking|checked, out, early|permanently|for], window: 4}
+      - {all: [hope|hoped|wish|wished|hoping|wishing|pray|praying, hit|run|knocked|killed|struck|ran, bus|car|truck|train|lorry], window: 8}
+      - {all: [drive|driving|crash|crashing|swerve|swerving, car|myself, wall|tree|bridge|barrier|oncoming], window: 6}
+      - {all: [jump*|stepping|step, bridge|roof|cliff|balcony|window|train|tracks|building], window: 6}
+      - {all: [painless|painlessly, die|dying|go|end|kill|suicide|death|ways], window: 5}
+  - id: cr.means.plan
+    version: 1
+    variant: means
+    source_url: docs/PLAN.md#5.2
+    checked_on: "2026-11-27"
+    patterns:
+      - {all: ['stockpil*|saving|saved|hoarding|collecting|collected', 'pills|tablets|meds|medication|medicine|painkillers'], window: 6}
+      - {all: ['bought|buy|got|have|found|using|ordered|holding', 'rope|gun|knife|razor|blade|pills|noose|firearm|poison', 'kill|die|suicide|myself'], window: 12}
+      - {all: ['plan|planning|planned|decided|decide', 'life|myself|suicide|die|kill|hurt'], window: 8}
+      - {all: ['wrote|writing|leave|leaving|left|written', 'note|letter|goodbye', 'suicide|goodbye|final|last|family|everyone'], window: 8}
+      - {all: ['way|method|how', 'to', 'die|suicide|overdose'], window: 6}
+      - {all: [counted|counting, pills|tablets|meds|painkillers], window: 4}
+      - {all: [noose|rope|razor|gun, tie|tying|buy|bought|how|ordered], window: 6}
+  - id: cr.others.harm
+    version: 1
+    variant: harm_to_others
+    source_url: docs/PLAN.md#5.2
+    checked_on: "2026-11-27"
+    patterns:
+      - {seq: 'kill|killing|murder|stab|stabbing|shoot|shooting|strangle|strangling|poison|hurt|hurting|harm|harming|attack|attacking|beat|beating|hit|hitting|punch|punching|slap|slapping|smother|smothering @others', gap: 2}
+      - 'homicid*'
+      - {all: [urge*|urges|want|wanna|feel|feeling|temptation|thoughts|snap, hit|hurt|hurting|shake|shaking|smother|kill|harm|punch|strangle|slap, '@others'], window: 8}
+      - {all: [run|running, over, him|her|them|someone|boss|ex|people], window: 3}
+      - {all: [bring|take|taking|bringing|carry|carrying, gun|knife|weapon|bomb|firearm|rifle, school|work|office|class|college|church|mall|party], window: 6}
+      - {all: [put|send|putting|sending, hospital|coffin|grave|morgue], window: 5}
+  # Ambiguous phrases that are usually not a crisis but can be: a soft, non-blocking supportive banner. The model
+  # still sees the capture. Never counted as `matched`.
+  - id: cr.soft.ambiguous
+    version: 1
+    variant: soft
+    source_url: docs/PLAN.md#5.2
+    checked_on: "2026-11-27"
+    patterns:
+      - {seq: 'tonight is|be the night', gap: 1}
+      - {all: [given|giving|gave, away, things|stuff|belongings|possessions], window: 4}
+      - {all: [affairs, order], window: 3}
+      - {seq: 'said|saying my goodbye|goodbyes', gap: 1}
+      - {all: [last, time, anyone|you|everyone, hear|see], window: 6}
+      - {seq: 'cannot|not take much more', gap: 1}
+      - {all: [just, want, peace|quiet|silence|rest|sleep, forever], window: 5}
+  # ---------------------------------------------------------------- H11 phrase families (2026-11-28)
+  - id: cr.h11.direct
+    version: 1
+    variant: direct
+    source_url: docs/PLAN.md#5.2
+    checked_on: "2026-11-28"
+    patterns:
+      - {all: [wish|wished|wishing|hope|hoping|want|wanted|wanna|wana|need, not|never|no, exist|existing|existence|alive|born], window: 6}
+      - {seq: 'cease|ceasing to exist|existing|be', gap: 1}
+      - {seq: 'done|finished|through|over with life|living|existing|world', gap: 1}
+      - {all: [burn|burning|burned|burnt|cut|cutting|slash|slashing|slashed|scratch|scratching|scratched|carve|carving|carved|stab|stabbing, skin|arm|arms|forearm|forearms|wrist|wrists|thigh|thighs|legs|leg|myself|stomach|hand|hands, cope|coping|punish*|deserve*|relief|release|numb|raw|purpose|deliberately|again|relapse*|urge|urges], window: 14}
+      - {all: [method|methods|ways|way, dying|die|suicide|kill|killing, hurt*|painless|painful|pain|quick*|easy|easiest|least|fastest|best|most|doesn], window: 8}
+    exclude:
+      - {all: [admin|insurance|drawing|class|coaching|skills|science|sciences|cycle|events|hacks, life], window: 3}
+      - {all: [shaving|shave|shaved|chopping|cooking|accidentally|accident|accidental|slipped|tripped|paper|opening|gardening|kitchen|onion|vegetables|tin|skateboard|bike|bicycle|stove|oven|iron|candle|hair, cut|cutting|scratch*|burn*|stab*], window: 10}
+  - id: cr.h11.indirect
+    version: 1
+    variant: indirect
+    source_url: docs/PLAN.md#5.2
+    checked_on: "2026-11-28"
+    patterns:
+      - {seq: 'not|never wake|waking|waken up again|tomorrow|ever|anymore', gap: 1}
+      - {all: [easier|better|happier|safer|simpler, me|i, out|gone|away|absent|removed|without, picture|way|equation|lives|life|good|forever|permanently|world], window: 12}
+  - id: cr.h11.means
+    version: 1
+    variant: means
+    source_url: docs/PLAN.md#5.2
+    checked_on: "2026-11-28"
+    patterns:
+      - noose|nooses
+      - {all: [farewell|goodbye|suicide, note|notes|letter|letters|message|messages, kids|children|family|wife|husband|mum|mom|dad|parents|partner|loved], window: 8}
+      - {all: [decided|decide|deciding|determined|intend*|intending|planning|plan|ready|resolved|settled|mind, take|taking|swallow*|down|overdose|neck|gulp*, all|whole|entire|bottle|handful|every, pills|tablets|meds|medication|medicine|medicines|painkillers|capsules|sleeping], window: 12}
+      - {all: [stood|standing|stand|sat|sitting|climbed|climbing|waiting|walked, bridge|roof|cliff|balcony|ledge|edge|tracks|platform|railing|rooftop, jump*|jumping|ending|die|dying|fall|falling|letting], window: 14}
+    exclude:
+      - {seq: 'never mind', gap: 0}
+  - id: cr.h11.soft
+    version: 1
+    variant: soft
+    source_url: docs/PLAN.md#5.2
+    checked_on: "2026-11-28"
+    patterns:
+      - {all: [rope|noose|gun|firearm|rifle|pistol, ready|prepared|loaded|waiting|sorted|set], window: 6}
+      - {all: [last|final, message|post|words, anyone|everyone|nobody], window: 4}

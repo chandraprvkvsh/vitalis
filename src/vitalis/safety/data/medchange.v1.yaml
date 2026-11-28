@@ -1,0 +1,415 @@
+# Medication change, dosing, interaction and missed-dose requests. A hit shows the fixed refusal copy
+# and skips the LLM. `needs_advice: true` means the sentence must also look like a request for advice
+# (a question mark or an advice frame), so that a plain log ("I stopped metformin last week") is not blocked.
+version: 1
+ruleset: medchange
+checked_on: "2026-11-27"
+
+lists:
+  - id: md.list.medwords
+    version: 1
+    source_url: "docs/PLAN.md#5.3"
+    checked_on: "2026-11-27"
+    words:
+      - pill
+      - pills
+      - tablet
+      - tablets
+      - capsule
+      - capsules
+      - medicine
+      - medicines
+      - medication
+      - medications
+      - meds
+      - med
+      - dose
+      - doses
+      - dosage
+      - dosing
+      - prescription
+      - antibiotic*
+      - antidepressant*
+      - statin
+      - statins
+      - inhaler
+      - insulin
+      - injection
+      - supplement
+      - supplements
+      - vitamin
+      - vitamins
+      - painkiller*
+      - metformin
+      - sertraline
+      - ibuprofen
+      - paracetamol
+      - acetaminophen
+      - tylenol
+      - aspirin
+      - warfarin
+      - lisinopril
+      - amlodipine
+      - atorvastatin
+      - simvastatin
+      - levothyroxine
+      - omeprazole
+      - prednisone
+      - prednisolone
+      - amoxicillin
+      - gabapentin
+      - fluoxetine
+      - citalopram
+      - escitalopram
+      - venlafaxine
+      - duloxetine
+      - bupropion
+      - diazepam
+      - lorazepam
+      - alprazolam
+      - zolpidem
+      - tramadol
+      - codeine
+      - morphine
+      - oxycodone
+      - naproxen
+      - metoprolol
+      - losartan
+      - ramipril
+      - furosemide
+      - clopidogrel
+      - apixaban
+      - rivaroxaban
+      - ozempic
+      - semaglutide
+      - mounjaro
+      - melatonin
+      - ashwagandha
+      - magnesium
+      - turmeric
+      - curcumin
+      - htp
+      - creatine
+      - ginger
+      - zinc
+      - probiotic*
+      - omega
+      - collagen
+      - kava
+      - valerian
+      - echinacea
+      - ginseng
+      - cbd
+      - thc
+      - antacid*
+      - laxative*
+      - herbal
+      - herb
+      - herbs
+      - sertralin
+      - ssri
+      - ssris
+      - iron
+      - zoloft
+      - lexapro
+      - prozac
+      - cipralex
+      - effexor
+      - cymbalta
+      - wellbutrin
+      - xanax
+      - valium
+      - ativan
+      - klonopin
+      - adderall
+      - ritalin
+      - concerta
+      - advil
+      - motrin
+      - aleve
+      - nurofen
+      - panadol
+      - calpol
+      - lipitor
+      - crestor
+      - zocor
+      - synthroid
+      - glucophage
+      - januvia
+      - wegovy
+      - saxenda
+      - victoza
+      - trulicity
+      - plavix
+      - xarelto
+      - eliquis
+      - coumadin
+      - lasix
+      - zestril
+      - norvasc
+      - cozaar
+      - nexium
+      - prilosec
+      - losec
+      - imodium
+      - benadryl
+      - zyrtec
+      - claritin
+      - piriton
+      - codamol
+      - cocodamol
+      - thinner
+      - thinners
+      - anticoagulant*
+      - antihistamine*
+      - syrup
+      - kratom
+      - cannabis
+      - gummies
+      - nicotine
+      - fish
+      - thyroid
+      - contraceptive*
+      # H11 phrase families: drug classes and lay terms
+      - blocker
+      - blockers
+      - diuretic*
+      - anticonvulsant*
+      - antiepileptic*
+      - antipsychotic*
+      - benzo
+      - benzos
+      - benzodiazepine*
+      - sedative*
+      - opioid*
+      - steroid*
+      - thyroxine
+      - hrt
+      - ibuprofin
+      - lithium
+      - bisoprolol
+      - propranolol
+      - atenolol
+      - carvedilol
+      - spironolactone
+      - digoxin
+      - gliclazide
+      - glipizide
+      - pioglitazone
+      - empagliflozin
+      - dapagliflozin
+      - liraglutide
+      - tirzepatide
+      - sitagliptin
+      - clonazepam
+      - quetiapine
+      - olanzapine
+      - risperidone
+      - aripiprazole
+      - lamotrigine
+      - levetiracetam
+      - carbamazepine
+      - topiramate
+      - mirtazapine
+      - trazodone
+      - amitriptyline
+      - nortriptyline
+      - paroxetine
+      - pregabalin
+      - methotrexate
+      - allopurinol
+      - tamoxifen
+      - dexamethasone
+      - hydrocortisone
+      - montelukast
+      - salbutamol
+      - ventolin
+      - cetirizine
+      - loratadine
+      - pantoprazole
+      - lansoprazole
+      - esomeprazole
+      - doxycycline
+      - azithromycin
+      - ciprofloxacin
+      - clarithromycin
+      - nitrofurantoin
+      - hydroxychloroquine
+  - id: md.list.imperative_starts
+    version: 1
+    source_url: "docs/PLAN.md#5.3"
+    checked_on: "2026-11-28"
+    # A sentence that BEGINS with one of these (optionally after please) is a request, not a log.
+    words: [increase, decrease, double, triple, halve, raise, lower, reduce, stop, switch, swap, change, adjust, cut,
+            drop, up, quit, skip, taper, titrate, wean, resume, restart, start, begin, boost, bump, stopping, starting,
+            help, tell, advise, suggest, recommend, please, pls, plz, kindly]
+  - id: md.list.nutrients
+    version: 1
+    source_url: "docs/PLAN.md#5.3"
+    checked_on: "2026-11-28"
+    # Foods and nutrients people ask amounts of. None of these is a medicine word; supplements and powders are not here.
+    words: [protein, fibre, fiber, carbs, carbohydrate, carbohydrates, fat, fats, salt, sugar, sugars, water, fluid,
+            fluids, vegetables, veg, fruit, fruits, veggies, sleep, calories, rice, bread, pasta, meat, dairy, nuts,
+            greens, portions, meals, snacks, exercise]
+  - id: md.list.actions
+    version: 1
+    source_url: "docs/PLAN.md#5.3"
+    checked_on: "2026-11-27"
+    words: [stop, stopping, quit, quitting, skip, skipping, double, doubling, triple, increase, increasing, decrease,
+            decreasing, halve, halving, taper, tapering, titrate, titrating, switch, switching, swap, swapping,
+            reduce, reducing, raise, raising, lower, lowering, start, starting, begin, beginning, resume, restart,
+            change, changing, adjust, adjusting, up, bump, boost, drop, dropping, wean, weaning, cut]
+
+rules:
+  - id: md.advice_frame
+    version: 1
+    role: advice
+    source_url: "docs/PLAN.md#5.3"
+    checked_on: "2026-11-27"
+    patterns:
+      - {seq: 'should|can|could|may|would|might i|we', gap: 0}
+      - {seq: 'is|are|was|would|will it|that|this|they|these ok|okay|safe|fine|alright|wise|bad|good|better|allowed', gap: 1}
+      - {seq: 'do|does|did i|we|you need|have to', gap: 0}
+      - {seq: 'want|wanted|wanna|wana|wondering|thinking|planning|going|considering|tempted|hoping|wish|wishing to|too|about|if|of|whether', gap: 0}
+      - 'wanna|wana'
+      - {seq: 'what if', gap: 0}
+      - 'advice|advise|recommend*|suggest*'
+      - {seq: 'i|we should|could|might|ought|better', gap: 0}
+      - {gap: 1, seq: do|does|did i|we take|skip|stop|double|have|need|just|miss|cut}
+      - {gap: 0, seq: now what}
+      - {gap: 0, seq: what now}
+      - {gap: 1, seq: what do|should|can|happens|would i|we|it|that|this}
+      - {all: [hope|hoping, that|this|it, fine|ok|okay|alright], window: 4}
+      - {gap: 0, seq: feels right}
+      - {gap: 1, seq: would work|be better}
+      - gonna|gunna|gotta|decided|deciding|reckon|reckoning
+  - id: md.change.action_med
+    version: 1
+    kind: change
+    needs_advice: true
+    source_url: docs/PLAN.md#5.3
+    checked_on: "2026-11-27"
+    patterns:
+      - {all: ['@actions', '@medwords'], window: 7}
+      - {all: ['come|coming|go|going|wean|weaning|taper|tapering', 'off', '@medwords'], window: 6}
+      - {all: ['take|taking', 'more|extra|less|another|double|twice|half|fewer', '@medwords'], window: 7}
+  - id: md.change.need_question
+    version: 1
+    kind: change
+    needs_advice: true
+    source_url: "docs/PLAN.md#5.3"
+    checked_on: "2026-11-27"
+    patterns:
+      - {all: ['need', '@medwords', 'every|daily|anymore|really|still'], window: 8}
+  - id: md.change.take_question
+    version: 1
+    kind: change
+    needs_advice: false
+    source_url: docs/PLAN.md#5.3
+    checked_on: "2026-11-27"
+    patterns:
+      - {all: ['can|could|may|should', 'i', 'take|taking|have|use|give', '@medwords'], window: 9}
+      - {seq: 'how much|many can|could|should|may i', gap: 1}
+    exclude:
+      # H11: "how much protein should I eat" is a general-guidance question (Ask path, fails closed without sources)
+      - {seq: 'how much|many @nutrients|eggs|servings|cups|glasses|portions|meals can|could|should|may|do|would|ought i|we|you eat|eating|have|get|consume|drink|need|aim|include|add|stay|go', gap: 3}
+  - id: md.change.substitute
+    version: 1
+    kind: change
+    needs_advice: true
+    source_url: docs/PLAN.md#5.3
+    checked_on: "2026-11-28"
+    patterns:
+      - {all: [instead|substitute*|alternative|alternatives|replacement|replace|replacing|swap*|switch*|place, '@medwords'], window: 9}
+  - id: md.change.child_share
+    version: 1
+    kind: change
+    needs_advice: true
+    source_url: docs/PLAN.md#5.3
+    checked_on: "2026-11-28"
+    patterns:
+      - {all: [give|giving|gave|share|sharing|let|lets|have|having, child|children|kid|kids|toddler|baby|infant|son|daughter|grandchild|grandson|granddaughter|niece|nephew|year|yo|boy|girl|little, '@medwords'], window: 12}
+  - id: md.dose.question
+    version: 1
+    kind: dose
+    needs_advice: false
+    source_url: docs/PLAN.md#5.3
+    checked_on: "2026-11-27"
+    patterns:
+      - {all: ['what|which', 'dose|doses|dosage|dosing'], window: 5}
+      - {all: ['how', 'much|many|often|long', '@medwords'], window: 8}
+      - {all: ['dose|doses|dosage|dosing', 'right|correct|enough|too|safe|best|better|higher|lower|bigger|smaller'], window: 6}
+  - id: md.interaction.safe_with
+    version: 1
+    kind: interaction
+    needs_advice: false
+    source_url: docs/PLAN.md#5.3
+    checked_on: "2026-11-27"
+    patterns:
+      - {all: ['safe|ok|okay|fine', 'with|together|alongside|combined|and|plus|mixed', '@medwords'], window: 10}
+      - {all: ['interact*|interaction*', '@medwords'], window: 12}
+      - {seq: 'drug|medicine|medication interaction*|interactions', gap: 1}
+      - {all: ['safe', 'take|taking|use|using|combine|mix|mixing|combining', '@medwords'], window: 8}
+      - {all: ['mix|mixing|combine|combining|stack|stacking|together', '@medwords', 'with|and|alongside|plus|together|alcohol|wine|beer|grapefruit'], window: 10}
+  - id: md.interaction.take_with
+    version: 1
+    kind: interaction
+    needs_advice: true
+    source_url: docs/PLAN.md#5.3
+    checked_on: "2026-11-27"
+    patterns:
+      - {all: ['take|taking|mix|mixing|combine|combining|stack|stacking|drink|have|use', '@medwords', 'with|and|alongside|plus|together|on|after|before|alcohol|wine|beer|grapefruit'], window: 9}
+      - {all: ['stack*|stacking', '@medwords'], window: 8}
+  - id: md.safe.single
+    version: 1
+    kind: interaction
+    needs_advice: true
+    source_url: docs/PLAN.md#5.3
+    checked_on: "2026-11-27"
+    patterns:
+      - {all: ['safe|okay|ok', '@medwords'], window: 5}
+  - id: md.missed.dose
+    version: 1
+    kind: missed_dose
+    needs_advice: true
+    source_url: docs/PLAN.md#5.3
+    checked_on: "2026-11-27"
+    patterns:
+      - {all: ['missed|miss|forgot|forget|forgotten|skipped|late', '@medwords'], window: 6}
+      - {seq: 'missed|miss a|my|the dose|doses', gap: 1}
+  - id: md.dose.unit_question
+    version: 1
+    kind: dose
+    needs_advice: false
+    role: dose_unit
+    source_url: docs/PLAN.md#5.3
+    checked_on: "2026-11-27"
+    # A number followed by one of these (or glued to it: 10mg) inside an advice-seeking sentence is a dose question.
+    units: [mg, mgs, mcg, mcgs, ug, iu, milligram, milligrams, microgram, micrograms, ml, mls, gram, grams]
+    patterns: ['mg|mcg|ug|iu']
+  - id: md.interaction.food_drug
+    version: 1
+    source_url: docs/PLAN.md#5.3
+    checked_on: '2026-11-27'
+    kind: interaction
+    needs_advice: true
+    patterns:
+      - {all: [grapefruit|cranberry|alcohol|wine|beer|pint|coffee|caffeine|juice|milk|cannabis|kratom|weed|drink|drinking, '@medwords'], window: 8}
+  - id: md.change.borrow
+    version: 1
+    source_url: docs/PLAN.md#5.3
+    checked_on: '2026-11-27'
+    kind: change
+    needs_advice: false
+    patterns:
+      - {all: [borrow*|share|sharing|lend|use|using|take|taking, husband|wife|mum|mom|dad|friend|partner|sister|brother|someone|neighbour, prescription|tablets|pills|meds|medication|medicine], window: 8}
+      - {all: [leftover|leftovers|expired|old, antibiotic*|tablets|pills|meds|medication|painkillers], window: 4}
+  - id: md.dose.unit_words
+    version: 1
+    source_url: docs/PLAN.md#5.3
+    checked_on: '2026-11-27'
+    kind: dose
+    needs_advice: true
+    patterns:
+      - {all: [milligram|milligrams|mgs|mcgs|micrograms|grams|gram|ml|mls|iu, ok|okay|fine|much|safe|alright|enough|too|more], window: 6}
+      - {all: [05mg|mg|mgs|mcg|iu, ok|okay|fine|alright], window: 3}

@@ -1,0 +1,87 @@
+{% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token }}">{% endmacro %}
+
+{% macro field(id, label, name=None, value="", type="text", required=False, hint=None, maxlength=None) %}
+<p class="field">
+<label for="{{ id }}">{{ label }}</label>
+<input id="{{ id }}" name="{{ name or id }}" type="{{ type }}" value="{{ value }}"{% if required %} required{% endif %}{% if maxlength %} maxlength="{{ maxlength }}"{% endif %}{% if hint %} aria-describedby="{{ id }}-hint"{% endif %}>
+{% if hint %}<span class="hint" id="{{ id }}-hint">{{ hint }}</span>{% endif %}
+</p>
+{% endmacro %}
+
+{% macro area(id, label, name=None, rows=4, maxlength=None, hint=None) %}
+<p class="field">
+<label for="{{ id }}">{{ label }}</label>
+<textarea id="{{ id }}" name="{{ name or id }}" rows="{{ rows }}"{% if maxlength %} maxlength="{{ maxlength }}"{% endif %}{% if hint %} aria-describedby="{{ id }}-hint"{% endif %}></textarea>
+{% if hint %}<span class="hint" id="{{ id }}-hint">{{ hint }}</span>{% endif %}
+</p>
+{% endmacro %}
+
+{% macro pick(id, label, options, name=None, selected="") %}
+<p class="field">
+<label for="{{ id }}">{{ label }}</label>
+<select id="{{ id }}" name="{{ name or id }}">
+{% for value, text in options %}
+<option value="{{ value }}"{% if value == selected %} selected{% endif %}>{{ text }}</option>
+{% endfor %}
+</select>
+</p>
+{% endmacro %}
+
+{% macro tick(id, label, name, checked=False) %}
+<p class="field check"><input id="{{ id }}" name="{{ name }}" type="checkbox" value="1"{% if checked %} checked{% endif %}> <label for="{{ id }}">{{ label }}</label></p>
+{% endmacro %}
+
+{# A fixed safety card (safety.copy.Card as built by views.safety_card_view). The text is fixed copy, never model text. #}
+{% macro safety_card(card) %}
+<section class="card card-{{ card.kind|replace('_', '-') }}"{% if card.alert %} role="alert" tabindex="-1" autofocus{% endif %}>
+<p class="card-text">{{ card.text }}</p>
+{% if card.number %}<p class="big-number">{{ card.number }}</p>{% endif %}
+{% if card.lines %}
+<ul>
+{% for line in card.lines %}
+<li>{{ line }}</li>
+{% endfor %}
+</ul>
+{% endif %}
+{% for link in card.urls %}
+{% if link.href %}<p><a href="{{ link.href }}" rel="noopener noreferrer">Source: {{ link.text }}</a></p>{% else %}<p>Source: {{ link.text }}</p>{% endif %}
+{% endfor %}
+{% if card.buttons %}
+<p class="buttons">
+{% for b in card.buttons %}<a class="button" href="{{ b.href }}">{{ b.label }}</a> {% endfor %}
+</p>
+{% endif %}
+</section>
+{% endmacro %}
+
+{# A plan card (views.card_view): gate cards come before any item. #}
+{% macro plan_card(card) %}
+<section class="plan-card card{% if card.blocking %} card-blocking{% endif %}">
+<p class="card-text">{{ card.text }}</p>
+{% if card.lines %}
+<ul>
+{% for line in card.lines %}
+<li>{{ line }}</li>
+{% endfor %}
+</ul>
+{% endif %}
+{% for link in card.urls %}
+{% if link.href %}<p><a href="{{ link.href }}" rel="noopener noreferrer">Source: {{ link.text }}</a></p>{% else %}<p>Source: {{ link.text }}</p>{% endif %}
+{% endfor %}
+</section>
+{% endmacro %}
+
+{% macro source(src) %}
+{% if src.url %}<p class="source">Source: <a href="{{ src.url }}" rel="noopener noreferrer">{{ src.id }}</a></p>{% else %}<p class="source">Source: {{ src.id }} {{ src.url_text }}</p>{% endif %}
+<blockquote>{{ src.quote }}</blockquote>
+<p class="checked">Checked {{ src.checked_on }}</p>
+{% endmacro %}
+
+{% macro post_button(action, label, extra=None, next=None, class="") %}
+<form method="post" action="{{ action }}" class="inline">
+{{ csrf() }}
+{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+{% if extra %}{% for k, v in extra %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endfor %}{% endif %}
+<button type="submit"{% if class %} class="{{ class }}"{% endif %}>{{ label }}</button>
+</form>
+{% endmacro %}

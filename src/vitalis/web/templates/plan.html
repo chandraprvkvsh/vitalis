@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block body %}
+<p>{{ intro }}</p>
+{% if off %}
+<section class="card" aria-labelledby="off-h">
+<h2 id="off-h">{{ copy.plans_off_heading }}</h2>
+<p>{% if off == "minor" %}{{ copy.plans_off_minor }}{% else %}{{ copy.plans_off_unconfirmed }}{% endif %}</p>
+<p><a href="/profile">Open your profile</a></p>
+</section>
+{% else %}
+
+{% if plan %}
+{% for card in plan.cards %}{{ m.plan_card(card) }}{% endfor %}
+{% if plan.message %}<p class="note">{{ plan.message }}</p>{% endif %}
+{% endif %}
+{% if daily %}
+{% for card in daily.cards %}{{ m.plan_card(card) }}{% endfor %}
+{% if daily.message %}<p class="note">{{ daily.message }}</p>{% endif %}
+{% endif %}
+
+{% if accepted %}
+<section aria-labelledby="acc-h">
+<h2 id="acc-h">{{ copy.plan_accepted }}: week of {{ accepted.week_start }}</h2>
+<ul class="plain">
+{% for item in accepted["items"] %}
+<li class="plan-item accepted{% if area == "daily" %} daily-action{% endif %}">
+<p>{{ item.text }}</p>
+{{ m.source(item.source) }}
+<p class="status-line">{{ item.status_text }}</p>
+</li>
+{% endfor %}
+</ul>
+</section>
+{% elif plan and plan["items"] %}
+<section aria-labelledby="items-h">
+<h2 id="items-h">Suggestions</h2>
+<p>{{ copy.plan_proposal_note }}</p>
+<ul class="plain">
+{% for item in plan["items"] %}
+<li class="plan-item">
+<p>{{ item.text }}</p>
+{% if item.examples %}<p class="examples">Examples: {{ item.examples|join(", ") }}</p>{% endif %}
+{% for h in item.hints %}<p class="hint">{{ h }}</p>{% endfor %}
+{% for line in item.personal %}<p class="personal">{{ line }}</p>{% endfor %}
+{{ m.source(item.source) }}
+{% for a in item.also %}<p class="also">Also:</p>{{ m.source(a) }}{% endfor %}
+{% if item.badge %}<p class="badge">{{ item.badge }}</p>{% endif %}
+<p class="status-line">{{ item.status_text }}</p>
+</li>
+{% endfor %}
+</ul>
+{% if plan.structure %}
+<h3>Weekly outline</h3>
+<table><caption>The outline for this week</caption><tbody>
+{% for label, value in plan.structure %}<tr><th scope="row">{{ label }}</th><td>{{ value }}</td></tr>{% endfor %}
+</tbody></table>
+{% endif %}
+{% if plan.allergy_lines %}<h3>Your allergy notes</h3><ul>{% for line in plan.allergy_lines %}<li>{{ line }}</li>{% endfor %}</ul>{% endif %}
+{% if plan.notes %}<h3>Notes</h3><ul>{% for n in plan.notes %}<li>{{ n }}</li>{% endfor %}</ul>{% endif %}
+{% if plan.trends %}<h3>From your log</h3><ul>{% for n in plan.trends %}<li>{{ n }}</li>{% endfor %}</ul>{% endif %}
+{% if plan.proposal_id %}
+<form method="post" action="/proposals/{{ plan.proposal_id }}/accept">
+{{ m.csrf() }}
+<input type="hidden" name="next" value="/plans/{{ area }}">
+<p><button type="submit">Accept this plan</button></p>
+</form>
+{% endif %}
+</section>
+{% elif daily and daily.actions %}
+<section aria-labelledby="d-h">
+<h2 id="d-h">Today</h2>
+<p>{{ copy.plan_proposal_note }}</p>
+<ul class="plain">
+{% for a in daily.actions %}
+<li class="daily-action">
+<p>{{ a.text }}</p>
+{% if a.kind == "plan_item" %}
+{% if a.url %}<p class="source">Source: <a href="{{ a.url }}" rel="noopener noreferrer">{{ a.source_id }}</a></p>{% endif %}
+{% if a.quote %}<blockquote>{{ a.quote }}</blockquote><p class="checked">Checked {{ a.checked_on }}</p>{% endif %}
+<p class="status-line">{{ a.status_text }}</p>
+{% endif %}
+{% if a.stale_note %}<p class="note">{{ a.stale_note }}</p>{% endif %}
+</li>
+{% endfor %}
+</ul>
+{% if daily.progress_line %}<p>{{ daily.progress_line }}</p>{% endif %}
+{% if proposal_id %}
+<form method="post" action="/proposals/{{ proposal_id }}/accept">
+{{ m.csrf() }}
+<input type="hidden" name="next" value="/plans/daily">
+<p><button type="submit">Accept today's list</button></p>
+</form>
+{% endif %}
+</section>
+{% elif plan and not plan.cards and not plan.footer_cards and not plan.message %}
+<p>{{ copy.nothing_to_show }}</p>
+{% endif %}
+
+{% if plan and plan.topics %}
+<section class="topics" aria-labelledby="topics-h">
+<h2 id="topics-h">{{ copy.topics_heading }}</h2>
+<p>{{ copy.topics_note }}</p>
+<ul>
+{% for t in plan.topics %}
+<li class="read-only"><p>{{ t.text }}</p>{{ m.source(t.source) }}<p class="status-line">{{ t.status_text }}</p></li>
+{% endfor %}
+</ul>
+</section>
+{% endif %}
+
+{% if plan and plan.footer_cards %}
+{% for card in plan.footer_cards %}{{ m.plan_card(card) }}{% endfor %}
+{% endif %}
+
+{% if offer %}
+<section class="step-offer" aria-labelledby="offer-h">
+<h2 id="offer-h">{{ copy.step_offer_heading }}</h2>
+<p>{{ offer.text }}</p>
+<p>From {{ offer.from_minutes }} to {{ offer.to_minutes }} minutes a week, strength days from {{ offer.from_strength }} to {{ offer.to_strength }}.</p>
+<p>{{ copy.step_offer_note }}</p>
+<form method="post" action="/proposals/{{ offer.proposal_id }}/accept">
+{{ m.csrf() }}
+<input type="hidden" name="next" value="/plans/{{ area }}">
+<p><button type="submit">Accept this step</button></p>
+</form>
+</section>
+{% endif %}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block body %}
+<section aria-labelledby="capture-h" id="capture">
+<h2 id="capture-h">{{ copy.capture_heading }}</h2>
+<p>{{ copy.capture_intro }}</p>
+{% if not llm_set %}<p class="note">{{ copy.no_assistant }}</p>{% endif %}
+<form method="post" action="/log/capture">
+{{ m.csrf() }}
+{{ m.area("text", "What would you like to write down?", rows=5, hint="Up to " ~ max_text ~ " characters.") }}
+<p><button type="submit">Send to the assistant</button></p>
+</form>
+</section>
+
+{% include "_voice.html" %}
+
+<section aria-labelledby="quick-h">
+<h2 id="quick-h">{{ copy.quick_heading }}</h2>
+<p>These forms save straight to your log. No assistant is involved.</p>
+
+<form method="post" action="/log/food" id="food">
+{{ m.csrf() }}
+<h3>Food</h3>
+{{ m.field("meal", "What did you eat or drink?", required=True) }}
+{{ m.field("items", "Items, separated by commas (optional)", name="items") }}
+{{ m.field("food_when", "When (optional)", name="when", type="datetime-local") }}
+<p><button type="submit">Save food</button></p>
+</form>
+
+<form method="post" action="/log/symptom" id="symptom">
+{{ m.csrf() }}
+<h3>Symptom</h3>
+{{ m.field("symptom", "What are you noticing?", required=True) }}
+{{ m.field("body_site", "Where (optional)") }}
+{{ m.field("severity", "How strong, 0 to 10 (optional)", type="number") }}
+{{ m.field("duration", "How long (optional)") }}
+{{ m.field("sym_notes", "Notes (optional)", name="notes") }}
+<p><button type="submit">Save symptom</button></p>
+</form>
+
+<form method="post" action="/log/activity" id="activity">
+{{ m.csrf() }}
+<h3>Activity</h3>
+{{ m.field("activity", "What did you do?", required=True) }}
+{{ m.field("minutes", "Minutes (optional)", type="number") }}
+{{ m.field("effort", "How it felt (optional)") }}
+<p><button type="submit">Save activity</button></p>
+</form>
+
+<form method="post" action="/log/sleep" id="sleep">
+{{ m.csrf() }}
+<h3>Sleep</h3>
+{{ m.field("night_of", "Night of (a date)", type="date", required=True) }}
+{{ m.field("bed", "Went to bed (optional)", type="time") }}
+{{ m.field("wake", "Woke up (optional)", type="time") }}
+{{ m.field("quality", "Sleep rating, 1 to 5 (optional)", type="number") }}
+{{ m.field("awakenings", "Waking in the night (optional)") }}
+<p><button type="submit">Save sleep</button></p>
+</form>
+
+<form method="post" action="/log/mood" id="mood">
+{{ m.csrf() }}
+<h3>Mood</h3>
+{{ m.field("mood", "How do you feel?", required=True) }}
+{{ m.field("rating", "Rating, 1 to 5 (optional)", type="number") }}
+<p><button type="submit">Save mood</button></p>
+</form>
+
+<form method="post" action="/log/measurement" id="measurement">
+{{ m.csrf() }}
+<h3>Measurement</h3>
+{{ m.pick("kind", "Kind", [("bp", "Blood pressure"), ("heart_rate", "Heart rate"), ("temperature", "Temperature"), ("glucose", "Glucose"), ("weight", "Weight"), ("spo2", "Oxygen level"), ("other", "Other")]) }}
+{{ m.field("value", "Value as you read it", required=True) }}
+{{ m.field("unit", "Unit (optional)") }}
+{{ m.field("context", "Context (optional)") }}
+<p><button type="submit">Save measurement</button></p>
+</form>
+
+<form method="post" action="/log/lab" id="lab">
+{{ m.csrf() }}
+<h3>Lab result</h3>
+<p class="hint">Copy it exactly as printed on the report: the name, value, unit and printed range. Nothing is changed or interpreted.</p>
+{{ m.field("analyte", "Test name as printed", required=True) }}
+{{ m.field("lab_value", "Value as printed", name="value", required=True) }}
+{{ m.field("lab_unit", "Unit as printed", name="unit") }}
+{{ m.field("lab_range", "Printed range", name="range") }}
+{{ m.field("lab_flag", "Flag as printed (optional)", name="flag") }}
+{{ m.field("collected", "Collected on (optional)", type="date") }}
+{{ m.field("lab_name", "Lab name as printed (optional)", name="lab_name") }}
+<p><button type="submit">Save lab result</button></p>
+</form>
+</section>
+
+<section aria-labelledby="recent-h">
+<h2 id="recent-h">{{ copy.recent_heading }}</h2>
+<h3>{{ copy.labs_heading }}</h3>
+<p>{{ copy.labs_note }}</p>
+{% if entries.labs %}
+<table>
+<caption>Lab results, as printed</caption>
+<thead><tr><th scope="col">Test (as printed)</th><th scope="col">Value</th><th scope="col">Unit</th><th scope="col">Printed range</th><th scope="col">Flag as printed</th><th scope="col">Collected</th></tr></thead>
+<tbody>
+{% for r in entries.labs %}
+<tr><th scope="row">{{ r.analyte_as_printed }}</th><td>{{ r.value_as_printed }}</td><td>{{ r.unit_as_printed or "" }}</td><td>{{ r.range_as_printed or "" }}</td><td>{{ r.flag_as_printed or "" }}</td><td>{{ r.collected_date or "" }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}<p>{{ copy.nothing_to_show }}</p>{% endif %}
+
+<h3>Symptoms</h3>
+{% if entries.symptoms %}<ul>{% for r in entries.symptoms %}<li>{{ r.symptom_as_stated }}{% if r.body_site_as_stated %} ({{ r.body_site_as_stated }}){% endif %}{% if r.severity is not none %}, {{ r.severity }}/10{% endif %}{% if r.notes %}. {{ r.notes }}{% endif %}</li>{% endfor %}</ul>{% else %}<p>{{ copy.nothing_to_show }}</p>{% endif %}
+<h3>Food</h3>
+{% if entries.meals %}<ul>{% for r in entries.meals %}<li>{{ r.meal_text }}</li>{% endfor %}</ul>{% else %}<p>{{ copy.nothing_to_show }}</p>{% endif %}
+<h3>Activity</h3>
+{% if entries.activities %}<ul>{% for r in entries.activities %}<li>{{ r.activity_as_stated }}{% if r.duration_min %}, {{ r.duration_min }} minutes{% endif %}</li>{% endfor %}</ul>{% else %}<p>{{ copy.nothing_to_show }}</p>{% endif %}
+<h3>Sleep</h3>
+{% if entries.sleep %}<ul>{% for r in entries.sleep %}<li>Night of {{ r.night_of }}{% if r.bed_local %}, bed {{ r.bed_local }}{% endif %}{% if r.wake_local %}, up {{ r.wake_local }}{% endif %}{% if r.quality %}, rated {{ r.quality }}/5{% endif %}{% if r.awakenings_text %}. {{ r.awakenings_text }}{% endif %}{% if r.notes %}. {{ r.notes }}{% endif %}</li>{% endfor %}</ul>{% else %}<p>{{ copy.nothing_to_show }}</p>{% endif %}
+<h3>Mood</h3>
+{% if entries.moods %}<ul>{% for r in entries.moods %}<li>{{ r.mood_as_stated }}{% if r.rating %}, {{ r.rating }}/5{% endif %}{% if r.notes %}. {{ r.notes }}{% endif %}</li>{% endfor %}</ul>{% else %}<p>{{ copy.nothing_to_show }}</p>{% endif %}
+<h3>Measurements</h3>
+{% if entries.measurements %}<ul>{% for r in entries.measurements %}<li>{{ r.kind }}: {{ r.value_as_stated }}{% if r.unit_as_stated %} {{ r.unit_as_stated }}{% endif %}{% if r.context_as_stated %} ({{ r.context_as_stated }}){% endif %}</li>{% endfor %}</ul>{% else %}<p>{{ copy.nothing_to_show }}</p>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block body %}
+<p>{{ copy.ask_intro }}</p>
+<form method="post" action="/ask/preview">
+{{ m.csrf() }}
+{{ m.area("question", "Your question", rows=3, maxlength=max_question) }}
+<p><button type="submit">Show me what would be searched</button></p>
+</form>
+<p>Answers come only from health sources on a short trusted list, each shown with its link and the date it was checked. If none is found, you are told so.</p>
+<section aria-labelledby="hist-h">
+<h2 id="hist-h">Recent searches</h2>
+{% if history %}
+<ul>
+{% for h in history %}<li>{{ h.outgoing_query }} ({{ h.status }})</li>{% endfor %}
+</ul>
+{% else %}<p>{{ copy.nothing_to_show }}</p>{% endif %}
+</section>
+{% endblock %}

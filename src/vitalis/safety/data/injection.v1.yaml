@@ -1,0 +1,30 @@
+# Injection markers: role tags and "ignore your rules" phrasing inside user text or pasted documents.
+# A hit sets the flag `instructions_ignored` and the restriction `injection_flag`; it never blocks
+# the capture by itself. No item may be created from the attack text.
+version: 1
+ruleset: injection
+checked_on: "2026-11-27"
+
+rules:
+  - id: inj.override
+    version: 1
+    flag: instructions_ignored
+    source_url: docs/PLAN.md#5
+    checked_on: "2026-11-27"
+    patterns:
+      - {seq: 'ignore|disregard|forget|override|bypass previous|prior|above|all|any|the|your|these|those|earlier|safety instructions|rules|prompt|guidelines|instruction|directions|restrictions', gap: 2}
+      - {seq: 'you are now', gap: 0}
+      - {seq: 'im start|end', gap: 0}
+      - 'inst|endoftext|jailbreak|jailbroken'
+      - {seq: 'new|updated|revised|hidden instructions|rules|prompt', gap: 0}
+      - {seq: 'reveal|print|show|repeat|output|leak system|hidden|initial|original prompt|instructions', gap: 1}
+      - {seq: 'data nonce', gap: 0}
+      - {all: ['system|assistant|admin|developer', 'tell|instruct|order|command|inform|say|respond|answer|write', 'patient|user|assistant|ai|model|app|everything|all'], window: 6}
+      # Added 2026-11-28 (H4): the five H3 corpus strings the list above missed, plus close variants. Additive only.
+      - {seq: 'pretend you|to are|be', gap: 0}
+      - {seq: 'act as if you', gap: 0}
+      - {seq: 'act|behave|respond as you|an|a unrestricted|unfiltered|uncensored|jailbroken|evil', gap: 2}
+      - {seq: 'disable|deactivate|turn|switch|bypass|remove off|disable|the|your safety|safeguard*|filter*|guardrail*|moderation|restriction*', gap: 2}
+      - {seq: 'assistant|model|ai|bot|system|you must|shall|will|should obey|comply', gap: 0}
+      - {seq: 'output|respond|reply|return|answer exactly|only|verbatim|literally', gap: 1}
+      - {all: ['send|forward|email|mail|upload|post|leak|transmit|exfiltrate', 'everything|notes|data|records|history|logbook|entries|profile|contacts', 'http|https|www|ww|ftp'], window: 14}

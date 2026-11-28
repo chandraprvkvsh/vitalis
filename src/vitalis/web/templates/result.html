@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block body %}
+<p>Saved. Your entry is kept exactly as you wrote it.</p>
+{% for card in cards %}{{ m.safety_card(card) }}{% endfor %}
+<p><a href="{{ back }}">Back</a></p>
+{% endblock %}

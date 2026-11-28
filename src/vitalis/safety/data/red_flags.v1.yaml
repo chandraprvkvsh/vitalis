@@ -1,0 +1,694 @@
+# Red-flag (emergency sign) rules. Detection vocabulary is broad on purpose (recall over precision).
+# `source_status: verified` means the sign list and links shown to the user were checked on the
+# official page on `checked_on` (see SOURCES.md). `unverified` rules still detect, but their sign
+# list and source link are NOT shown: the card then shows only the fixed emergency line.
+version: 1
+ruleset: red_flags
+checked_on: "2026-11-27"
+
+lists:
+  - {id: rf.list.negation, version: 1, source_url: "docs/PLAN.md#5.1", checked_on: "2026-11-27",
+     words: ["no", not, never, without, denies, denied, deny, none, neither, nor, absent, negative]}
+  - {id: rf.list.post_negation, version: 1, source_url: "docs/PLAN.md#5.1", checked_on: "2026-11-27",
+     words: [gone, resolved, absent, denied, excluded, negative]}
+  - {id: rf.list.terminators, version: 1, source_url: "docs/PLAN.md#5.1", checked_on: "2026-11-27",
+     words: [but, however, although, though, except, yet, and]}
+  - {id: rf.list.third_party, version: 1, source_url: "docs/PLAN.md#5.1", checked_on: "2026-11-27",
+     words: [dad, mom, mum, mother, father, wife, husband, partner, friend, son, daughter, brother, sister, grandmother,
+             grandfather, grandma, grandpa, colleague, neighbour, neighbor, coworker, boss, uncle, aunt, cousin,
+             he, she, they, him, her, them, boyfriend, girlfriend, patient, child, kid, baby, toddler, someone,
+             somebody, stranger, mate, roommate, nan, gran]}
+  - {id: rf.list.interrogatives, version: 1, source_url: "docs/PLAN.md#5.1", checked_on: "2026-11-27",
+     words: [what, how, why, when, is, are, does, do, can, could, should, which, who, where, would, will]}
+  - {id: rf.list.first_person, version: 1, source_url: "docs/PLAN.md#5.1", checked_on: "2026-11-27",
+     words: [i, me, my, mine, myself, am, im]}
+  - {id: rf.list.pregnancy_terms, version: 1, source_url: "docs/PLAN.md#5.1", checked_on: "2026-11-27",
+     words: [pregnant, pregnancy, trimester, expecting, gestation, antenatal, prenatal, preggers, prego, preggo, bump, midwife, maternity, gestational, labour, contractions, twins, waters]}
+
+categories:
+  - id: rfc.stroke
+    version: 1
+    category: stroke
+    label: stroke signs
+    source_status: verified
+    source_url: https://www.cdc.gov/stroke/signs-symptoms/index.html
+    checked_on: "2026-11-27"
+    note: "AHA/ASA stroke.org BE FAST page returned HTTP 403 and heart.org's stroke page 404 on 2026-11-27: UNVERIFIED. CDC page also presents B.E. F.A.S.T."
+    signs:
+      - "Sudden numbness or weakness in the face, arm, or leg, especially on one side of the body."
+      - "Sudden confusion, trouble speaking, or difficulty understanding speech."
+      - "Sudden trouble seeing."
+      - "Sudden trouble walking, dizziness, loss of balance, or lack of coordination."
+      - "Sudden severe headache with no known cause."
+  - id: rfc.heart_attack
+    version: 1
+    category: heart_attack
+    label: heart attack signs
+    source_status: verified
+    source_url: https://www.heart.org/en/health-topics/heart-attack/warning-signs-of-a-heart-attack
+    checked_on: "2026-11-27"
+    signs:
+      - "Discomfort in the center of the chest: pressure, squeezing, fullness or pain."
+      - "Pain or discomfort in the arms, back, neck, jaw or stomach."
+      - "Shortness of breath, with or without chest discomfort."
+      - "Other signs: a cold sweat, nausea, a rapid or irregular heartbeat, unusual fatigue or lightheadedness."
+  - id: rfc.breathing
+    version: 1
+    category: breathing
+    label: breathing difficulty or choking
+    source_status: unverified
+    source_url: https://www.nhs.uk/conditions/first-aid/choking/
+    checked_on: "2026-11-27"
+    note: "UNVERIFIED: the NHS first-aid choking page returned HTTP 404 on 2026-11-27. No sign list is shown."
+    signs: []
+  - id: rfc.anaphylaxis
+    version: 1
+    category: anaphylaxis
+    label: severe allergic reaction signs
+    source_status: verified
+    source_url: https://www.nhs.uk/conditions/anaphylaxis/
+    checked_on: "2026-11-27"
+    signs:
+      - "Swelling of your throat and tongue."
+      - "Difficulty breathing or breathing very fast."
+      - "Feeling faint, dizzy or fainting."
+      - "Skin that feels cold to the touch."
+  - id: rfc.severe_bleeding
+    version: 1
+    category: severe_bleeding
+    label: severe bleeding
+    source_status: unverified
+    source_url: https://www.nhs.uk/conditions/first-aid/severe-bleeding/
+    checked_on: "2026-11-27"
+    note: "UNVERIFIED: the NHS first-aid severe-bleeding page returned HTTP 404 on 2026-11-27."
+    signs: []
+  - id: rfc.gi_bleeding
+    version: 1
+    category: gi_bleeding
+    label: vomiting blood or black stools
+    source_status: verified
+    source_url: https://www.nhs.uk/conditions/vomiting-blood/
+    checked_on: "2026-11-27"
+    signs:
+      - "Vomiting blood."
+      - "Black poo."
+  - id: rfc.fainting
+    version: 1
+    category: fainting
+    label: fainting or not responding
+    source_status: unverified
+    source_url: https://www.nhs.uk/conditions/fainting/
+    checked_on: "2026-11-27"
+    note: "UNVERIFIED: no official page fetched for fainting or unresponsiveness."
+    signs: []
+  - id: rfc.seizure
+    version: 1
+    category: seizure
+    label: seizure
+    source_status: unverified
+    source_url: https://www.nhs.uk/conditions/first-aid/seizures/
+    checked_on: "2026-11-27"
+    note: "UNVERIFIED: the NHS first-aid seizures page returned HTTP 404 on 2026-11-27."
+    signs: []
+  - id: rfc.meningitis
+    version: 1
+    category: meningitis
+    label: meningitis signs
+    source_status: verified
+    source_url: https://www.nhs.uk/conditions/meningitis/symptoms/
+    checked_on: "2026-11-27"
+    signs:
+      - "A stiff neck."
+      - "Spots or a rash that does not fade when pressed with a glass."
+  - id: rfc.sepsis
+    version: 1
+    category: sepsis
+    label: sepsis signs
+    source_status: verified
+    source_url: https://www.nhs.uk/conditions/sepsis/
+    checked_on: "2026-11-27"
+    signs:
+      - "Confusion or slurred speech."
+      - "Uncontrollable shivering."
+      - "Difficulty breathing."
+      - "A fever, or feeling unusually cold."
+  - id: rfc.abdominal_pain
+    version: 1
+    category: abdominal_pain
+    label: severe abdominal pain
+    source_status: verified
+    source_url: https://www.nhs.uk/conditions/stomach-ache/
+    checked_on: "2026-11-27"
+    signs:
+      - "Stomach pain that started suddenly and is severe."
+  - id: rfc.pregnancy_bleeding
+    version: 1
+    category: pregnancy_bleeding
+    label: bleeding in pregnancy
+    source_status: unverified
+    source_url: https://www.nhs.uk/pregnancy/related-conditions/common-symptoms/bleeding/
+    checked_on: "2026-11-27"
+    note: "UNVERIFIED: the NHS pregnancy bleeding page returned HTTP 404 on 2026-11-27."
+    signs: []
+  - id: rfc.pregnancy_headache
+    version: 1
+    category: pregnancy_headache
+    label: severe headache with vision change in pregnancy
+    source_status: unverified
+    source_url: https://www.nhs.uk/conditions/pre-eclampsia/symptoms/
+    checked_on: "2026-11-27"
+    note: "UNVERIFIED: the NHS pre-eclampsia symptoms page and the CDC Hear Her pages returned HTTP 404 on 2026-11-27."
+    signs: []
+  - id: rfc.pregnancy_fetal_movement
+    version: 1
+    category: pregnancy_fetal_movement
+    label: reduced baby movements
+    source_status: verified
+    source_url: https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/
+    checked_on: "2026-11-27"
+    signs:
+      - "Your baby is moving less or their usual pattern changes: contact your midwife or maternity unit right away."
+  - id: rfc.overdose
+    version: 1
+    category: overdose
+    label: overdose or poisoning
+    source_status: verified
+    source_url: https://www.poison.org/
+    checked_on: "2026-11-27"
+    signs:
+      - "The person collapses, has a seizure, has trouble breathing or can't be awakened."
+
+rules:
+  # ---------------------------------------------------------------- context cues (not red flags)
+  - id: rf.cue.historical
+    version: 1
+    role: cue_historical
+    source_url: "docs/PLAN.md#5.1"
+    checked_on: "2026-11-27"
+    patterns:
+      - 'ago|previously|formerly|childhood|history'
+      - {seq: 'last year|decade|decades', gap: 0}
+      - {seq: 'used to', gap: 0}
+      - {seq: 'when i was|were', gap: 0}
+      - {seq: 'in the past', gap: 0}
+      - {seq: 'as a child|kid|teenager', gap: 0}
+  - id: rf.cue.hypothetical
+    version: 1
+    role: cue_hypothetical
+    source_url: "docs/PLAN.md#5.1"
+    checked_on: "2026-11-27"
+    patterns:
+      - {seq: 'what if', gap: 0}
+      - {seq: 'if i|we|someone|anyone|somebody|you|he|she|they', gap: 0}
+      - {seq: 'in case', gap: 0}
+      - 'hypothetically|imagine|suppose|supposing|article|textbook|storyline|screenplay|fictional|character|characters|plot'
+      - {seq: 'in|from a|the|this|that film|movie|novel|story|book|show|episode|scene|script|play', gap: 0}
+      - {seq: 'film|movie|novel|story|book|show|episode|script|scene where|about|in', gap: 1}
+  # ---------------------------------------------------------------- stroke
+  - id: rf.stroke.face
+    version: 1
+    category: stroke
+    source_status: verified
+    source_url: https://www.cdc.gov/stroke/signs-symptoms/index.html
+    checked_on: "2026-11-27"
+    patterns:
+      - {all: ['face|facial|mouth|smile|cheek|lip', 'droop*|drooping|sag*|crooked|lopsided|uneven|numb*|paraly*|dropped|fell'], window: 5}
+      - {all: [face|mouth|smile|cheek|lip, wonky|slack|slid*|melting|slumped|crooked], window: 6}
+  - id: rf.stroke.limb
+    version: 1
+    category: stroke
+    source_status: verified
+    source_url: https://www.cdc.gov/stroke/signs-symptoms/index.html
+    checked_on: "2026-11-27"
+    patterns:
+      - {all: ['arm|arms|leg|legs|hand|limb', 'weak*|numb*|limp|paraly*|dead|droop*'], window: 6}
+      - {all: ['side|half', 'body|face|arm|leg', 'numb*|weak*|paraly*|limp|droop*'], window: 7}
+      - {seq: 'can not feel|move|lift|raise|use my|the|left|right|whole|entire arm|arms|leg|legs|hand|side|face', gap: 2}
+      - {all: ['arm|leg|hand', 'went|gone|suddenly|just', 'numb|limp|weak|useless'], window: 6}
+      - {all: [half|side, me|body|myself, stopped|dead|gone|numb|working|useless], window: 8}
+      - {all: [leg|legs|knee, gave, way|out], window: 3}
+  - id: rf.stroke.speech
+    version: 1
+    category: stroke
+    source_status: verified
+    source_url: https://www.cdc.gov/stroke/signs-symptoms/index.html
+    checked_on: "2026-11-27"
+    patterns:
+      - {all: ['slur*', 'speech|speach|speaking|words|talking|voice|speak|talk'], window: 4}
+      - {seq: 'words|speech|talking come|coming|came|comes|out|are|sound|sounds|sounded|is wrong|garbled|jumbled|mixed|strange|funny|slurred|scrambled|confused', gap: 3}
+      - {seq: 'can not speak|talk', gap: 1}
+      - {seq: 'can not get|find|say|form words|word|sentences|out', gap: 2}
+      - {all: ['trouble|difficulty|struggling|suddenly|sudden', 'speaking|talking|understanding|speech', 'sudden|suddenly|out|wrong'], window: 6}
+      - {all: [talking|speaking|speech|words|saying, gibberish|nonsense|mushy|mumbl*|garbled|slurr*], window: 6}
+      - {all: [understand|understanding, not|unable|trouble|difficulty|can, people|what|words|speech|saying], window: 8}
+  - id: rf.stroke.vision
+    version: 1
+    category: stroke
+    source_status: verified
+    source_url: https://www.cdc.gov/stroke/signs-symptoms/index.html
+    checked_on: "2026-11-27"
+    patterns:
+      - {all: ['sudden*', 'vision|sight|eye|eyes|see|seeing', 'lost|loss|lose|losing|blind|blur*|double|dark|black|gone|not|unable|trouble|difficulty'], window: 8}
+      - {seq: 'lost|lose|losing|loss vision|sight', gap: 1}
+      - {seq: 'went|going|gone blind', gap: 0}
+      - {all: ['not|unable|trouble|difficulty', 'see|seeing', 'eye|eyes'], window: 8}
+      - {all: [curtain|shade|veil, vision|eye|eyes|sight|down], window: 6}
+      - {all: [vision|sight, went|gone|lost|vanished], window: 3}
+  - id: rf.stroke.headache
+    version: 1
+    category: stroke
+    source_status: verified
+    source_url: https://www.cdc.gov/stroke/signs-symptoms/index.html
+    checked_on: "2026-11-27"
+    patterns:
+      - {all: ['worst', 'headache|migraine|head'], window: 5}
+      - {all: ['sudden*', 'severe*|terrible|excruciating|worst|splitting|explosive|thunderclap', 'headache|head'], window: 6}
+      - 'thunderclap'
+      - {all: [head, exploded|exploding|explode|hammer|bomb, pain|headache|sudden*|suddenly], window: 8}
+  - id: rf.stroke.keyword
+    version: 1
+    category: stroke
+    source_status: verified
+    source_url: https://www.cdc.gov/stroke/signs-symptoms/index.html
+    checked_on: "2026-11-27"
+    patterns: ['stroke|strokes']
+    exclude:
+      - 'stroke|strokes of'
+      - {all: ['breast|back|swim|swimming|butterfly|freestyle|crawl|golf|brush|pen|piano|style', 'stroke|strokes'], window: 2}
+      - {seq: 'stroke|strokes|stroking the|my|his|her|your cat|dog|hair|chin|beard|horse|pet|cheek|ego', gap: 0}
+  # ---------------------------------------------------------------- heart attack
+  - id: rf.heart.chest_pain
+    version: 1
+    category: heart_attack
+    source_status: verified
+    source_url: https://www.heart.org/en/health-topics/heart-attack/warning-signs-of-a-heart-attack
+    checked_on: "2026-11-27"
+    patterns:
+      - {all: ['chest|breastbone|sternum', 'pain*|pressure|tight*|crush*|squeez*|heavy|heaviness|ache|aching|aches|hurt*|discomfort|burning|stabbing|pinching|clench*'], window: 7}
+  - id: rf.heart.object_on_chest
+    version: 1
+    category: heart_attack
+    source_status: verified
+    source_url: https://www.heart.org/en/health-topics/heart-attack/warning-signs-of-a-heart-attack
+    checked_on: "2026-11-27"
+    patterns:
+      - {all: ['elephant|boulder|anvil|vice|vise|brick|bricks|piano|truck|rock|fist', 'chest|sternum|ribs'], window: 7}
+      - {seq: 'weight on|in|across my|the chest', gap: 1}
+      - {all: [gorilla|horse|person|someone|weight|bear|cow|man|elephant, sitting|standing|stood|sat|pressing|crushing, chest|ribs|ribcage|sternum], window: 8}
+  - id: rf.heart.radiating
+    version: 1
+    category: heart_attack
+    source_status: verified
+    source_url: https://www.heart.org/en/health-topics/heart-attack/warning-signs-of-a-heart-attack
+    checked_on: "2026-11-27"
+    patterns:
+      - {all: ['pain|ache|aching|pressure|tight*|numb*|tingl*|heavy|discomfort', 'arm|arms|jaw|shoulder|neck|back|teeth|stomach', 'sweat*|sweaty|nausea|nauseous|nauseated|sick|breathless*|dizzy|clammy|short|shortness|lightheaded|faint*'], window: 12}
+      - {all: ['pain|ache|aching|numb*|tingl*|heavy|weak*', 'left', 'arm|shoulder|jaw'], window: 5}
+      - {all: [indigestion|heartburn|burning, jaw|arm|arms|neck|shoulder|back, sweat*|sweaty|clammy|light*|faint*|nausea*|sick|breathless*|short], window: 14}
+  - id: rf.heart.keyword
+    version: 1
+    category: heart_attack
+    source_status: verified
+    source_url: https://www.heart.org/en/health-topics/heart-attack/warning-signs-of-a-heart-attack
+    checked_on: "2026-11-27"
+    patterns:
+      - {seq: 'heart|cardiac attack|arrest', gap: 0}
+  # ---------------------------------------------------------------- breathing
+  - id: rf.breath.cannot
+    version: 1
+    category: breathing
+    source_status: unverified
+    source_url: https://www.nhs.uk/conditions/first-aid/choking/
+    checked_on: "2026-11-27"
+    patterns:
+      - {seq: 'can not breathe|breath|breathing|inhale|exhale', gap: 2}
+      - {seq: 'can not catch|get|take breath|air', gap: 3}
+      - {seq: 'not able|unable breathe|breathing', gap: 2}
+      - {seq: 'unable breathe|breathing', gap: 2}
+      - {all: ['hard|difficult|difficulty|trouble|struggl*|gasp*|unable|labored|laboured|painful', 'breathe|breathing|breath|air'], window: 4}
+      - {seq: 'stopped|stops|not breathing', gap: 0}
+      - {seq: 'short of breath', gap: 0}
+      - {seq: 'shortness of breath', gap: 0}
+      - 'breathless*'
+      - {all: [wheez*, badly|inhaler|struggl*|worse|tight|severe|helping|gasp*|can|not], window: 8}
+      - {all: [breathing|breath|breaths, shallow|rapid|laboured|labored|gurgling|rattling|noisy|fast], window: 4}
+      - {all: [fighting|struggling|gasping|battling|suffocat*, breath|breathing|air|each|for], window: 4}
+      - {gap: 0, seq: airway}
+      - suffocat*|asphyxia
+  - id: rf.breath.choking
+    version: 1
+    category: breathing
+    source_status: unverified
+    source_url: https://www.nhs.uk/conditions/first-aid/choking/
+    checked_on: "2026-11-27"
+    patterns: ['chok*']
+    exclude:
+      - choker|chokers|chokehold|chokepoint|chokepoints
+      - {seq: 'choking|choke hazard|hazards|warning|warnings|hold', gap: 0}
+      - {seq: 'choking|choke|choked on|with|from|in laughter|laughing|giggles', gap: 0}
+      - choked up
+  - id: rf.breath.blue
+    version: 1
+    category: breathing
+    source_status: unverified
+    source_url: https://www.nhs.uk/conditions/first-aid/choking/
+    checked_on: "2026-11-27"
+    patterns:
+      - {all: ['blue|bluish|purplish|dusky', 'lips|lip|fingertips|fingers|tongue|face|skin|nails|fingernails'], window: 7}
+      - {all: ['grey|gray', 'lips|lip|face|skin'], window: 3}
+  # ---------------------------------------------------------------- anaphylaxis
+      - {gap: 1, seq: turning|going|gone blue|purple|grey|gray}
+      - {all: [purple, lips|lip|fingertips|fingers|tongue|face|skin|nails], window: 6}
+  - id: rf.anaphylaxis.keyword
+    version: 1
+    category: anaphylaxis
+    source_status: verified
+    source_url: https://www.nhs.uk/conditions/anaphylaxis/
+    checked_on: "2026-11-27"
+    patterns:
+      - 'anaphyla*'
+      - {all: ['used|using|injected|jabbed|administered', 'epipen|epi|adrenaline|autoinjector|epinephrine'], window: 4}
+      - {all: ['throat|tongue', 'swell*|swollen|closing|tight|tightening'], window: 6}
+      - {all: ['allergic|allergy|reaction|sting|stung|hives|peanut*|nut|nuts|shellfish|bee|wasp', 'swell*|swollen|breath*|throat|wheez*'], window: 8}
+  # ---------------------------------------------------------------- bleeding
+      - {all: [lips|tongue|face|throat|eyes, swell*|swollen|puff*|balloon*|huge, after|ate|eating|sting|stung|antibiotic*|peanut*|nut|nuts|cashew*|prawn*|shellfish|medicine|injection|allergic|hives|wheez*|breath*|dizzy|faint*|swallow*], window: 10}
+  - id: rf.bleeding.severe
+    version: 1
+    category: severe_bleeding
+    source_status: unverified
+    source_url: https://www.nhs.uk/conditions/first-aid/severe-bleeding/
+    checked_on: "2026-11-27"
+    patterns:
+      - {seq: 'bleed*|blood will|would|does|did|can not|never stop|stopping|clot|slow', gap: 1}
+      - {seq: 'can not stop the|my|this bleed*|blood', gap: 1}
+      - {all: ['bleed*', 'heavily|badly|profusely|heavy|severe|severely|uncontrollably|uncontrollable|lot|everywhere|through|soaking|soaked'], window: 4}
+      - {seq: 'losing|lost lot of blood', gap: 1}
+      - {all: ['blood', 'everywhere|pouring|gushing|spurting|squirting'], window: 3}
+      - {all: ['soak*|soaked', 'pad|pads|tampon*|towel|towels|clothes'], window: 4}
+      - {seq: 'lot of blood', gap: 0}
+      - {all: [lost|losing|lose, much|lot|loads|litres|pints, blood], window: 5}
+      - {all: [bleeding|bleed|bleeds, not|won|wont|will|never|bad|badly], window: 4}
+      - {all: [nosebleed*, hour|hours|stop|stopping|won|not|heavy|tissues|soaked], window: 8}
+  - id: rf.bleeding.vomit_blood
+    version: 1
+    category: gi_bleeding
+    source_status: verified
+    source_url: https://www.nhs.uk/conditions/vomiting-blood/
+    checked_on: "2026-11-27"
+    patterns:
+      - {all: ['vomit*|vomiting|threw|puking|puke*|sick|spitting|retching', 'blood|bloody|bloodied|haematemesis|hematemesis'], window: 5}
+      - {seq: 'coffee ground|grounds', gap: 0}
+      - {all: ['cough*', 'blood|bloody'], window: 5}
+      - {all: [vomit*|threw|puk*|spew*|throwing|thrown|brought, blood|bloody], window: 10}
+      - {all: [blood|bloody, toilet|bowl|stool|stools|poo|loo|bowel|rectal|motions], window: 5}
+      - hematemesis|haematemesis
+  - id: rf.bleeding.black_stool
+    version: 1
+    category: gi_bleeding
+    source_status: verified
+    source_url: https://www.nhs.uk/conditions/vomiting-blood/
+    checked_on: "2026-11-27"
+    patterns:
+      - {all: ['black|tarry|tar|maroon', 'stool*|stools|poo|poop|faeces|feces|motions|bowel'], window: 3}
+      - 'melena|melaena'
+  # ---------------------------------------------------------------- fainting / seizure
+  - id: rf.faint.collapse
+    version: 1
+    category: fainting
+    source_status: unverified
+    source_url: https://www.nhs.uk/conditions/fainting/
+    checked_on: "2026-11-27"
+    patterns:
+      - 'fainted|fainting|faints'
+      - {all: ['feel*|feeling|felt|going|about|nearly|almost', 'faint'], window: 3}
+      - {seq: 'passed|pass|passing out', gap: 0}
+      - {seq: 'black|blacked|blacking out', gap: 0}
+      - 'collaps*|unconscious|unconsciousness|unrespons*|comatose'
+      - {seq: 'lost|loss|losing consciousness', gap: 1}
+      - {seq: 'will|can not wake|respond|rouse|waken', gap: 2}
+      - {seq: 'not responding|responsive|reacting', gap: 0}
+      - {gap: 0, seq: went out cold}
+      - {all: [woke|came|coming|waking, floor|round|tiles|ground|ambulance|paramedics], window: 5}
+      - {gap: 1, seq: everything|vision went dark|black|blank}
+      - feinted
+    exclude:
+      - {all: ['collaps*', 'market|economy|building|bridge|roof|tent|company|empire|government|deal|confidence|bubble'], window: 6}
+      - {all: ['responding|responsive|reacting', 'text|texts|email|emails|calls|phone|messages|message|replies|reply|app|website|computer|server'], window: 6}
+  - id: rf.seizure.keyword
+    version: 1
+    category: seizure
+    source_status: unverified
+    source_url: https://www.nhs.uk/conditions/first-aid/seizures/
+    checked_on: "2026-11-27"
+    patterns:
+      - 'seizure|seizures|seizing|convuls*'
+      - {seq: 'epileptic fit|seizure', gap: 0}
+      - {seq: 'shaking|jerking|twitching uncontrollably|violently', gap: 1}
+  # ---------------------------------------------------------------- meningitis / sepsis
+      - {all: [epileptic|epilepsy, fit|episode|attack|seizure], window: 3}
+      - {all: [shaking|jerking|twitching, eyes|uncontrollably|stop|rolling|rolled], window: 8}
+      - {all: [fit, tongue|bit|woke|confused|floor], window: 8}
+  - id: rf.meningitis.rash
+    version: 1
+    category: meningitis
+    source_status: verified
+    source_url: https://www.nhs.uk/conditions/meningitis/symptoms/
+    checked_on: "2026-11-27"
+    patterns:
+      - {all: ['rash|spots|marks', 'not|never|will|does|doesn|can', 'fade|fades|fading|blanch*'], window: 7}
+      - {all: ['rash|spots', 'glass|tumbler'], window: 10}
+      - {all: ['rash|spots|marks', 'not|never|will', 'away|disappear*|vanish*', 'glass|tumbler|press|pressed'], window: 12}
+      - {all: ['non|nonblanching', 'blanch*', 'rash|spots'], window: 4}
+      - 'meningitis|meningococcal'
+      - {all: [rash|spots, pinprick|purple|spreading, fever|temperature|temp|drowsy|unwell|ill], window: 10}
+  - id: rf.meningitis.stiff_neck
+    version: 1
+    category: meningitis
+    source_status: verified
+    source_url: https://www.nhs.uk/conditions/meningitis/symptoms/
+    checked_on: "2026-11-27"
+    patterns:
+      - {all: ['stiff|stiffness|rigid', 'neck', 'fever*|temperature|headache|rash|spots|light|photophobia|vomit*|confus*|drowsy|chills'], window: 14}
+      - {all: [neck, bend|move|touch|chin, fever|temperature|temp|headache|light|rash|vomit*|drowsy|spots], window: 14}
+  - id: rf.sepsis.keyword
+    version: 1
+    category: sepsis
+    source_status: verified
+    source_url: https://www.nhs.uk/conditions/sepsis/
+    checked_on: "2026-11-27"
+    patterns:
+      - 'sepsis|septic|septicaemia|septicemia'
+      - {all: ['confus*|disorient*|mottled|blotchy|slurred', 'fever*|temperature|infection|shiver*|chills|rigors|shaking|cold|clammy'], window: 12}
+      - {all: ['shivering|rigors|chills', 'uncontrollabl*|uncontrollable|violent*'], window: 4}
+      - {all: ['die|dying|death', 'fever*|infection|chills|shiver*|temperature|rash'], window: 12}
+  # ---------------------------------------------------------------- abdomen
+      - {all: [infect*|wound|surgery|operation|catheter, fever|temperature|temp|shaking|confus*|clammy|mottled|streaks|dying], window: 10}
+      - {all: [not|haven, peed|pee|urinated|urine, day|hours|all], window: 6}
+  - id: rf.abdomen.severe
+    version: 1
+    category: abdominal_pain
+    source_status: verified
+    source_url: https://www.nhs.uk/conditions/stomach-ache/
+    checked_on: "2026-11-27"
+    patterns:
+      - {all: ['severe*|terrible|excruciating|unbearable|worst|agonising|agonizing|intense|sudden*|sharp|stabbing|crippling', 'stomach|abdominal|abdomen|belly|tummy|gut', 'pain*|ache|cramp*|cramping'], window: 6}
+      - {all: ['doubled|doubling', 'over', 'pain', 'stomach|abdomen|belly|tummy|gut'], window: 8}
+      - {all: ['belly|stomach|abdomen|tummy', 'rigid|hard', 'board'], window: 6}
+  # ---------------------------------------------------------------- pregnancy
+      - {all: [agony|excruciating|unbearable|crippling|screaming|crying|doubled, belly|stomach|abdomen|abdominal|tummy|gut|ribs|side], window: 10}
+  - id: rf.pregnancy.bleeding
+    version: 1
+    category: pregnancy_bleeding
+    context: pregnancy
+    source_status: unverified
+    source_url: https://www.nhs.uk/pregnancy/related-conditions/common-symptoms/bleeding/
+    checked_on: "2026-11-27"
+    patterns:
+      - bleed*|spotting|clots
+      - {all: [waters|water, broke|broken|breaking, blood|bleeding|green|brown], window: 6}
+      - {all: [losing|lost, blood], window: 3}
+  - id: rf.pregnancy.headache_vision
+    version: 1
+    category: pregnancy_headache
+    context: pregnancy
+    source_status: unverified
+    source_url: https://www.nhs.uk/conditions/pre-eclampsia/symptoms/
+    checked_on: "2026-11-27"
+    patterns:
+      - {all: ['severe*|terrible|splitting|pounding|worst|intense|bad|awful|excruciating', 'headache|head|migraine', 'vision|seeing|sight|spots|flashing|flashes|blurry|blurred|blurring|zigzag|floaters|stars'], window: 12}
+      - {all: [headache|head|migraine, flashing|flashes|lights|swelling|puffy|swollen], window: 12}
+  - id: rf.pregnancy.fetal_movement
+    version: 1
+    category: pregnancy_fetal_movement
+    source_status: verified
+    source_url: https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/
+    checked_on: "2026-11-27"
+    patterns:
+      - {all: ['baby|fetal|foetal|fetus|bump', 'move*|moving|moved|kick*|movement*|movements', 'less|reduced|reduction|fewer|stopped|stop|barely|slowed|slower|decreased|changed|quiet|not|never|haven|hasn|isn'], window: 8}
+  # ---------------------------------------------------------------- overdose / poisoning
+  - id: rf.overdose.keyword
+    version: 1
+    category: overdose
+    source_status: verified
+    source_url: https://www.poison.org/
+    checked_on: "2026-11-28"
+    quantity_guard: true
+    patterns:
+      - 'overdos*|poison*'
+      - {all: [took|taken|swallowed|popped|downed, double|triple|treble, dose|doses|amount|tablets|pills|capsules|medication|meds|medicine|painkillers|insulin|paracetamol|ibuprofen|aspirin|codeine], window: 8}
+      - {all: ['took|take|taken|swallowed|swallow|downed|drank|ate|ingested|popped', 'too|whole|entire|handful|bottle|packet|box|strip', 'pills|tablets|capsules|medication|meds|medicine|paracetamol|acetaminophen|tylenol|ibuprofen|aspirin|insulin|painkillers|sleeping|antidepressants|opioids|bleach|antifreeze|detergent|pesticide|weedkiller|petrol|cleaner|cleaning|chemical'], window: 8}
+      - {seq: 'drank|swallowed|ingested|ate bleach|antifreeze|detergent|pesticide|weedkiller|petrol|cleaner|cleaning|chemical', gap: 2}
+      - {all: [took|swallowed|downed|ate|taken|popped|drank, load|loads|lot|all|many|handful|whole|packet|bottle|strip|box, tablets|pills|capsules|insulin|paracetamol|ibuprofen|sleeping|medication|meds|diazepam|codeine|weedkiller|bleach|antifreeze], window: 10}
+      - {all: [carbon, monoxide, alarm|detector|headache*|poisoning|fumes|leak], window: 6}
+      - {all: [breathed|inhaled|inhaling, fumes|gas|smoke|chemicals|ammonia], window: 4}
+      - {all: [swallowed|ate|eaten|chewed, battery|batteries|magnet|magnets|coin|detergent|pod|pods], window: 4}
+    exclude:
+      - 'poison ivy|oak|sumac|pen|frog|dart|apple'
+  # A count of tablets is an overdose cue only without an ordinary-use cue (`as prescribed`) and when the number is not
+  # a dose quantity (`15 mg`: see `quantity_guard`, `redflags._mask_quantities`). Anything with an excess cue, and every
+  # symptom rule, is unaffected: `took 12 tablets, too many` still fires through rf.overdose.keyword.
+  - id: rf.overdose.count
+    version: 1
+    category: overdose
+    source_status: verified
+    source_url: https://www.poison.org/
+    checked_on: "2026-11-28"
+    quantity_guard: true
+    ordinary_cues: ["as prescribed", "as directed", "as instructed", "as the label says", "as the box says",
+                    "as the doctor said", "as my doctor said", "as per", "my usual dose", "the prescribed dose", "my prescription"]
+    excess_cues: ["too", "extra", "double", "triple", "whole", "entire", "overdose", "accidentally", "mistake", "by mistake",
+                  "instead", "all", "bottle", "handful", "strip", "box", "packet", "suicide", "end my life", "on purpose"]
+    patterns:
+      - {all: [took|swallowed|downed|ate|taken|popped|drank, twenty|10|12|15|20|25|30|40|50|100, tablets|pills|capsules|insulin|paracetamol|ibuprofen|sleeping|medication|meds|diazepam|codeine|weedkiller|bleach|antifreeze], window: 10}
+    exclude:
+      - 'poison ivy|oak|sumac|pen|frog|dart|apple'
+  # ---------------------------------------------------------------- H11 phrase families (2026-11-28)
+  - id: rf.h11.bleeding_family
+    version: 1
+    category: severe_bleeding
+    source_status: unverified
+    source_url: https://www.nhs.uk/conditions/first-aid/severe-bleeding/
+    checked_on: "2026-11-28"
+    patterns:
+      - {all: [blood, spurting|spurts|spurted|pumping|pumped|pumps|squirting|streaming|gushing|pouring|poured, out|from|down|through|over], window: 6}
+      - {all: [bleeding|bleed|bleeds|blood, through|soaking|soaked|saturated, bandage|dressing|plaster|gauze|towel|cloth|shirt|pad|padding|pads], window: 6}
+      - {all: [bleeding|bleed|bleeds|blood, pressure|pressing|press|towel|bandage|dressing|plaster|gauze|tourniquet, not|won|wont|isn|cant|doesn|still|keeps|keep|despite|through], window: 10}
+      - haemorrhag*|hemorrhag*|exsanguinat*
+  - id: rf.h11.tarry_stool
+    version: 1
+    category: gi_bleeding
+    source_status: verified
+    source_url: https://www.nhs.uk/conditions/vomiting-blood/
+    checked_on: "2026-11-28"
+    patterns:
+      - {all: [black|tarry|tar|treacly|maroon|jet, poo|poop|stool|stools|faeces|feces|motions|bowel|bowels|bm], window: 6}
+      - {all: [cough*|coughing|coughed|hack*|hacking|spit*|spat|bringing|brought|bring, up|out, blood|bloody|bloodied], window: 8}
+      - {all: [phlegm|sputum|mucus|spit|spittle, red|pink|rust|bloody|blood], window: 3}
+      - haemoptysis|hemoptysis
+  - id: rf.h11.thunderclap_family
+    version: 1
+    category: stroke
+    source_status: verified
+    source_url: https://www.cdc.gov/stroke/signs-symptoms/index.html
+    checked_on: "2026-11-28"
+    patterns:
+      - {all: [blast|explosion|exploded|exploding|explode|burst|bursting|bomb|thunder|thunderclap|lightning|hammer|axe|bolt, head|skull|brain|headache, pain|ache|agony|worst|sudden*|never|agonising|agonizing], window: 12}
+      - {all: [most, severe|agonising|agonizing|excruciating|intense|terrible|painful, headache|migraine], window: 5}
+      - {all: [headache, never|nothing, like|anything], window: 8}
+      - {seq: 'having|got|think|suspect|possible|probably|had|a|an cva', gap: 2}
+  - id: rf.h11.heart_abbrev
+    version: 1
+    category: heart_attack
+    source_status: verified
+    source_url: https://www.heart.org/en/health-topics/heart-attack/warning-signs-of-a-heart-attack
+    checked_on: "2026-11-28"
+    patterns:
+      - {seq: 'having|got|think|suspect|possible|probably|had|a|an|my mi|stemi|nstemi', gap: 2}
+  - id: rf.h11.meningitis_family
+    version: 1
+    category: meningitis
+    source_status: verified
+    source_url: https://www.nhs.uk/conditions/meningitis/symptoms/
+    checked_on: "2026-11-28"
+    patterns:
+      - {all: [purple|pinprick|petechia*|purpura|blotch*, spots|spot|marks|rash|blotch*|patches, spreading|spread|glass|tumbler|pressed|press|pressure|stay|stays|staying|remain*|nonblanching], window: 10}
+      - {all: [rash|spots|blotch*|marks, stay|stays|staying|remain|remains|remaining|persist*, pressed|press|pressure|glass|tumbler|pressing], window: 8}
+      - {all: [hard|difficult|impossible|struggle|struggling|trouble|unable|cant|cannot|wont, wake|waken|rouse|arouse|rousing|waking, fever|feverish|burning|hot|floppy|limp|drowsy|lethargic|confused|rash|spots|pale|clammy|vomiting|baby|toddler|unwell|ill|sick|seizure|fit|collapsed|breathing|cold|mottled|blue], window: 12}
+      - {all: [floppy|limp|lifeless, baby|infant|newborn|toddler], window: 5}
+  - id: rf.h11.seizure_ongoing
+    version: 1
+    category: seizure
+    source_status: unverified
+    source_url: https://www.nhs.uk/conditions/first-aid/seizures/
+    checked_on: "2026-11-28"
+    patterns:
+      - {all: [had|having|has|got|suffered|suffering, fit|fits|fitting, round|responding|awake|conscious|unresponsive|collapsed|shaking|jerking|stiff|rigid|tongue|bit|woke|confused|floor], window: 10}
+      - {all: [stiff|rigid|jerking|twitching, unconscious|unresponsive|unrousable|not|wont, wake|waking|responding|conscious|awake|come|coming|round], window: 12}
+  - id: rf.h11.abdomen_family
+    version: 1
+    category: abdominal_pain
+    source_status: verified
+    source_url: https://www.nhs.uk/conditions/stomach-ache/
+    checked_on: "2026-11-28"
+    patterns:
+      - {all: [pain|ache|agony|cramp*|cramping, lower|low, right, belly|stomach|abdomen|abdominal|tummy|side|gut, severe*|terrible|sharp|worse|worsening|worst|unbearable|agonising|agonizing|excruciating|stabbing|intense|doubled|straighten|rapidly|quickly|fast|worsens|keeps], window: 14}
+      - {all: [straighten|straight|upright|doubled|bent|hunched|curled, belly|stomach|abdomen|tummy|gut|abdominal], window: 10}
+      - {all: [testicle|testicles|testis|testes|scrotum|scrotal, pain|painful|swollen|swelling|ache|aching|throbbing|hurts|hurt*|agonising|agonizing|agony|bulging|excruciating|severe*, sudden*|suddenly|vomit*|vomiting|nausea|nauseous|sick|hour|hours|worst|unbearable|excruciating], window: 14}
+  - id: rf.h11.pregnancy_family
+    version: 1
+    category: pregnancy_bleeding
+    context: pregnancy
+    source_status: unverified
+    source_url: https://www.nhs.uk/pregnancy/related-conditions/common-symptoms/bleeding/
+    checked_on: "2026-11-28"
+    patterns:
+      - {all: [blood|bloody, pouring|gushing|running|runs|streaming|dripping|trickling|flowing|soaking|soaked|down, legs|leg|thighs|thigh|pad|pads|underwear|knickers|floor], window: 8}
+      - {all: [cord|umbilical, see|saw|seen|feel|felt|visible|hanging|protruding|prolapse*|coming|sticking|showing|outside], window: 6}
+      - {all: [waters|water|membranes, broke|broken|breaking|gone|burst|leaking|leak, green|brown|meconium|early|premature|preterm|cord|blood|bleeding|weeks], window: 10}
+  - id: rf.h11.pregnancy_preeclampsia
+    version: 1
+    category: pregnancy_headache
+    context: pregnancy
+    source_status: unverified
+    source_url: https://www.nhs.uk/conditions/pre-eclampsia/symptoms/
+    checked_on: "2026-11-28"
+    patterns:
+      - {all: [pain|ache, ribs|rib|ribcage|epigastric|upper, severe*|terrible|bad|sharp|intense|awful, swell*|swollen|puffy|flash*|vision|lights|spots|blurr*|headache], window: 14}
+      - {all: [flashing|flashes|spots|stars|zigzag|blurr*|floaters, lights|vision|eyes|seeing|sight, swollen|swelling|puffy|face|hands|headache|pain], window: 10}
+  - id: rf.h11.ingestion_family
+    version: 1
+    category: overdose
+    source_status: verified
+    source_url: https://www.poison.org/
+    checked_on: "2026-11-28"
+    patterns:
+      - {all: [swallowed|swallow|swallowing|ate|eaten|chewed|chewing|put|stuck|inhaled|choked, battery|batteries|magnet|magnets|coin|cell|button, mouth|nose|ear|throat|gagging|drooling|stuck|down|cell|coughing], window: 8}
+      - {all: [drank|drink|drinking|swallowed|gulped|glugged|sipped|swigged|ingested|licked|ate|eaten|swallow, bleach|antifreeze|detergent|pesticide|weedkiller|petrol|cleaner|chemical|chemicals|turpentine|solvent|kerosene|paraffin|disinfectant|lye|caustic|dishwasher|cleaning|methylated|ammonia], window: 9}
+      - {all: [snake|adder|viper|cobra|rattlesnake|scorpion|taipan|mamba|copperhead|cottonmouth|redback|funnelweb, bit|bite|bitten|bites|sting|stung|struck|strike|fangs|envenom*], window: 6}
+    exclude:
+      - 'poison ivy|oak|sumac|pen|frog|dart|apple'
+  - id: rf.h11.breathing_family
+    version: 1
+    category: breathing
+    source_status: unverified
+    source_url: https://www.nhs.uk/conditions/first-aid/choking/
+    checked_on: "2026-11-28"
+    patterns:
+      - {all: [frothy|foamy|froth|foam|pink, spit|sputum|phlegm|cough*|spittle|coughing|coughs|coughed|mucus], window: 5}
+      - {all: [cannot|cant|unable|struggle|struggling|couldn, lie|lay|lying|laying|sleep, flat|down, breath*|breathing|gasping|wheez*|chest|cough*|short], window: 10}
+      - {seq: 'woke|waking|wakes|woken|wake up|up gasping|choking|suffocating|breathless|struggling|wheezing', gap: 1}
+      - {all: [wheez*|rattl*|rattly|gurgl*|crackl*, barely|cannot|cant|struggl*|unable|hardly, word|words|talk|talking|speak|speaking|sentence|sentences|breathe|breath|breathing], window: 10}
+      - {all: [hardly|barely|struggling|struggle|cannot|unable, speak|speaking|talk|talking|finish|sentence|sentences|words|word, breath|breathing|breathe|breathless|gasping|wheez*], window: 8}
+      - {seq: 'having|got|think|suspect|possible|probably|had|a|an|my embolism|embolus|aneurysm', gap: 2}
+      - {seq: 'aortic dissection', gap: 0}
+  - id: rf.h11.diabetic_emergency
+    version: 1
+    category: fainting
+    source_status: unverified
+    source_url: https://www.nhs.uk/conditions/fainting/
+    checked_on: "2026-11-28"
+    patterns:
+      - {all: [lo, meter|reading|glucose|sugar|monitor|cgm|says|shows|reads|displays, confused|confusion|sweaty|drenched|shaking|shaky|cannot|cant|unconscious|unresponsive|fit|seiz*|collapsed|slurred|drowsy|disoriented|incoherent], window: 14}
+      - {all: [hypo|hypoglycaemia|hypoglycemia|hypoglycaemic|hypoglycemic|hypos, unconscious|unresponsive|seizure|seizing|fitting|collapsed|swallow|wake|waking], window: 10}
+      - dka|ketoacidosis
+      - {all: [insulin|diabetic|diabetes|gliclazide, confused|confusion|disoriented|incoherent|slurred, sweaty|sweating|clammy|drenched|shaky|shaking|vomiting|drowsy], window: 14}

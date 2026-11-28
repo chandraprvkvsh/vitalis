@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block body %}
+{% for card in cards %}{{ m.safety_card(card) }}{% endfor %}
+{% if notice %}<p>{{ notice }}</p>{% endif %}
+{% if message_key %}<p>{{ copy[message_key] }}</p>{% endif %}
+{% if questions %}<p>{% for q in questions %}<span class="chip">{{ q }}</span> {% endfor %}</p>{% endif %}
+<p><a href="{{ back }}">Back</a></p>
+{% endblock %}

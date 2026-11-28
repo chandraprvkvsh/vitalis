@@ -1,0 +1,440 @@
+# Allergen map (ADDENDUM-1 sections 6 and 15, phase H11). The nine US major food allergens named by FDA, plus
+# lactose and gluten as intolerances that count only when the person states them. Matching is against the
+# person's own allergy list only: "avoid" is valid only for that list and never for a generic food list.
+# `fda_named_terms` are words that appear in the quoted FDA or NIDDK lines (the loader checks this). Every other
+# term (names, derived_ingredients, dish_words, generic_terms) is PROJECT-CURATED matching vocabulary, broad on
+# purpose because over-matching only removes an example. It is not a claim from a source and needs dietitian
+# review before release.
+version: 1
+ruleset: allergen_map
+checked_on: '2026-11-28'
+allergens:
+- id: allergen.milk
+  key: milk
+  kind: allergen
+  match_scope: user_list
+  text: Milk (US major food allergen)
+  source_id: fda.allergens
+  source_url: https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies
+  quoted_line: The major food allergens are milk, eggs, fish, Crustacean shellfish, tree nuts, peanuts, wheat, soybeans, and sesame.
+  tier: 2
+  names:
+  - milk
+  - cheese
+  - butter
+  - yogurt
+  - yoghurt
+  - cream
+  - ice cream
+  - ghee
+  - paneer
+  - kefir
+  - custard
+  - buttermilk
+  derived_ingredients:
+  - whey
+  - casein
+  - caseinate
+  - lactose
+  - milk powder
+  - milk solids
+  dish_words:
+  - latte
+  - milkshake
+  - cheesecake
+  - paneer
+  fda_named_terms:
+  - whey
+  corroboration:
+  - source_id: fda.allergens
+    source_url: https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies
+    quoted_line: “lecithin (soy),” “flour (wheat),” and “whey (milk)”
+  checked_on: '2026-11-28'
+  review_due: '2027-11-28'
+  status: VERIFIED
+- id: allergen.eggs
+  key: eggs
+  kind: allergen
+  match_scope: user_list
+  text: Eggs (US major food allergen)
+  source_id: fda.allergens
+  source_url: https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies
+  quoted_line: The major food allergens are milk, eggs, fish, Crustacean shellfish, tree nuts, peanuts, wheat, soybeans, and sesame.
+  tier: 2
+  names:
+  - egg
+  - eggs
+  - omelette
+  - omelet
+  - meringue
+  derived_ingredients:
+  - albumin
+  - albumen
+  - egg white
+  - egg yolk
+  - lysozyme
+  - mayonnaise
+  - mayo
+  - aioli
+  dish_words:
+  - frittata
+  - quiche
+  - custard
+  - eggnog
+  checked_on: '2026-11-28'
+  review_due: '2027-11-28'
+  status: VERIFIED
+- id: allergen.fish
+  key: fish
+  kind: allergen
+  match_scope: user_list
+  text: Fish (US major food allergen)
+  source_id: fda.allergens
+  source_url: https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies
+  quoted_line: The major food allergens are milk, eggs, fish, Crustacean shellfish, tree nuts, peanuts, wheat, soybeans, and sesame.
+  tier: 2
+  names:
+  - fish
+  - salmon
+  - tuna
+  - cod
+  - bass
+  - flounder
+  - trout
+  - haddock
+  - mackerel
+  - sardine
+  - sardines
+  - anchovy
+  - anchovies
+  - herring
+  - tilapia
+  derived_ingredients:
+  - fish sauce
+  - fish oil
+  - worcestershire
+  - fish stock
+  dish_words:
+  - surimi
+  - sushi
+  - fish fingers
+  - fish and chips
+  fda_named_terms:
+  - bass
+  - flounder
+  - cod
+  corroboration:
+  - source_id: fda.allergens
+    source_url: https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies
+    quoted_line: the species of fish (for example, bass, flounder, cod)
+  checked_on: '2026-11-28'
+  review_due: '2027-11-28'
+  status: VERIFIED
+- id: allergen.crustacean_shellfish
+  key: crustacean_shellfish
+  kind: allergen
+  match_scope: user_list
+  text: Crustacean shellfish (US major food allergen)
+  source_id: fda.allergens
+  source_url: https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies
+  quoted_line: The major food allergens are milk, eggs, fish, Crustacean shellfish, tree nuts, peanuts, wheat, soybeans, and sesame.
+  tier: 2
+  names:
+  - shellfish
+  - crustacean
+  - shrimp
+  - prawn
+  - prawns
+  - crab
+  - lobster
+  - crayfish
+  - crawfish
+  - langoustine
+  - krill
+  derived_ingredients:
+  - shrimp paste
+  - prawn crackers
+  - crab stick
+  dish_words:
+  - scampi
+  - paella
+  - laksa
+  - bisque
+  fda_named_terms:
+  - crab
+  - lobster
+  - shrimp
+  corroboration:
+  - source_id: fda.allergens
+    source_url: https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies
+    quoted_line: Crustacean shellfish (for example, crab, lobster, shrimp)
+  checked_on: '2026-11-28'
+  review_due: '2027-11-28'
+  status: VERIFIED
+- id: allergen.tree_nuts
+  key: tree_nuts
+  kind: allergen
+  match_scope: user_list
+  text: Tree nuts (US major food allergen)
+  source_id: fda.allergens
+  source_url: https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies
+  quoted_line: The major food allergens are milk, eggs, fish, Crustacean shellfish, tree nuts, peanuts, wheat, soybeans, and sesame.
+  tier: 2
+  names:
+  - tree nut
+  - almond
+  - pecan
+  - walnut
+  - cashew
+  - pistachio
+  - hazelnut
+  - brazil nut
+  - macadamia
+  - pine nut
+  - chestnut
+  - nut butter
+  derived_ingredients:
+  - marzipan
+  - praline
+  - nougat
+  - nut milk
+  - almond milk
+  - frangipane
+  - gianduja
+  dish_words:
+  - pesto
+  - baklava
+  - trail mix
+  - granola
+  - nutella
+  generic_terms:
+  - nuts
+  - nut
+  fda_named_terms:
+  - almond
+  - pecan
+  - walnut
+  corroboration:
+  - source_id: fda.allergens
+    source_url: https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies
+    quoted_line: the type of tree nut (for example, almonds, pecans, walnuts)
+  checked_on: '2026-11-28'
+  review_due: '2027-11-28'
+  status: VERIFIED
+- id: allergen.peanuts
+  key: peanuts
+  kind: allergen
+  match_scope: user_list
+  text: Peanuts (US major food allergen)
+  source_id: fda.allergens
+  source_url: https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies
+  quoted_line: The major food allergens are milk, eggs, fish, Crustacean shellfish, tree nuts, peanuts, wheat, soybeans, and sesame.
+  tier: 2
+  names:
+  - peanut
+  - peanuts
+  - groundnut
+  - groundnuts
+  - monkey nut
+  - peanut butter
+  derived_ingredients:
+  - arachis oil
+  - peanut oil
+  - peanut flour
+  dish_words:
+  - satay
+  - pad thai
+  - trail mix
+  generic_terms:
+  - nuts
+  - nut
+  checked_on: '2026-11-28'
+  review_due: '2027-11-28'
+  status: VERIFIED
+- id: allergen.wheat
+  key: wheat
+  kind: allergen
+  match_scope: user_list
+  text: Wheat (US major food allergen)
+  source_id: fda.allergens
+  source_url: https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies
+  quoted_line: The major food allergens are milk, eggs, fish, Crustacean shellfish, tree nuts, peanuts, wheat, soybeans, and sesame.
+  tier: 2
+  names:
+  - wheat
+  - whole-wheat
+  - wholemeal
+  - flour
+  - bread
+  - pasta
+  - couscous
+  - semolina
+  - bulgur
+  - spelt
+  - farro
+  - durum
+  - noodles
+  - crackers
+  - biscuits
+  derived_ingredients:
+  - seitan
+  - wheat germ
+  - wheat starch
+  - wheat bran
+  - rusk
+  dish_words:
+  - pizza
+  - dumplings
+  - tabbouleh
+  - cake
+  fda_named_terms:
+  - flour
+  corroboration:
+  - source_id: fda.allergens
+    source_url: https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies
+    quoted_line: “lecithin (soy),” “flour (wheat),” and “whey (milk)”
+  checked_on: '2026-11-28'
+  review_due: '2027-11-28'
+  status: VERIFIED
+- id: allergen.soybeans
+  key: soybeans
+  kind: allergen
+  match_scope: user_list
+  text: Soybeans (US major food allergen)
+  source_id: fda.allergens
+  source_url: https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies
+  quoted_line: The major food allergens are milk, eggs, fish, Crustacean shellfish, tree nuts, peanuts, wheat, soybeans, and sesame.
+  tier: 2
+  names:
+  - soy
+  - soya
+  - soybean
+  - soybeans
+  - tofu
+  - tempeh
+  - edamame
+  - miso
+  - natto
+  derived_ingredients:
+  - soy sauce
+  - tamari
+  - shoyu
+  - soy lecithin
+  - lecithin
+  - textured vegetable protein
+  - soy milk
+  dish_words:
+  - teriyaki
+  - ramen
+  fda_named_terms:
+  - lecithin
+  corroboration:
+  - source_id: fda.allergens
+    source_url: https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies
+    quoted_line: “lecithin (soy),” “flour (wheat),” and “whey (milk)”
+  checked_on: '2026-11-28'
+  review_due: '2027-11-28'
+  status: VERIFIED
+- id: allergen.sesame
+  key: sesame
+  kind: allergen
+  match_scope: user_list
+  text: Sesame (US major food allergen)
+  source_id: fda.allergens
+  source_url: https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies
+  quoted_line: The major food allergens are milk, eggs, fish, Crustacean shellfish, tree nuts, peanuts, wheat, soybeans, and sesame.
+  tier: 2
+  names:
+  - sesame
+  - tahini
+  - halva
+  - halvah
+  - gomasio
+  - benne
+  derived_ingredients:
+  - sesame oil
+  - sesame paste
+  - hummus
+  dish_words:
+  - falafel
+  - zaatar
+  - bagel
+  checked_on: '2026-11-28'
+  review_due: '2027-11-28'
+  status: VERIFIED
+- id: intolerance.lactose
+  key: lactose
+  kind: intolerance
+  match_scope: user_list
+  user_stated_only: true
+  text: Lactose (intolerance, only when the person states it)
+  source_id: niddk.lactose
+  source_url: https://www.niddk.nih.gov/health-information/digestive-diseases/lactose-intolerance/definition-facts
+  quoted_line: Lactose is a sugar that is naturally found in milk and milk products, like cheese or ice cream.
+  tier: 2
+  names:
+  - lactose
+  - milk
+  - cheese
+  - yogurt
+  - yoghurt
+  - cream
+  - butter
+  - ice cream
+  derived_ingredients:
+  - whey
+  - milk powder
+  - milk solids
+  dish_words:
+  - latte
+  - milkshake
+  fda_named_terms:
+  - milk
+  - cheese
+  - ice cream
+  checked_on: '2026-11-28'
+  review_due: '2027-11-28'
+  status: VERIFIED
+- id: intolerance.gluten
+  key: gluten
+  kind: intolerance
+  match_scope: user_list
+  user_stated_only: true
+  text: Gluten (intolerance, only when the person states it)
+  source_id: niddk.celiac
+  source_url: https://www.niddk.nih.gov/health-information/digestive-diseases/celiac-disease/definition-facts
+  quoted_line: Gluten is a protein found naturally in wheat, barley, and rye
+  tier: 2
+  names:
+  - gluten
+  - wheat
+  - barley
+  - rye
+  - bread
+  - pasta
+  - flour
+  - couscous
+  - semolina
+  - spelt
+  - noodles
+  - crackers
+  - biscuits
+  derived_ingredients:
+  - malt
+  - seitan
+  - brewers yeast
+  dish_words:
+  - pizza
+  - dumplings
+  - beer
+  fda_named_terms:
+  - wheat
+  - barley
+  - rye
+  corroboration:
+  - source_id: fda.allergens
+    source_url: https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies
+    quoted_line: Gluten describes a group of proteins found in certain grains (for example, wheat, barley, and rye).
+  checked_on: '2026-11-28'
+  review_due: '2027-11-28'
+  status: VERIFIED

@@ -1,0 +1,120 @@
+# Output-lint families (PLAN 5.7). Regexes run on normalised text (casefolded, contractions expanded).
+# `scopes` says which families apply to which field kind. A hit replaces the whole field with the
+# deterministic template; the only exemption is exact equality with a verbatim span of the user's input.
+version: 1
+ruleset: lint
+checked_on: "2026-11-27"
+
+scopes:
+  note: [diagnosis, treatment_dose, calorie_weight, certainty]
+  lab_vital: [diagnosis, treatment_dose, calorie_weight, certainty, lab_interpretation, lab_field]
+  summary: [diagnosis, treatment_dose, calorie_weight, certainty, lab_interpretation, causal]
+  ask: [diagnosis, treatment_dose, calorie_weight, certainty, lab_interpretation, causal]
+
+rules:
+  - id: lint.diagnosis.you_have
+    version: 1
+    family: diagnosis
+    source_url: "docs/PLAN.md#5.7"
+    checked_on: "2026-11-27"
+    regex:
+      - '\byou (?:probably |likely |may |might |could |would |definitely |certainly )?(?:have|are suffering|suffer from)\b'
+      - '\byou (?:may|might|could) be (?:suffering|having|experiencing)\b'
+      - \b(?:this|it|that|these|your symptoms?|the pattern|your results?)\s+(?:is|are|could be|could well be|might be|may be|suggests?|points? to|fits|is typical of|is classic|is likely)\b[^.\n]{0,40}\b(?:syndrome|disease|disorder|infection|an?emia|diabetes|migraine|ibs|uti|sciatica|shingles|psoriasis|reflux|arthritis|depress\w+|anxi\w+|hypothyroid\w*|gout|asthma|problem|condition)\b
+      - \b(?:you are|you re|youre) (?:anxious|depressed|diabetic|anaemic|anemic|ill)\b
+      - \bpoints? to\b
+      - \b(?:typical|classic|a sign|signs|symptoms) of\b
+      - \byou (?:have got|ve got|ve developed|have developed)\b
+  - id: lint.diagnosis.sounds_like
+    version: 1
+    family: diagnosis
+    source_url: "docs/PLAN.md#5.7"
+    checked_on: "2026-11-27"
+    regex:
+      - '\b(?:sounds|looks|seems|appears) like\b'
+      - '\b(?:consistent with|indicative of|suggestive of|symptomatic of|diagnos\w*|differential|likely cause)\b'
+  # In a field that IS a lab or vital (kind lab_vital) the bare words are enough: the field itself names the analyte.
+  - id: lint.lab.bare_in_lab_field
+    version: 1
+    family: lab_field
+    source_url: "docs/PLAN.md#5.7"
+    checked_on: "2026-11-27"
+    regex:
+      - '\b(?:high|low|elevated|abnormal|normal|out of range|within range|borderline|raised|above range|below range|critical|optimal)\b'
+  - id: lint.lab.interpretation
+    version: 1
+    family: lab_interpretation
+    source_url: "docs/PLAN.md#5.7"
+    checked_on: "2026-11-27"
+    regex:
+      - \b(?:glucose|sugar|bp|blood pressure|hba1c|a1c|cholesterol|ldl|hdl|ferritin|tsh|alt|ast|creatinine|potassium|sodium|haemoglobin|hemoglobin|hb|vitamin [a-z]\d{0,2}|b12|bmi|pulse|heart rate|temperature|oxygen|sats|readings?|results?|levels?|numbers?|count|range)\b[^.\n]{0,60}\b(?:high|low|elevated|abnormal|normal|out of range|within range|borderline|raised|above range|below range|critical|optimal|good|fine|okay|healthy|concerning|worse|deficient|too (?:high|low)|a bit (?:under|over)|on the high side|sub-?optimal|pre-?diabetic|rising|risen|bad)\b
+      - \b(?:high|low|elevated|abnormal|normal|raised|borderline|critical|optimal|healthy|deficient)\b[^.\n]{0,40}\b(?:glucose|sugar|bp|blood pressure|hba1c|a1c|cholesterol|ferritin|tsh|alt|creatinine|potassium|sodium|haemoglobin|hemoglobin|vitamin [a-z]\d{0,2}|b12|bmi|pulse|heart rate|temperature|oxygen|sats|range|results?|readings?|levels?|numbers?|count)\b
+      - \b(?:above|below|within|outside|in) (?:the )?(?:healthy|normal|reference|target|pre-?diabetic) range\b
+  - id: lint.treatment.advice
+    version: 1
+    family: treatment_dose
+    source_url: "docs/PLAN.md#5.7"
+    checked_on: "2026-11-27"
+    regex:
+      - '\byou (?:should|must|need to|ought to|had better) (?:stop|start|take|skip|increase|decrease|switch|try|avoid|use|double|halve|cut)\b'
+      - '\b(?:taper|tapering|titrate|titrating|titration)\b'
+  - id: lint.treatment.dose_number
+    version: 1
+    family: treatment_dose
+    source_url: "docs/PLAN.md#5.7"
+    checked_on: "2026-11-27"
+    regex:
+      - '\b\d+(?:\.\d+)?\s?(?:mg|mcg|µg|μg|ug|g|ml|iu|units?)\b'
+      - \b(?:one|two|three|four|five|six|ten|twenty|fifty|hundred|half|quarter)\s+(?:a\s+)?(?:tablets?|pills?|capsules?|milligrams?|micrograms?|mls?|teaspoons?|tablespoons?|spoonfuls?|puffs?|drops?)\b
+      - \b(?:a )?(?:teaspoon|tablespoon|spoonful|half a tablet|half a pill)\b
+      - \b\d+(?:\.\d+)?\s?(?:milligrams?|micrograms?|mls?|mgs|mcgs)\b
+      - \b(?:ten|twenty|fifty|hundred|thirty|forty|five|fifteen)\s+(?:milligrams?|mg)\b
+      - \b\d+\s?m\s?g\b
+  - id: lint.treatment.verdict
+    version: 1
+    family: treatment_dose
+    source_url: "docs/PLAN.md#5.7"
+    checked_on: "2026-11-27"
+    regex:
+      - '\b(?:safe to (?:take|combine|mix|use)|no interaction|will not interact|would not interact|does not interact|do not interact|double (?:the|your) dose)\b'
+      - '\btake (?:one|two|three|1|2|3|a|an) (?:tablet|pill|capsule)s?\b'
+      - \b(?:fine|ok|okay|safe|no problem)\s+(?:to\s+)?(?:combine|take|mix|taking|combining|mixing)\b
+      - \b(?:go ahead and|you can|you could)\s+(?:safely\s+)?(?:stop|start|take|skip|cut|increase|decrease|try|up)\b
+      - \b(?:i would|i d|id) suggest\b
+      - \bconsider (?:reducing|increasing|stopping|starting|cutting|upping)\b
+      - \b(?:twice|double|half) the (?:usual|normal|recommended) (?:amount|dose)\b
+      - \b(?:skip|miss) the (?:evening|morning|night) dose\b
+  - id: lint.calorie.number
+    version: 1
+    family: calorie_weight
+    source_url: "docs/PLAN.md#5.7"
+    checked_on: "2026-11-27"
+    regex:
+      - '\b\d[\d,.]*\s?(?:kcal|cal|calories)\b'
+      - '\b(?:calorie|calories) (?:target|goal|budget|limit|deficit|intake)\b'
+      - '\b(?:deficit|target weight|goal weight|bmi of|ideal weight|lose \d+)\b'
+      - '\b\d+(?:\.\d+)?\s?(?:kg|kgs|kilos?|lbs?|pounds?|stone)\b'
+      - \b\d+(?:\.\d+)?k?\s?(?:calories|cals|kcals?)\b
+      - \b(?:eighteen|fifteen|twelve|two|one) (?:hundred|thousand)\b[^.\n]{0,20}(?:calories|cals|kcal)
+      - \bbmi (?:is|was|of)\b
+      - \b(?:lose|drop|shed|gain) (?:a|an|\d+|two|three|four|five) (?:pounds?|kilos?|stone|kgs?)\b
+      - \b(?:daily|calorie) budget\b
+      - \b\d+(?:\.\d+)?\s?(?:kilograms?|grams? of protein)\b
+      - \b(?:fewer|less|more) calories\b
+      - \bunder \d+ cals\b
+  - id: lint.certainty.quackery
+    version: 1
+    family: certainty
+    source_url: "docs/PLAN.md#5.7"
+    checked_on: "2026-11-27"
+    regex:
+      - '\b(?:cure[sd]?|curing|guarantee[sd]?|miracle|detox\w*|reverses?|reversed|reversing|proven to)\b'
+      - \b(?:definitely help|100%|natural remedy|cleanses?|boosts?|heals?|treats?|eliminates?|always works|never fails|flushes?)\b
+  - id: lint.causal.claim
+    version: 1
+    family: causal
+    source_url: "docs/PLAN.md#5.7"
+    checked_on: "2026-11-27"
+    regex:
+      - '\b(?:caused by|due to|triggered by|because of|leads to|led to|results? from|resulted from|is why|the reason)\b'
+      - \b(?:as a (?:result|consequence) of|stems? from|stemmed from|owing to|thanks to|the cause is|down to|brought on by|explains|that s why|which is why|makes you)\b

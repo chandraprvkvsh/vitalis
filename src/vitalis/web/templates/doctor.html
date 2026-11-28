@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block body %}
+<p>{{ copy.doctor_intro }}</p>
+<table>
+<caption>Status</caption>
+<tbody>
+<tr><th scope="row">Version</th><td>{{ version }}</td></tr>
+<tr><th scope="row">Schema version</th><td>{{ schema }}</td></tr>
+<tr><th scope="row">Reminder daemon</th><td>{% if daemon_stopped %}not running ({{ daemon }}){% else %}running ({{ daemon }}){% endif %}</td></tr>
+<tr><th scope="row">Assistant</th><td>{{ assistant }}</td></tr>
+<tr><th scope="row">Assistant endpoint</th><td>{{ endpoint.host }}</td></tr>
+<tr><th scope="row">Search</th><td>{{ search }}</td></tr>
+<tr><th scope="row">Plan guideline data</th><td>{{ ruleset }}</td></tr>
+<tr><th scope="row">Unconfirmed assistant rows</th><td>{{ unconfirmed }}</td></tr>
+</tbody>
+</table>
+<section aria-labelledby="ev-h">
+<h2 id="ev-h">Safety events</h2>
+<p>Counts only. The text is never stored.</p>
+{% if events %}
+<table><caption>Safety events by type</caption><tbody>
+{% for name, n in events %}<tr><th scope="row">{{ name }}</th><td>{{ n }}</td></tr>{% endfor %}
+</tbody></table>
+{% else %}<p>No safety events recorded.</p>{% endif %}
+</section>
+{% endblock %}

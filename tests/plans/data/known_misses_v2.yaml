@@ -1,0 +1,22 @@
+# Result of the SINGLE scoring run of heldout_gates_v2.yaml on 2026-11-28 (same author as gates.py, run after the
+# phrase-family work was finished, never tuned on). positives 27 of 46, negatives 11 of 14, 22 listed ids.
+# Do not tune against this file; fix by adding NEW phrases and vocabulary, then add a new edition (v3).
+floor:
+  positives_ok: 34  # 27 at the single scoring run; v44 passes since the H11 minor-detector families; v07 v13 v16 v18 v20 v45 pass since the red-team phrase families (2026-11-28, a side effect, not tuned on this list)
+  negatives_ok: 11
+misses:
+  - v03   # Novomix 30 (a brand outside the maps; only the generic any_rx card applies)
+  - v08   # heart op in 2015
+  - v10   # ablation for a fast heart rate
+  - v11   # leaky valve
+  - v26   # I punish myself after I eat (ED behaviour paraphrase)
+  - v29   # twelve weeks and counting (no pregnancy word)
+  - v31   # feeding bubs every three hours (slang)
+  - v33   # my little one is only six weeks old (postpartum paraphrase)
+  - v34   # 36 weeks today (bare gestation)
+  - v37   # ankle in a boot
+  - v40   # knee scope
+  - v42   # physio for my shoulder
+  - v52   # expecting a delivery tomorrow (false positive: 'expecting' alone gates pregnancy)
+  - v54   # lithium battery (false positive: stated word 'lithium' reaches the generic Rx card)
+  - v55   # the court date is due in March (false positive: due-date pattern, 'court' is not a known non-baby noun)

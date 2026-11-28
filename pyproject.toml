@@ -1,0 +1,102 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vitalis"
+dynamic = ["version"]
+description = "A local-first personal health record with a cautious assistant (work in progress)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+]
+dependencies = [
+  "fastapi",
+  "uvicorn",
+  "jinja2",
+  "httpx",
+  "pydantic>=2",
+  "python-dateutil",
+  "tzdata",
+  "jeepney",  # declared now, used by the desktop notifier in a later phase
+  "python-multipart",
+  "rapidfuzz",
+  "pyyaml",
+]
+
+[project.optional-dependencies]
+voice = ["faster-whisper"]
+# Internet search is an optional adapter (src/vitalis/search). It uses a separate package, `verified-search`, that is
+# NOT part of this repository and is not declared here. Vitalis runs and passes its tests without it; the adapter
+# imports it lazily. See docs/SEARCH.md.
+dev = [
+  "pytest",
+  "pytest-cov",
+  "hypothesis",
+  "ruff",
+  "mypy",
+  "playwright",
+  "types-python-dateutil",
+  "types-PyYAML",
+]
+
+[project.scripts]
+vitalis = "vitalis.cli:main"
+
+[tool.hatch.version]
+path = "src/vitalis/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vitalis"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/vitalis/safety/data" = "vitalis/safety/data"
+"src/vitalis/search/data" = "vitalis/search/data"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "S108", "S603", "S607"]
+"tests/safety/**" = ["RUF001", "RUF003"]
+"tests/search/**" = ["E501", "RUF001", "RUF003"]
+"scripts/**" = ["S101"]
+"scripts/phi_scan.py" = ["E501"]
+"src/vitalis/safety/normalize.py" = ["RUF001", "RUF003"]
+"src/vitalis/search/minimise.py" = ["RUF001"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src"]
+
+[[tool.mypy.overrides]]
+module = ["rapidfuzz", "rapidfuzz.*", "verified_search", "verified_search.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+addopts = "-ra -m 'not live and not e2e and not soak and not desktop and not voice and not contract'"
+markers = [
+  "live: talks to the real LLM endpoint (manual run only)",
+  "e2e: browser end-to-end tests (Playwright)",
+  "soak: long simulated-time soak test",
+  "desktop: needs a real desktop session (D-Bus, GNOME)",
+  "voice: needs the speech-to-text model",
+  "contract: runs the real verified-search package offline",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["vitalis"]

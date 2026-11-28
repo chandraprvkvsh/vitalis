@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block body %}
+{% for card in cards %}{{ m.safety_card(card) }}{% endfor %}
+{% if unknown %}
+<p>That batch does not exist.</p>
+{% else %}
+<p>{{ copy.capture_nothing_saved }} Each suggestion shows the words it came from.</p>
+{% if questions %}
+<section aria-labelledby="q-h">
+<h2 id="q-h">Questions from the assistant</h2>
+<p>You can answer these by editing a suggestion below.</p>
+<p>{% for q in questions %}<span class="chip">{{ q }}</span> {% endfor %}</p>
+</section>
+{% endif %}
+<ul class="plain proposals">
+{% for p in props %}
+<li class="proposal">
+<h2>{{ p.kind }} <span class="badge">{{ copy.as_stated }}</span> <span class="badge">{{ p.status }}</span></h2>
+<p class="source-text">From your words: {{ p.before }}<mark>{{ p.quote }}</mark>{{ p.after }}</p>
+{% if p.flags %}<p class="note">Flagged for your check: {{ p.flags|join(", ") }}.</p>{% endif %}
+{% if p.open %}
+<form method="post" action="/proposals/{{ p.id }}/accept">
+{{ m.csrf() }}
+<input type="hidden" name="next" value="/log/batch/{{ batch_id }}">
+<details{% if p.needs_kind %} open{% endif %}>
+<summary>Edit</summary>
+{% for f in p.fields %}
+{% if f.choices %}
+{{ m.pick("edit-" ~ p.id ~ "-" ~ f.name, f.name, f.choices, name="edit_" ~ f.name, selected=f.value) }}
+{% else %}
+{{ m.field("edit-" ~ p.id ~ "-" ~ f.name, f.name|replace("_", " "), name="edit_" ~ f.name, value=f.value) }}
+{% endif %}
+{% endfor %}
+</details>
+<p><button type="submit">Accept</button></p>
+</form>
+{{ m.post_button("/proposals/" ~ p.id ~ "/reject", "Reject", None, "/log/batch/" ~ batch_id) }}
+{% endif %}
+</li>
+{% endfor %}
+</ul>
+<form method="post" action="/batches/{{ batch_id }}/accept-all">
+{{ m.csrf() }}
+<p><button type="submit" id="accept-all"{% if not accept_all %} disabled{% endif %}>Accept all</button></p>
+</form>
+{% if not accept_all %}
+{% for reason in reasons %}<p class="note">{{ reason }}</p>{% endfor %}
+{% endif %}
+{% endif %}
+<p><a href="/log">Back to Log</a></p>
+{% endblock %}

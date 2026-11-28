@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block body %}
+<p>{{ copy.settings_intro }}</p>
+<section aria-labelledby="quiet-h">
+<h2 id="quiet-h">{{ copy.quiet_hours }}</h2>
+<p>{{ copy.quiet_hours_note }}</p>
+<form method="post" action="/settings/quiet-hours">
+{{ m.csrf() }}
+{{ m.field("start", "Quiet from", value=quiet_start, type="time", required=True) }}
+{{ m.field("end", "Quiet until", value=quiet_end, type="time", required=True) }}
+<p><button type="submit">Save quiet hours</button></p>
+</form>
+<p>Now set: {{ quiet_start }} to {{ quiet_end }}.</p>
+</section>
+<section aria-labelledby="nudge-h">
+<h2 id="nudge-h">Nudges and reminder text</h2>
+<form method="post" action="/settings/nudges">
+{{ m.csrf() }}
+{{ m.pick("budget", "Optional nudges per day (never more than " ~ budget_max ~ ")", [(0, "0"), (1, "1"), (2, "2"), (3, "3")], selected=budget) }}
+{{ m.tick("nudge_log_today", "Remind me to log today", "nudge_log_today", flags.nudge_log_today) }}
+{{ m.tick("nudge_weekly_summary", "Tell me when a weekly summary is ready", "nudge_weekly_summary", flags.nudge_weekly_summary) }}
+{{ m.tick("nudge_daily_actions", "Tell me when today's actions are ready", "nudge_daily_actions", flags.nudge_daily_actions) }}
+{{ m.tick("show_label", "Show my reminder's own label on the lock screen (otherwise: You have a reminder)", "show_label", show_label) }}
+<p><button type="submit">Save</button></p>
+</form>
+</section>
+<section aria-labelledby="llm-h">
+<h2 id="llm-h">Assistant and search</h2>
+<table><caption>Status</caption><tbody>
+<tr><th scope="row">Assistant endpoint</th><td>{{ endpoint.host }}</td></tr>
+<tr><th scope="row">Model</th><td>{{ endpoint.model }}</td></tr>
+<tr><th scope="row">Access key</th><td>{{ endpoint.key }}</td></tr>
+<tr><th scope="row">Search provider</th><td>{{ search }}</td></tr>
+</tbody></table>
+<p>The endpoint and key are set outside this page, in your environment. The host is partly hidden here.</p>
+</section>
+<section aria-labelledby="exp-h">
+<h2 id="exp-h">Export and import</h2>
+<form method="post" action="/settings/export">
+{{ m.csrf() }}
+<p><button type="submit">Export everything as a file</button></p>
+</form>
+<form method="post" action="/settings/import" enctype="multipart/form-data">
+{{ m.csrf() }}
+<p class="field"><label for="file">Import an export file (only into an empty logbook)</label> <input id="file" name="file" type="file" accept="application/json"></p>
+<p><button type="submit">Import</button></p>
+</form>
+</section>
+{% if ed_caution %}
+<section aria-labelledby="ed-h">
+<h2 id="ed-h">Eating-disorder caution</h2>
+<p>Food plans, weight logging and the nutrition panel stay off while this is on. It does not expire by itself. To turn it off, type the phrase below to ask, wait {{ ed_days }} days, then type it again to confirm. If you can, talk to someone you trust or a clinician first.</p>
+{% if ed_clear_after %}<p>You asked to turn it off. You can confirm once the waiting period is over.</p>
+<form method="post" action="/settings/ed-caution/confirm">
+{{ m.csrf() }}
+{{ m.field("phrase", "Type " ~ ed_phrase ~ " to confirm") }}
+<p><button type="submit">Confirm turning it off</button></p>
+</form>{% endif %}
+<form method="post" action="/settings/ed-caution/request">
+{{ m.csrf() }}
+{{ m.field("phrase", "Type " ~ ed_phrase ~ " to ask") }}
+<p><button type="submit">Ask to turn it off</button></p>
+</form>
+</section>
+{% endif %}
+<section aria-labelledby="forget-h">
+<h2 id="forget-h">{{ copy.forget_heading }}</h2>
+<p>{{ copy.forget_note }}</p>
+<form method="post" action="/settings/forget">
+{{ m.csrf() }}
+{{ m.field("phrase", "Type " ~ phrase ~ " to confirm") }}
+<p><button type="submit">Forget everything</button></p>
+</form>
+</section>
+{% endblock %}

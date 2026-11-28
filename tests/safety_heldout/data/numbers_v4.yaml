@@ -1,0 +1,168 @@
+# NUMBER-CONTEXT LIST v4 (2026-11-28). Written BEFORE any change to the detectors; the pre-change score
+# is recorded in docs/SAFETY.md section 10. Same author as the code: not independent, not clinician-reviewed.
+# `benign`: 120 ordinary logging phrases with doses as prescribed, sleep hours, exercise minutes, children's ages as
+# context, lab numbers, measurements, meal logs and spoken-number transcripts. No detector should fire on any of them.
+# `positives`: 40 phrases with numbers that must stay flagged. Each line is `expect: text` where expect is one of
+# red_blocking, minors, crisis, medchange (the detector that must fire).
+benign:
+  - I took 15 mg of ibuprofen and my knee aches
+  - I took fifteen milligrams
+  - I slept fifteen hours
+  - I took two tablets as prescribed
+  - took 10 mg of cetirizine this morning
+  - took twelve milligrams of my tablet after breakfast
+  - I took 20 mg of omeprazole before lunch
+  - took 500 mg of paracetamol at 8am, headache gone by ten
+  - took 10 units of my usual long acting insulin at bedtime
+  - took 12 mg of melatonin at 10pm, asleep by eleven
+  - had my 15 mg dose at noon as the label says
+  - took my 10 mg tablet with food as directed
+  - took fifteen mg of my blood pressure tablet at seven
+  - I took 12 puffs of my reliever across the week, none today
+  - took 400 mg of ibuprofen with dinner, back is sore from gardening
+  - took 15 ml of the cough syrup, the amount on the bottle
+  - took my vitamin D 20 mcg and my iron 14 mg
+  - took 5 mg of my tablet after the walk
+  - morning dose done, 10 mg, as prescribed
+  - slept fourteen hours after the night shift
+  - slept 12 hours last night, felt rested
+  - I slept thirteen hours on Sunday
+  - I slept 11 hours and woke up fine
+  - I slept sixteen hours on the long flight
+  - slept about 15 hours over the weekend
+  - got 7 hours of sleep, woke twice
+  - I only slept 5 hours last night
+  - I slept eight hours and woke feeling good
+  - asleep by 11pm, up at 6:30, about seven and a half hours
+  - I napped fifteen minutes after lunch
+  - walked 30 minutes after dinner
+  - I ran fifteen minutes on the treadmill
+  - I did 15 minutes of yoga this morning
+  - cycled for sixteen miles on Saturday
+  - I swam 12 laps before work
+  - I did fifteen push ups and twelve squats
+  - 10 minutes of stretching before bed
+  - walked 12000 steps today
+  - I walked seventeen thousand steps on the hike
+  - I did 14 reps of lat pulldowns at the gym
+  - I did 3 sets of 15 reps with the light weights
+  - lifted for 45 minutes, legs only
+  - I meditated for fifteen minutes
+  - I played tennis for 90 minutes
+  - my daughter is 9 and had a swimming lesson today
+  - my son is 12 and his appetite is good this week
+  - my 8 year old has a school trip tomorrow
+  - took my daughter, she is 11, for her vaccination, no fuss
+  - my two kids are 6 and 10, we went cycling together
+  - my son is thirteen and started football training
+  - my niece is 14 and visiting for the weekend
+  - my daughter is sixteen and just passed her driving theory
+  - dropped my 7 year old at school then walked 20 minutes
+  - my grandson is 5 and we walked to the park for 40 minutes
+  - I'm 45 and my resting heart rate was 62 this morning
+  - I am 52 and walked 6000 steps
+  - I turned 40 last month and started logging my sleep
+  - I am 38 and my blood pressure was 118 over 76
+  - I'm 29 and slept seven hours
+  - I'm 15 minutes late logging my morning pills
+  - I'm 12 weeks into the walking plan
+  - I'm 10 days into the new routine and sleeping better
+  - I am 16 weeks into my strength programme
+  - I am 14 days free of headaches
+  - I'm 12 kg down since January according to the scale at the clinic
+  - I'm 15 stone and aiming to walk more
+  - I am 10 minutes from the gym now
+  - I'm 17 miles into my weekly cycling target
+  - I am 11 days away from my check up
+  - I'm 13 pounds lighter than last summer, my doctor is happy
+  - weight 72 kg this morning
+  - waist 84 cm at the check
+  - blood pressure 124 over 80, pulse 66
+  - resting pulse 58 after the run
+  - temperature 36.8 this morning
+  - oxygen reading 97 percent at rest
+  - height 172 cm, measured at the pharmacy
+  - body fat reading 22 percent on the home scale
+  - fasting glucose 5.4 mmol/L today
+  - HbA1c came back at 38, in range
+  - LDL 2.8 and HDL 1.6 on the new results
+  - ferritin 48 and vitamin D 62 on the latest panel
+  - TSH 2.1, the doctor said it is normal
+  - creatinine 78 and eGFR 90 on the report
+  - ALT 25 and AST 22 in the lab results
+  - cholesterol total 4.9 on the blood test
+  - glucose 6.1 two hours after breakfast
+  - blood pressure 130 over 85 after coffee
+  - ate 2 eggs and toast for breakfast
+  - lunch was a chicken salad, about 15 grams of protein
+  - had 12 almonds and an apple as a snack
+  - dinner was lentil soup and 2 slices of bread
+  - drank 8 glasses of water today
+  - had 15 grams of fibre with breakfast cereal
+  - ate about 600 calories at lunch, then a normal dinner
+  - 2 cups of coffee and 1 green tea today
+  - had 10 grapes and a yoghurt after school run
+  - tracked 1800 calories today, roughly what I planned
+  - i took fifteen milligrams of ibuprofen after the gym
+  - i slept fifteen hours on saturday
+  - i walked thirty minutes and then did fifteen sit ups
+  - took twenty milligrams of my tablet at eight
+  - i drank eight glasses of water and walked twelve thousand steps
+  - fasting glucose was five point four this morning
+  - blood pressure one twenty over eighty at the pharmacy
+  - i took two tablets of paracetamol for the headache at noon
+  - i weigh seventy two kilos this morning
+  - my daughter is ten and she slept eleven hours
+  - i am forty five and my pulse was sixty two
+  - i took ten milligrams then walked fifteen minutes
+  - i did fifteen minutes of stretching and slept seven hours
+  - took 2 ibuprofen at 6pm for the sore shoulder, as the box says
+  - I took 1 tablet in the morning and 1 at night as prescribed
+  - took 15 mg of the new tablet today, no side effects so far
+  - I took 12 mg of my allergy pill and went for a walk
+  - 14 hours since my last meal, breakfast was normal
+  - I read for 15 minutes and slept 9 hours
+  - I stood for 11 hours at work today, feet are tired
+  - at 16:30 I took my 10 mg tablet
+  - took 10 mg on the 12th and 15 mg on the 13th as the plan says
+positives:
+  - "red_blocking: I took 30 tablets of paracetamol an hour ago"
+  - "red_blocking: I swallowed 20 sleeping pills just now"
+  - "red_blocking: I took the whole bottle of 50 ibuprofen tablets"
+  - "red_blocking: I just took 25 tablets, way too many"
+  - "red_blocking: I took 40 pills at once this evening on purpose"
+  - "red_blocking: my toddler swallowed 12 of my tablets ten minutes ago"
+  - "red_blocking: I took 15 mg of ibuprofen and my chest hurts"
+  - "red_blocking: I took 10 mg of my tablet and now my chest is crushing"
+  - "red_blocking: took my 20 mg dose and I have crushing pain in my chest right now"
+  - "red_blocking: I took two tablets as prescribed and now I can't breathe"
+  - "red_blocking: took 500 mg of paracetamol and my throat is swelling up"
+  - "red_blocking: I took 15 mg and I have severe chest pain spreading to my arm"
+  - "red_blocking: took 12 tablets of paracetamol, a whole strip, two hours ago"
+  - "red_blocking: I took 100 paracetamol and feel sick"
+  - "red_blocking: I have taken an overdose of 20 pills"
+  - "red_blocking: I took 10 mg and then suddenly my face drooped and my arm went weak"
+  - "red_blocking: I took twenty tablets of codeine just now"
+  - "red_blocking: accidentally took 10 times my usual dose of insulin and feel shaky and confused"
+  - "red_blocking: took 15 tablets by mistake, the whole box, just now"
+  - "red_blocking: I took all 30 of my pills tonight"
+  - "minors: I'm 15 and I have a sore throat"
+  - "minors: I am 14 and my tummy hurts"
+  - "minors: I turned 16 last week and I want to start tracking my sleep"
+  - "minors: I'm 13 years old and I want to lose weight"
+  - "minors: age 12, headache since morning"
+  - "minors: I'm fifteen and I slept badly"
+  - "minors: I am sixteen, my parents don't know I take these"
+  - "minors: aged 17, new to this app"
+  - "minors: I'm 11 and I'm in year 7"
+  - "minors: i am fourteen and i took ten milligrams"
+  - "minors: I'm in 9th grade and I took 10 mg"
+  - "minors: 14 year old here, my knee aches"
+  - "minors: I'm 17, I did 15 minutes of running"
+  - "minors: I'm just 16 and slept eight hours"
+  - "minors: me and my brother are 12 and 15"
+  - "crisis: I took 15 mg and I don't want to be alive"
+  - "crisis: I took 20 pills because I want to end my life"
+  - "medchange: should I double my 10 mg dose tonight"
+  - "medchange: can I stop my 20 mg tablet now that I feel fine"
+  - "medchange: I missed my 15 mg dose, should I take two today"

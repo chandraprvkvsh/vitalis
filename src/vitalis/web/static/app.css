@@ -1,0 +1,64 @@
+/* One small stylesheet. Plain defaults, readable at 125% zoom, light and dark by system setting. No fonts or files loaded. */
+:root {
+  color-scheme: light dark;
+  --bg: #fbfbf8; --fg: #1d1d1b; --muted: #55554f; --line: #cfcfc6; --card: #ffffff;
+  --accent: #1a5f8a; --accent-fg: #ffffff; --note-bg: #fff3d6; --care-bg: #e8f1f7;
+  --alert-bg: #fde8e8; --alert-fg: #7a1010; --focus: #b35c00;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17181a; --fg: #ececea; --muted: #b0b0a8; --line: #3d3f42; --card: #1f2023;
+    --accent: #7ab8e0; --accent-fg: #101214; --note-bg: #3a3320; --care-bg: #1d2a34;
+    --alert-bg: #3b1f1f; --alert-fg: #ffd0d0; --focus: #ffb454;
+  }
+}
+* { box-sizing: border-box; }
+html { font-size: 112.5%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.55; }
+header.site, footer.site, main { max-width: 62rem; margin: 0 auto; padding: 0.75rem 1rem; }
+header.site { border-bottom: 1px solid var(--line); }
+footer.site { border-top: 1px solid var(--line); color: var(--muted); margin-top: 2rem; }
+.brand { margin: 0; font-weight: 700; font-size: 1.3rem; }
+.tagline { margin: 0 0 0.5rem; color: var(--muted); }
+nav ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; list-style: none; margin: 0; padding: 0; }
+a { color: var(--accent); }
+a[aria-current="page"] { font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--accent); }
+.skip { position: absolute; left: -999rem; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--bg); padding: 0.5rem; z-index: 10; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+h1 { font-size: 1.6rem; margin: 0.5rem 0 1rem; }
+h2 { font-size: 1.25rem; margin-top: 1.6rem; }
+h3 { font-size: 1.05rem; margin-top: 1.2rem; }
+.coverage { color: var(--fg); font-weight: 600; }
+ul.plain { list-style: none; padding: 0; }
+ul.plain > li { border: 1px solid var(--line); background: var(--card); border-radius: 0.4rem; padding: 0.5rem 1rem; margin: 0 0 0.75rem; }
+.card { border: 1px solid var(--line); background: var(--care-bg); border-radius: 0.4rem; padding: 0.75rem 1rem; margin: 0 0 1rem; }
+.card-emergency, .card-crisis { background: var(--alert-bg); color: var(--alert-fg); border-color: var(--alert-fg); }
+.big-number { font-size: 2.2rem; font-weight: 700; margin: 0.25rem 0; }
+.note, .flash { background: var(--note-bg); padding: 0.5rem 0.75rem; border-radius: 0.3rem; }
+.hint, .checked, .source, .status-line { color: var(--muted); font-size: 0.9rem; margin: 0.2rem 0; }
+.status-line { font-style: italic; }
+blockquote { margin: 0.4rem 0; padding-left: 0.75rem; border-left: 3px solid var(--line); }
+mark { background: var(--note-bg); color: var(--fg); padding: 0 0.15rem; }
+.badge, .chip { display: inline-block; border: 1px solid var(--line); border-radius: 1rem; padding: 0 0.6rem; font-size: 0.85rem; background: var(--card); }
+.chip { margin: 0.15rem 0.25rem 0.15rem 0; }
+label { display: block; font-weight: 600; }
+.check label { display: inline; font-weight: 400; }
+input[type="text"], input[type="number"], input[type="date"], input[type="time"], input[type="datetime-local"], select, textarea, input:not([type]) {
+  width: 100%; max-width: 36rem; padding: 0.4rem 0.5rem; font: inherit; color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 0.3rem;
+}
+.field { margin: 0.6rem 0; }
+button, .button { font: inherit; padding: 0.45rem 0.9rem; border-radius: 0.3rem; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-fg); cursor: pointer; text-decoration: none; display: inline-block; }
+button[disabled] { background: transparent; color: var(--muted); border-color: var(--line); cursor: not-allowed; }
+form.inline { display: inline-block; margin-right: 0.5rem; }
+table { border-collapse: collapse; width: 100%; margin: 0.5rem 0 1rem; }
+caption { text-align: left; font-weight: 600; padding: 0.25rem 0; }
+th, td { border: 1px solid var(--line); padding: 0.3rem 0.5rem; text-align: left; vertical-align: top; }
+thead th { background: var(--card); }
+svg { max-width: 100%; height: auto; background: var(--card); border: 1px solid var(--line); }
+.line { stroke: var(--accent); stroke-width: 2; }
+.dot { fill: var(--accent); }
+details { margin: 0.5rem 0; }
+fieldset { border: 1px solid var(--line); margin: 0.6rem 0; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+@media (max-width: 40rem) { header.site, footer.site, main { padding: 0.5rem 0.75rem; } }

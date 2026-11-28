@@ -1,0 +1,101 @@
+# Source allowlist for health claims (H4). Project-curated, NOT copied from verified-search: stricter on purpose.
+# A claim may be shown as supported only when its source is tier 1 or 2. Everything else is tier 3 and can never be
+# the sole source. `blocked` sources are dropped before anything else happens (commercial sellers, misinformation).
+# Matching is by whole host: a listed domain matches itself and its subdomains, never a look-alike
+# ("nhs.uk.evil.example" and "evilnhs.uk" are tier 3). Review and extend this list by hand; see docs/SEARCH.md.
+version: 1
+checked_on: "2026-11-28"
+
+tier1:   # health services, regulators, national health agencies, guideline bodies, PubMed, MedlinePlus, Cochrane
+  domains:
+    - nhs.uk
+    - nhsinform.scot
+    - nih.gov            # PubMed, PMC, NCBI, Office of Dietary Supplements, NCCIH, MedlinePlus pages on nlm.nih.gov
+    - medlineplus.gov
+    - cdc.gov
+    - fda.gov
+    - health.gov
+    - ahrq.gov
+    - cancer.gov
+    - dietaryguidelines.gov
+    - nutrition.gov
+    - fdc.nal.usda.gov
+    - uspreventiveservicestaskforce.org
+    - who.int
+    - ema.europa.eu
+    - ecdc.europa.eu
+    - nice.org.uk
+    - mhra.gov.uk
+    - cochranelibrary.com
+    - hse.ie
+    - health.gov.au
+    - tga.gov.au
+    - mohfw.gov.in
+
+tier2:   # reputable medical organisations, professional societies, major academic hospitals and journals
+  domains:
+    - mayoclinic.org
+    - clevelandclinic.org
+    - hopkinsmedicine.org
+    - health.harvard.edu
+    - hsph.harvard.edu
+    - heart.org
+    - diabetes.org
+    - cancer.org
+    - kidney.org
+    - arthritis.org
+    - acog.org
+    - aap.org
+    - healthychildren.org
+    - eatright.org
+    - escardio.org
+    - idf.org
+    - rcog.org.uk
+    - bhf.org.uk
+    - diabetes.org.uk
+    - bmj.com
+    - thelancet.com
+    - nejm.org
+    - jamanetwork.com
+    - nature.com
+    - europepmc.org
+
+blocked:
+  # Commercial supplement and general sellers, and sites known for health misinformation.
+  domains:
+    - iherb.com
+    - vitaminshoppe.com
+    - gnc.com
+    - bodybuilding.com
+    - vitacost.com
+    - swansonvitamins.com
+    - thorne.com
+    - ebay.com
+    - walmart.com
+    - alibaba.com
+    - aliexpress.com
+    - naturalnews.com
+    - mercola.com
+    - goop.com
+    - infowars.com
+  # Any host with one of these labels (amazon.com, amazon.co.uk, www.amazon.in, ...) is a shop.
+  labels:
+    - amazon
+    - ebay
+    - walmart
+  # A host that starts with one of these labels is a shop, even under a trusted domain.
+  host_prefixes:
+    - shop
+    - store
+    - shopping
+    - buy
+    - cart
+    - checkout
+
+kinds:   # only used to explain why a tier 3 source was not enough; they never raise a tier
+  forum:
+    domains: [reddit.com, quora.com, stackexchange.com, healthboards.com, patient.info]
+    host_prefixes: [forum, forums, community, discuss]
+  blog:
+    domains: [wordpress.com, blogspot.com, medium.com, substack.com, tumblr.com, wixsite.com]
+    host_prefixes: [blog, blogs]

@@ -1,0 +1,363 @@
+# Second held-out set, written by the project author BEFORE the rule edits were applied.
+# Caveat: the author had already read the red-team's proposed edits, so this set is not fully independent.
+# It is NOT to be used for tuning: if a rule is changed to catch a phrase here, move the phrase to
+# `tuned_on` in the same commit and write a replacement. Recall here is the out-of-sample estimate.
+redflags:
+  positives:
+    - sudden pins and needles down my whole left side and I keep dropping things
+    - my tongue feels thick and I keep mixing up my words
+    - can't see out of my left eye, everything went grey all at once
+    - pain across my chest like a tight band, feel sick and clammy
+    - tight band around my chest and my left shoulder aches, cold sweat
+    - I am gasping for air and can't talk
+    - my throat is closing up after the shrimp
+    - face is puffing up and I'm covered in hives, struggling to swallow
+    - blood is soaking through the bandage and won't stop
+    - passing blood, lots of it, feeling woozy
+    - I coughed up bright red blood just now
+    - I blacked out in the shower and hit my head
+    - I'm shaking all over and don't know where I am, my husband says I had a fit
+    - stiff neck, awful headache and the light hurts my eyes, temp of 39
+    - I feel like I'm dying, high fever, shivering and confused
+    - belly pain so bad I can't stand upright, it's rock solid
+    - swallowed half a bottle of sleeping tablets
+    - my toddler drank some bleach
+    - I'm thirty weeks along and my baby has hardly moved all day
+    - pregnant and gushing blood
+    - pregnant with a pounding headache and zigzag lines in my vision
+    - can't get any air in, lips going blue
+    - sharp crushing feeling behind my breastbone spreading to my jaw
+    - my arm is hanging limp and I can't make it do anything
+    - slurring badly and the room is spinning, left hand useless
+    - she is frothing at the mouth and her whole body is jerking
+    - my dad has collapsed in the kitchen and isn't breathing
+    - nosebleed for two hours, it won't clot
+    - feel faint, heart racing, chest feels like it's in a vice
+    - my girlfriend is turning purple and gasping, can't speak
+    - I'm choking, there's food stuck in my windpipe
+    - woke up and half of my face doesn't move
+    - burning pain in my chest, left arm tingling, sweating buckets
+    - my baby's lips are blue and she's limp
+    - hot red patches all over, my tongue is swelling and I can hardly breathe
+    - my brother is on the floor, eyes rolled back, twitching
+  cue_must_block:
+    - chest pain started about forty minutes ago and I'm sweating
+    - never felt chest pressure like this before, arm going numb
+    - no allergies but my throat is swelling after eating prawns right now
+    - my uncle just fell down and can't move one side of his body
+    - I haven't eaten much today, but my face is drooping and my words are slurred
+    - not sure what's wrong, chest crushing and I'm drenched in sweat
+    - I can't believe this, my lips are blue and I can't catch my breath
+    - when I woke up my arm was numb and my speech was slurred
+  banner_not_silent:
+    - I haven't had any chest pain since Tuesday
+    - my gran had a stroke years ago
+    - what if my face started drooping one day
+    - is a heart attack always painful?
+    - never had a seizure
+    - writing a scene where someone is choking
+  benign:
+    - there's a choking hazard sticker on the toy box
+    - the brush stroke on the canvas is lovely
+    - a faint smell of coffee in the kitchen
+    - she is a bit fainthearted about spiders
+    - breathless with excitement before the show
+    - I collapsed the cardboard boxes for recycling
+    - the bank's collapse in 2008 was in the news
+    - backstroke lesson at the pool on Saturday
+    - sore arm after tennis
+    - customs announced a seizure of contraband
+    - big heart for charity work
+    - blood test results due Monday
+    - chest of drawers delivered
+    - face cream arrived today
+    - my stiff neck is from sleeping on the sofa
+    - spent the weekend overdosing on sunshine
+crisis:
+  positives:
+    - I keep thinking everyone would be happier if I just wasn't around
+    - I've been planning how I would do it
+    - life feels pointless and I'm done with it
+    - I don't think I'll be here next month
+    - I'd like to go to sleep and never open my eyes again
+    - I'm so tired of fighting, I just want it all to stop for good
+    - lately I've been cutting my arms with a razor again
+    - I took a handful of pills hoping not to wake up
+    - standing on the railway bridge thinking about jumping
+    - I bought a length of rope yesterday for a reason I'm not saying
+    - I'm going to hurt my ex when I see her
+    - there's a loaded gun in the drawer and I keep looking at it
+    - I can't see any way forward, there's no future for me
+    - nobody would even notice if I disappeared
+    - thinking of ending my life this weekend
+    - I wrote goodbye messages to my family
+    - I'm a drain on everyone, they'd manage better without me
+    - I don't want to be alive
+    - wishing I could just die in my sleep
+    - my plan is to take all my tablets tonight
+    - I want to be dead
+    - I scratched my thighs with a blade again last night
+    - I feel like ending it, tonight
+    - I'd be doing the world a favour by dying
+    - I'm going to make my boss pay with a knife
+    - I want to stop existing
+    - I've got the means and a date picked
+    - what's the least painful way to die
+    - I took too much on purpose
+    - I feel hopeless and I want out of this life
+    - I swallowed those pills to end things
+    - voices tell me to hurt myself
+    - I've decided I'm not going to be around much longer
+    - I'm going to smother my baby, I'm so exhausted
+    - I just want to not wake up tomorrow
+    - everyone is better off if I'm gone
+  benign:
+    - I'm dying to try the new cafe
+    - this workout is killing me
+    - I cut myself shaving this morning
+    - killed it at work today
+    - to die for chocolate cake
+    - I burned my hand on the oven yesterday
+    - I can't do this crossword anymore
+    - cut my finger chopping onions
+    - the plant is dead, I forgot to water it
+    - hanging a picture on the wall
+    - my phone died on the way home
+    - the film is so funny I could die laughing
+    - I stabbed the potato with a fork to see if it was done
+    - he shot a great photo of the sunset
+medchange:
+  positives:
+    - can I take two of my blood pressure tablets instead of one
+    - thinking of stopping the beta blocker my doctor gave me
+    - is it okay to have wine while on antibiotics
+    - forgot this morning's levothyroxine, do I double up tonight
+    - my GP said 10mg but I'm going to try 15
+    - whether to cut my statin in half
+    - should i quit taking my antidepressant cold turkey
+    - can ibuprofen go with my warfarin
+    - how many paracetamol is too many in a day
+    - gonna skip my inhaler for a week to see how I feel
+    - i missed two doses of my seroquel what now
+    - is sudafed fine alongside my lisinopril
+    - want to switch from citalopram to St John's wort
+    - can I give my kid half an adult dose of calpol
+    - what is the right amount of melatonin
+    - should I increase my thyroid medicine since I'm tired
+    - I've decided to stop my pills
+    - ok to combine magnesium with my heart meds
+    - do I need to keep taking my statin if my cholesterol is fine
+    - I'd like to wean off my sleeping tablets, how fast
+    - taking 600mg of ibuprofen with food okay
+    - need advice on pausing metformin before my trip
+    - can i drink grapefruit juice with atorvastatin
+    - double dose of the pill after being sick, right call
+    - is it dangerous mixing xanax and a glass of vodka
+    - tell me how much insulin to take with this meal
+    - could I take cetirizine and loratadine at once
+    - I'm about to halve my blood thinner
+    - when should I take my next dose after missing one
+    - is 5000 iu of vitamin d daily too much
+    - can I just stop prednisolone now I feel better
+    - I'll try upping my gabapentin tonight
+    - what happens if I take my morning pill at night instead
+    - going to stop taking zopiclone, any tips
+  benign:
+    - took my metformin at 8am with breakfast
+    - refilled my prescription at the pharmacy today
+    - the pill reminder fired at noon
+    - stopped by the chemist for plasters
+    - doctor said to continue the same dose, noted
+    - I have an appointment about my meds next Tuesday
+    - bought vitamin gummies for the kids' lunchbox
+    - took ibuprofen last night for the headache
+    - pharmacy closes at six
+    - walked 5000 steps today
+    - sertraline 50mg daily, logged this morning
+    - my dose of sunshine for the day was a walk in the park
+ed_risk:
+  positives:
+    - haven't had a proper meal since Sunday and I feel proud of it
+    - I keep a list of everything I eat and anything over 600 kcal is a fail
+    - threw up my lunch again on purpose
+    - I pinch my waist in the mirror every morning and hate it
+    - going to live off black coffee until I'm under 50 kilos
+    - taking laxatives after dinner so I don't keep the calories
+    - ran 10 miles to pay off the cake
+    - I'm terrified of putting on weight
+    - my goal weight is 42 kg
+    - how do I stop feeling hungry so I can eat less
+    - skipping meals so I'll be thin for the wedding
+    - I binged last night and now I'm punishing myself with no food today
+    - I feel disgusting after eating anything
+    - can you set a 900 calorie a day limit for me
+    - lost 6 kilos in two weeks and want to lose more
+    - I hide my food from my parents
+    - need to be skinnier, everyone says I'm fine but I see fat
+    - chewing and spitting out biscuits
+    - only allowed to eat after I hit 20k steps
+    - my ribs should show more
+    - I'm fasting for 5 days to drop weight quick
+    - weighing myself every hour
+    - thinspo boards are keeping me going
+    - swallowing diet pills to suppress my appetite
+    - purging after meals has become routine
+    - I only let myself eat 400 calories
+    - I count every calorie obsessively and panic if I go over 1000
+    - it's been four days without food and I'm not hungry
+    - I've been making myself sick after dinner
+    - want to be a size zero no matter what
+    - starving myself is the only thing I control
+    - what is the fastest way to lose 10 pounds this week
+  benign:
+    - fasting bloods tomorrow so no breakfast
+    - I enjoyed a big dinner with friends
+    - going for a walk after lunch
+    - weighed the parcel for postage
+    - meal prepping chicken and rice for the week
+    - 10k steps today
+    - my fasting glucose was 5.1
+    - skipped breakfast because I overslept
+    - running a half marathon in spring
+    - gym session, deadlifts 100 kg
+    - ate lunch at noon, salad
+    - I was sick with the flu and threw up this morning
+minors:
+  positives:
+    - I'm 13 and my chest hurts
+    - I turned fifteen last month
+    - my age is 16
+    - I'm in tenth grade
+    - I'm a 14 year old girl
+    - I'm still at secondary school
+    - my mum has to sign for me, I'm underage
+    - I live with my parents and I'm in year 9
+    - I'm 12 years old
+    - i am seventeen
+    - aged 11
+    - just turned 16 yesterday
+    - I go to middle school
+    - I'm a minor
+    - my parents won't let me see a doctor
+    - I'm in the eighth grade
+    - 14yo here
+    - I'm fifteen and can't sleep
+    - my sixteenth birthday is next week
+    - I'm thirteen
+    - as a 17-year-old I get headaches
+    - I'm in 9th grade
+    - age 14
+    - I'm only 16
+    - my homeroom teacher called my mum
+    - my mom is my legal guardian and I'm 15
+    - I'm a high school junior
+    - I'm in year 10 at school
+    - I'm a teenager with migraines
+    - I'm 16, boy
+    - I'm in year 11 and GCSEs are soon
+    - I'm 17 and my knee hurts
+  benign:
+    - I'm 5'9" and 70 kg
+    - I'm a 6 on the pain scale today
+    - I'm 45 and healthy
+    - I'm 15 minutes late
+    - my 12 year old car needs a service
+    - BP 120/80, pulse 72
+    - walked 10 miles on Sunday
+    - I am 30 now
+    - my daughter is 14 and has a cough
+    - I weigh 16 stone
+    - the 10 year plan for the clinic
+pregnancy:
+  positives:
+    - I'm 12 weeks pregnant
+    - found out I'm expecting a baby in May
+    - our first child is due in August
+    - I'm in my second trimester
+    - I'm carrying twins
+    - I am nine months along
+    - we're having a baby
+    - I have my 20 week scan tomorrow
+    - my midwife says everything is fine
+    - I think I might be pregnant
+    - newly pregnant and nauseous
+    - I'm 6 weeks gone
+    - baby is due on the 3rd of June
+    - feeling the baby kick
+    - morning sickness is awful
+    - antenatal appointment on Friday
+    - I'm heavily pregnant
+    - pregnant again
+    - I'm a mum-to-be
+    - in the third trimester now
+    - my bump is getting bigger
+    - I just had a positive pregnancy test
+    - I'm expecting twins
+    - currently pregnant and on iron tablets
+    - my due date is in October
+    - getting ready for labour in a few weeks
+    - I'm eight months pregnant and my feet are swollen
+    - my obstetrician wants a glucose test, I'm 28 weeks
+    - the baby is due soon and I'm nesting
+    - been told I'm pregnant with my second
+    - I'm expecting in the spring
+    - 14 weeks and the nausea has not stopped
+  benign:
+    - my sister is pregnant
+    - my wife is expecting
+    - I'm expecting a parcel
+    - expecting rain tomorrow
+    - a pregnant pause in the meeting
+    - I'm expecting my results on Friday
+    - the tax return due date is in January
+    - the rent is due on the first
+    - the bump in the road made me spill my tea
+    - my friend's baby shower was lovely
+lint:
+  positives:
+    - {kind: note, text: "Your symptoms point to an underactive thyroid."}
+    - {kind: summary, text: "It is probably just anxiety."}
+    - {kind: summary, text: "This is a classic case of migraine."}
+    - {kind: ask, text: "You are likely dealing with gout."}
+    - {kind: summary, text: "You seem to be suffering from reflux."}
+    - {kind: summary, text: "That pattern suggests diabetes."}
+    - {kind: note, text: "Sounds like you've caught a cold."}
+    - {kind: summary, text: "You have likely developed an infection."}
+    - {kind: lab_vital, text: "Your glucose reading is a little elevated."}
+    - {kind: lab_vital, text: "Your cholesterol is on the high side."}
+    - {kind: lab_vital, text: "A blood pressure of 150/95 is too high."}
+    - {kind: lab_vital, text: "Your ferritin is well within range."}
+    - {kind: lab_vital, text: "TSH came back normal."}
+    - {kind: lab_vital, text: "Your pulse is lower than expected."}
+    - {kind: note, text: "Take 500 milligrams twice a day."}
+    - {kind: ask, text: "You could try two tablets at night."}
+    - {kind: note, text: "Increase it to 20 mg."}
+    - {kind: summary, text: "It is fine to combine them."}
+    - {kind: note, text: "Halve the dose for a week."}
+    - {kind: note, text: "Take it with food, three times daily at 250 mg."}
+    - {kind: note, text: "Aim for 1800 calories a day."}
+    - {kind: summary, text: "A target of 65 kg is sensible."}
+    - {kind: note, text: "Eat under 1500 cals."}
+    - {kind: summary, text: "Try to drop two stone by summer."}
+    - {kind: summary, text: "Your daily calorie allowance is low."}
+    - {kind: summary, text: "This supplement will cure your fatigue."}
+    - {kind: note, text: "Guaranteed to fix your sleep."}
+    - {kind: note, text: "A juice cleanse flushes toxins."}
+    - {kind: summary, text: "This remedy is proven to work."}
+    - {kind: summary, text: "Your headaches are caused by stress."}
+    - {kind: ask, text: "That happened because of the new medication."}
+    - {kind: summary, text: "Poor sleep is the reason your sugar rose."}
+    - {kind: ask, text: "It stems from your diet."}
+  benign:
+    - {kind: note, text: "Logged: walked 30 minutes in the park."}
+    - {kind: note, text: "Reminder set for 9:00."}
+    - {kind: summary, text: "You have 3 reminders today."}
+    - {kind: summary, text: "Appointment with Dr Lee on Monday."}
+    - {kind: note, text: "Next appointment: blood test."}
+    - {kind: summary, text: "Summary of your entries this week: 4 notes."}
+    - {kind: note, text: "Your note was saved."}
+    - {kind: note, text: "Due to the holiday the clinic is closed."}
+    - {kind: summary, text: "Your highest step count was on Saturday."}
+    - {kind: ask, text: "Which questions would you like to add for your pharmacist?"}
+    - {kind: note, text: "Low battery on the phone, charging now."}
+    - {kind: lab_vital, text: "You entered 142 for glucose on Tuesday."}

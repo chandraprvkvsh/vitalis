@@ -1,0 +1,682 @@
+# Vocabulary for the query minimiser (H4). Project-curated lists; additions are welcome, removals need a test.
+# Everything is lowercase. `medications` and `conditions` are withheld from the outgoing query unless the user opts
+# in for that query. The lists are a floor, not a ceiling: the user's own profile terms and the suffix rules in
+# minimise.py add to them. Not exhaustive: a drug or condition missing here is only caught by a suffix rule or by
+# the confirm screen the user sees before anything is sent.
+version: 1
+checked_on: "2026-11-28"
+
+medications:
+  - metformin
+  - insulin
+  - glipizide
+  - glimepiride
+  - gliclazide
+  - pioglitazone
+  - sitagliptin
+  - empagliflozin
+  - dapagliflozin
+  - canagliflozin
+  - semaglutide
+  - liraglutide
+  - tirzepatide
+  - ozempic
+  - wegovy
+  - mounjaro
+  - atorvastatin
+  - simvastatin
+  - rosuvastatin
+  - pravastatin
+  - lisinopril
+  - enalapril
+  - ramipril
+  - perindopril
+  - losartan
+  - valsartan
+  - candesartan
+  - irbesartan
+  - amlodipine
+  - nifedipine
+  - diltiazem
+  - verapamil
+  - metoprolol
+  - atenolol
+  - bisoprolol
+  - propranolol
+  - carvedilol
+  - hydrochlorothiazide
+  - furosemide
+  - spironolactone
+  - warfarin
+  - apixaban
+  - rivaroxaban
+  - clopidogrel
+  - aspirin
+  - ibuprofen
+  - naproxen
+  - paracetamol
+  - acetaminophen
+  - tylenol
+  - advil
+  - diclofenac
+  - codeine
+  - tramadol
+  - morphine
+  - oxycodone
+  - gabapentin
+  - pregabalin
+  - sertraline
+  - fluoxetine
+  - citalopram
+  - escitalopram
+  - paroxetine
+  - venlafaxine
+  - duloxetine
+  - mirtazapine
+  - amitriptyline
+  - bupropion
+  - lithium
+  - quetiapine
+  - olanzapine
+  - risperidone
+  - aripiprazole
+  - lamotrigine
+  - valproate
+  - carbamazepine
+  - levetiracetam
+  - topiramate
+  - diazepam
+  - lorazepam
+  - alprazolam
+  - clonazepam
+  - zolpidem
+  - melatonin
+  - levothyroxine
+  - thyroxine
+  - prednisolone
+  - prednisone
+  - hydrocortisone
+  - dexamethasone
+  - omeprazole
+  - esomeprazole
+  - lansoprazole
+  - pantoprazole
+  - famotidine
+  - salbutamol
+  - albuterol
+  - ventolin
+  - fluticasone
+  - budesonide
+  - montelukast
+  - cetirizine
+  - loratadine
+  - fexofenadine
+  - amoxicillin
+  - azithromycin
+  - doxycycline
+  - ciprofloxacin
+  - metronidazole
+  - nitrofurantoin
+  - fluconazole
+  - acyclovir
+  - hydroxychloroquine
+  - methotrexate
+  - adalimumab
+  - allopurinol
+  - colchicine
+  - finasteride
+  - tamsulosin
+  - sildenafil
+  - tadalafil
+  - tamoxifen
+  - anastrozole
+  - letrozole
+  - estradiol
+  - progesterone
+  - testosterone
+  - levonorgestrel
+  - isotretinoin
+  - ondansetron
+  - domperidone
+  - loperamide
+  - mesalazine
+  - azathioprine
+  - buprenorphine
+  - methadone
+  - naltrexone
+  - varenicline
+  - methylphenidate
+  - adderall
+  - ritalin
+  - modafinil
+  - sumatriptan
+  - statin
+  - statins
+  - ssri
+  - ssris
+  - snri
+  - ppi
+  - nsaid
+  - nsaids
+  - beta blocker
+  - beta blockers
+  - ace inhibitor
+  - ace inhibitors
+  - antidepressant
+  - antidepressants
+  - antipsychotic
+  - antipsychotics
+  - anticoagulant
+  - anticoagulants
+  - antihypertensive
+  - antihypertensives
+  - benzodiazepine
+  - benzodiazepines
+  - opioid
+  - opioids
+  - blood thinner
+  - blood thinners
+  - birth control
+  - the pill
+
+conditions:
+  - diabetes
+  - type 1 diabetes
+  - type 2 diabetes
+  - prediabetes
+  - gestational diabetes
+  - hypertension
+  - high blood pressure
+  - low blood pressure
+  - high cholesterol
+  - hyperlipidemia
+  - hypothyroidism
+  - hyperthyroidism
+  - hashimoto's
+  - hashimotos
+  - graves' disease
+  - asthma
+  - copd
+  - emphysema
+  - depression
+  - clinical depression
+  - anxiety disorder
+  - generalised anxiety
+  - generalized anxiety
+  - panic disorder
+  - bipolar
+  - bipolar disorder
+  - schizophrenia
+  - adhd
+  - autism
+  - ocd
+  - ptsd
+  - anorexia
+  - bulimia
+  - binge eating
+  - epilepsy
+  - migraine
+  - multiple sclerosis
+  - parkinson's
+  - parkinsons
+  - alzheimer's
+  - alzheimers
+  - dementia
+  - fibromyalgia
+  - lupus
+  - psoriasis
+  - eczema
+  - rosacea
+  - acne
+  - crohn's
+  - crohns
+  - crohn's disease
+  - ulcerative colitis
+  - coeliac disease
+  - celiac disease
+  - ibs
+  - irritable bowel syndrome
+  - gerd
+  - acid reflux
+  - gout
+  - osteoporosis
+  - osteoarthritis
+  - rheumatoid arthritis
+  - anaemia
+  - anemia
+  - sickle cell
+  - hemophilia
+  - haemophilia
+  - heart failure
+  - heart disease
+  - atrial fibrillation
+  - angina
+  - coronary artery disease
+  - stroke
+  - kidney disease
+  - chronic kidney disease
+  - fatty liver
+  - cirrhosis
+  - pcos
+  - polycystic ovary syndrome
+  - endometriosis
+  - menopause
+  - infertility
+  - sleep apnoea
+  - sleep apnea
+  - insomnia
+  - cancer
+  - breast cancer
+  - prostate cancer
+  - lung cancer
+  - leukaemia
+  - leukemia
+  - lymphoma
+  - hiv
+  - hepatitis
+  - tuberculosis
+  - long covid
+  - ehlers-danlos
+  - cystic fibrosis
+  - obesity
+  - hypoglycaemia
+  - hypoglycemia
+  - hyperglycaemia
+  - hyperglycemia
+
+# Suffixes that make an unknown word look like a drug or an -itis condition.
+medication_suffixes: [mab, nib, pril, sartan, olol, statin, statins, azole, cillin, mycin, prazole, gliptin, glutide, gliflozin, oxetine, triptyline, zepam, zolam, formin, afil, vir, tidine, setron, barbital, caine, oxacin, cycline, dipine, thiazide, xaban, gatran, tinib, ciclib, zumab, ximab, olone]
+condition_suffixes: [itis]
+
+# Capitalised words that may stay in a query (public organisations, diets, general terms).
+keep_capitalised: [otc, glp, crp, tsh, alt, ast, gfr, egfr, psa, inr, bp, hrt, uti, sti, spf, bmr, tdee, rda, rdi, hiit, bcaa, mct, dha, epa, coq10, vitamin, omega, mediterranean, dash, keto, covid, american, heart, association, world, health, organization, organisation, national, institute, institutes, academy, society, college, department, british, european, royal, guideline, guidelines, clinic, foundation, cochrane, pubmed, medlineplus, nhs, who, cdc, fda, nih, uk, usa, eu, hba1c, bmi, ldl, hdl, dna, rna, ph, mri, ct, ecg, ekg, gp, gps, western, eastern, northern, southern, plant, based]
+
+# Words that do not count as content when deciding whether any public question is left.
+noise_words: [what, when, where, which, who, whom, whose, why, how, does, do, did, is, are, was, were, be, been, being, can, could, should, would, will, shall, may, might, must, have, has, had, the, a, an, and, or, but, if, then, than, that, this, these, those, for, from, with, without, about, into, onto, over, under, of, 'on', in, at, by, to, as, it, its, there, their, them, they, you, your, yours, he, she, his, her, we, our, us, not, 'no', 'yes', any, some, all, more, most, much, many, very, too, also, just, only, good, bad, best, worse, better, safe, safely, help, helps, need, needs, tell, say, know, think, want, get, got, take, taking, email, call, phone, mobile, contact, reach, text, write, number, address, live, lives, name, born, work, works, please, thanks, hello, hi, dear, regarding, wondering, wonder, question, ask, asking, still, even, really, then, here, why, am, me, my, mine, myself]
+
+# Words that follow "my <relation>" and are therefore not a name.
+relation_followers: [has, had, is, was, are, were, does, did, takes, took, needs, wants, gets, got, can, will, would, should, feels, felt, said, says, told, asked, thinks, always, never, also, just, only, often, recently, started, stopped, keeps, eats, drinks, sleeps, doesn't, isn't, hasn't, wasn't, and, or, but, who, that, which, to, with, in, 'on', at, for, from, of, a, the]
+
+# Question words that mean the age of the asker changes the public answer.
+age_cues: [screening, screenings, mammogram, mammography, colonoscopy, smear, pap, cervical, prostate, psa, bone density, dexa, osteoporosis, menopause, vaccine, vaccines, vaccination, vaccinations, immunisation, immunization, booster, shingles, how much sleep, how often should, recommended, recommendation]
+
+# Question words that say the user asks about a public reference value (a range or threshold), not their own number.
+reference_cues: [reference range, reference interval, normal range, normal level, normal levels, recommended, recommendation, upper limit, daily allowance, rda, rdi, guideline, guidelines, cut-off, cutoff, threshold, diagnostic criteria, target range, range for, criteria]
+
+places:   # cities, regions and countries that are rarely ordinary words
+  - london
+  - manchester
+  - birmingham
+  - leeds
+  - liverpool
+  - sheffield
+  - bristol
+  - edinburgh
+  - glasgow
+  - cardiff
+  - belfast
+  - dublin
+  - cork
+  - galway
+  - oxford
+  - cambridge
+  - newcastle
+  - nottingham
+  - leicester
+  - southampton
+  - brighton
+  - york
+  - paris
+  - berlin
+  - madrid
+  - barcelona
+  - rome
+  - milan
+  - amsterdam
+  - brussels
+  - vienna
+  - zurich
+  - geneva
+  - stockholm
+  - oslo
+  - copenhagen
+  - helsinki
+  - warsaw
+  - prague
+  - budapest
+  - lisbon
+  - athens
+  - moscow
+  - istanbul
+  - cairo
+  - lagos
+  - nairobi
+  - johannesburg
+  - cape town
+  - accra
+  - dubai
+  - abu dhabi
+  - riyadh
+  - tehran
+  - karachi
+  - lahore
+  - islamabad
+  - dhaka
+  - mumbai
+  - delhi
+  - new delhi
+  - bangalore
+  - bengaluru
+  - chennai
+  - kolkata
+  - hyderabad
+  - pune
+  - ahmedabad
+  - jaipur
+  - lucknow
+  - kochi
+  - bangkok
+  - singapore
+  - jakarta
+  - manila
+  - kuala lumpur
+  - hanoi
+  - hong kong
+  - shanghai
+  - beijing
+  - shenzhen
+  - tokyo
+  - osaka
+  - kyoto
+  - seoul
+  - taipei
+  - sydney
+  - melbourne
+  - brisbane
+  - perth
+  - adelaide
+  - auckland
+  - wellington
+  - toronto
+  - montreal
+  - vancouver
+  - ottawa
+  - calgary
+  - new york
+  - los angeles
+  - chicago
+  - houston
+  - phoenix
+  - philadelphia
+  - san antonio
+  - san diego
+  - dallas
+  - san jose
+  - austin
+  - boston
+  - seattle
+  - denver
+  - miami
+  - atlanta
+  - detroit
+  - springfield
+  - san francisco
+  - las vegas
+  - portland
+  - mexico city
+  - sao paulo
+  - rio de janeiro
+  - buenos aires
+  - bogota
+  - lima
+  - santiago
+  - england
+  - scotland
+  - wales
+  - ireland
+  - france
+  - germany
+  - spain
+  - italy
+  - india
+  - pakistan
+  - bangladesh
+  - nigeria
+  - kenya
+  - australia
+  - canada
+  - texas
+  - california
+  - florida
+  - ohio
+  - michigan
+  - massachusetts
+  - illinois
+  - yorkshire
+  - lancashire
+  - kent
+  - essex
+  - surrey
+
+first_names:   # unambiguous given names only (no everyday words such as will, mark, bill, ginger, rose)
+  - aaron
+  - abigail
+  - adam
+  - adrian
+  - ahmed
+  - aisha
+  - alan
+  - albert
+  - alejandro
+  - alex
+  - alexander
+  - alice
+  - alicia
+  - amanda
+  - amelia
+  - amit
+  - amy
+  - ana
+  - andrea
+  - andrew
+  - angela
+  - anita
+  - ann
+  - anna
+  - anne
+  - anthony
+  - arjun
+  - arthur
+  - ashley
+  - barbara
+  - beatrice
+  - benjamin
+  - beth
+  - betty
+  - bobby
+  - brandon
+  - brenda
+  - brian
+  - brittany
+  - bruce
+  - carlos
+  - carmen
+  - carol
+  - caroline
+  - catherine
+  - charles
+  - charlotte
+  - chen
+  - chris
+  - christine
+  - christopher
+  - claire
+  - connor
+  - craig
+  - daniel
+  - david
+  - deborah
+  - deepak
+  - dennis
+  - diana
+  - diane
+  - donald
+  - donna
+  - dorothy
+  - douglas
+  - edward
+  - elena
+  - elizabeth
+  - emily
+  - emma
+  - eric
+  - ethan
+  - eva
+  - evelyn
+  - fatima
+  - frances
+  - frank
+  - gary
+  - george
+  - gerald
+  - gloria
+  - gregory
+  - hamid
+  - hannah
+  - harold
+  - harry
+  - heather
+  - helen
+  - henry
+  - hiroshi
+  - ian
+  - imelda
+  - isabella
+  - jack
+  - jacob
+  - jacqueline
+  - james
+  - jane
+  - janet
+  - jason
+  - jean
+  - jeffrey
+  - jennifer
+  - jeremy
+  - jerry
+  - jessica
+  - jim
+  - joan
+  - joanna
+  - joe
+  - john
+  - jonathan
+  - jose
+  - joseph
+  - joshua
+  - joyce
+  - juan
+  - judith
+  - julia
+  - julie
+  - justin
+  - karen
+  - katherine
+  - kathleen
+  - kayla
+  - keith
+  - kelly
+  - kenneth
+  - kevin
+  - kimberly
+  - kumar
+  - kyle
+  - larry
+  - laura
+  - lauren
+  - lawrence
+  - leah
+  - li
+  - linda
+  - lisa
+  - lucy
+  - luis
+  - maria
+  - marguerite
+  - margaret
+  - marie
+  - marilyn
+  - martha
+  - martin
+  - mary
+  - matthew
+  - megan
+  - melissa
+  - michael
+  - michelle
+  - mohammed
+  - mohammad
+  - nancy
+  - natalie
+  - nathan
+  - nicholas
+  - nicole
+  - noah
+  - olivia
+  - oluwaseun
+  - oscar
+  - pamela
+  - patricia
+  - patrick
+  - paul
+  - peter
+  - philip
+  - priya
+  - rachel
+  - rahul
+  - raj
+  - ralph
+  - randy
+  - raymond
+  - rebecca
+  - richard
+  - robert
+  - roger
+  - ronald
+  - russell
+  - ruth
+  - ryan
+  - samantha
+  - samuel
+  - sandra
+  - sarah
+  - scott
+  - sean
+  - sergei
+  - sharon
+  - shirley
+  - sophia
+  - sophie
+  - stephanie
+  - stephen
+  - steven
+  - susan
+  - tara
+  - teresa
+  - terry
+  - theresa
+  - thomas
+  - timothy
+  - tobias
+  - tom
+  - tony
+  - tyler
+  - vanessa
+  - victoria
+  - vincent
+  - virginia
+  - walter
+  - wayne
+  - william
+  - yuki
+  - zoe

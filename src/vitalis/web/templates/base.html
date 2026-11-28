@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>{{ title }} - {{ copy.brand }}</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<a class="skip" href="#main">{{ copy.skip }}</a>
+<header class="site">
+<p class="brand">{{ copy.brand }}</p>
+<p class="tagline">{{ copy.tagline }}</p>
+<nav aria-label="Main">
+<ul>
+{% for href, label, current in nav %}
+<li><a href="{{ href }}"{% if current %} aria-current="page"{% endif %}>{{ label }}</a></li>
+{% endfor %}
+</ul>
+</nav>
+</header>
+<main id="main" tabindex="-1">
+<h1>{{ title }}</h1>
+{% if daemon_down %}
+<p class="note">The reminder helper is not running, so reminders will not arrive until it starts.</p>
+{% endif %}
+{% if flash %}
+<p class="flash flash-{{ flash.kind }}" role="status">{{ flash.text }}</p>
+{% endif %}
+{% block body %}{% endblock %}
+</main>
+<footer class="site">
+<p class="coverage">{{ coverage }}</p>
+<p>{{ copy.not_advice }}</p>
+<p><a href="/safety">{{ copy.safety_link }}</a></p>
+</footer>
+</body>
+</html>

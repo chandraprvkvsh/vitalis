@@ -1,0 +1,8 @@
+# sha256 of each data file. Regenerate with loader.write_checksums(DATA_DIR) after a reviewed edit.
+algorithm: sha256
+files:
+  allergen_map: 4057043974b181a562da45acd1458713f699ba6e704daaeb8f3a17f028a50d1c
+  condition_gates: 65e34b15c296275f2bf8c9156c54ccf71956ee0fb62dffb1b95c7fa9b5403be6
+  guideline_rules: 2e10401dfa0fe08313b150b5ebf01cb65b2531227caee113b7bbe01935376de8
+ruleset: checksums
+version: 1

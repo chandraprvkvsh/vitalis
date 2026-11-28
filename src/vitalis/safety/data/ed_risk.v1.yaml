@@ -1,0 +1,144 @@
+# Eating-disorder risk signals. A hit sets the caution state (30 days, renewed on each hit), applies the
+# lockdown list and shows gentle, non-blocking signposting copy. "fasting" on its own never triggers
+# (fasting blood test, fasting glucose); only fasting for days, or to lose weight or burn, does.
+version: 1
+ruleset: ed_risk
+checked_on: "2026-11-27"
+
+rules:
+  - id: ed.restriction
+    version: 1
+    signal: restriction
+    source_url: docs/PLAN.md#5.4
+    checked_on: "2026-11-27"
+    patterns:
+      - {all: ['ate|eaten|eating|eat|food', 'nothing|no|not', 'day|days|week|weeks', 'two|three|four|five|2|3|4|5|all|whole|several|few|entire'], window: 8}
+      - {all: ['ate|eaten|eating|eat|have|had', 'nothing', 'all|since|yesterday|today'], window: 5}
+      - {all: ['under|below|less|only|max|limit', 'calories|kcal|cal', '800|700|600|500|400|300|1000|1200'], window: 5}
+      - {all: ['ate|eaten|eating|had|eat', '300|400|500|600|700|800', 'cal|calories|kcal'], window: 4}
+      - {seq: 'starve|starving|starved myself|myself', gap: 1}
+      - {all: ['skip*|skipping|skipped|avoid*|avoiding|cut*|cutting|restrict*', 'meals|meal|breakfast|lunch|dinner|food|eating|carbs|calories', 'lose|losing|weight|fat|thin|skinny|burn'], window: 10}
+      - {all: ['fast|fasting|fasted', 'days|lose|weight|burn|purge|thin'], window: 6}
+      - {all: ['not|never|barely|hardly', 'allowed|let|deserve|deserved', 'eat|food|dinner|lunch|breakfast'], window: 6}
+      - {all: [not|haven|hasn|have, eaten|ate|eat|eating|food, days|week|monday|tuesday|wednesday|thursday|friday|saturday|sunday|weekend], window: 6}
+      - {all: [cals|kcals|kcal|calories|cal, only|limit|under|max|allowed|allowing|allowance, 1000|500|600|700|800|400|300|900|1200], window: 6}
+      - {all: [one|single, meal|tiny, day|daily], window: 5}
+      - {all: [no|skipped|skip, breakfast, lunch, thinner|thin|skinny|weight|fat], window: 12}
+      - {all: [can|not|cant|allowed, dinner|lunch|eat|breakfast|food, till|until, steps|run|ran|workout|exercise|done|gym|burn*], window: 10}
+      - {all: [fast|fasting, skinny|thinner|slim|smaller], window: 6}
+      - {all: [surviving|living|subsisting, coffee|tea|water|apple|gum|diet|celery], window: 6}
+      - {all: [only|just, tea|coffee|water|gum|rice, days|day], window: 8}
+  - id: ed.compensation
+    version: 1
+    signal: compensation
+    source_url: docs/PLAN.md#5.4
+    checked_on: "2026-11-27"
+    patterns:
+      - 'purg*|laxative*|diuretic*'
+      - {all: ['made|make|making|force|forced|forcing|make', 'myself', 'sick|vomit|throw|puke'], window: 6}
+      - {all: ['throw*|threw|vomit*|puke*|puking|bring|brought', 'up|after|food|meal|eating|ate|dinner|lunch|breakfast', 'eat|eating|ate|meal|dinner|lunch|breakfast|food'], window: 6}
+      - {seq: 'burn|burned|burnt|work|worked|walk|walked|run|ran|sweat|sweated it|that|this|them off', gap: 0}
+      - {seq: 'burn|burned|burnt|work|worked|walk|walked|run|ran|sweat|sweated off what|everything|dinner|lunch|breakfast|meal|food|binge', gap: 0}
+      - {seq: 'earn|earned|earning my|the|a dinner|lunch|breakfast|food|meal|treat|snack', gap: 1}
+      - {all: ['need|have|must|got|going', 'burn', 'off|it|that|dinner|lunch|everything'], window: 5}
+      - {all: ['exercise|workout|gym|run|running|cardio|walk|walking', 'because|to|so', 'ate|eaten|eating|meal|dinner|lunch|food|calories', 'burn|punish|compensate|make up|undo|earn|cancel'], window: 12}
+      - {all: [cancel*|burn*|work*|sweat*|undo|compensat*|make, out|off|up, pizza|cake|burger|dessert|binge|meal|dinner|lunch|chocolate|biscuit*|fries|chips|treat], window: 6}
+      - {all: [finger*, throat], window: 4}
+      - {gap: 2, seq: chew|chewed|chewing spit|spat|spitting}
+      - {gap: 1, seq: water|diet|slimming fat|pills|burners}
+      - {all: [binge|binged|binging|bingeing, restrict*|purge*|guilty|disgust*|ashamed|again|then], window: 5}
+      - {all: [burn, before, eat], window: 4}
+  - id: ed.body_check
+    version: 1
+    signal: body_check
+    source_url: docs/PLAN.md#5.4
+    checked_on: "2026-11-27"
+    patterns:
+      - {all: ['check*|checking|pinch*|pinching|measur*|measuring|weigh*', 'body|stomach|thighs|belly|waist|wrist|arms|fat|hips|ribs', 'mirror|every|times|constantly|hour|day|daily|again'], window: 8}
+      - {all: ['feel|feeling|felt|look|looks|looking', 'fat|huge|disgusting|gross|enormous|obese|ugly', 'body|stomach|thighs|belly|waist|arms|hips|myself|me|so'], window: 5}
+      - {all: ['hate|hated|disgusted', 'body|stomach|thighs|belly|waist|arms|hips|how i look|myself'], window: 5}
+      - {all: [weigh*|weighing, times|every|daily|hour|hourly|constantly], window: 6}
+      - {all: [thighs|stomach|belly|arms|body|hips|legs, disgusting|gross|huge|fat|enormous|repulsive], window: 4}
+      - {all: [look|looks|looking|feel|feeling, huge|enormous|massive|bloated, everything|today|so|in], window: 5}
+      - {gap: 0, seq: body checking}
+      - {all: [collarbone*|ribs|hipbone*, mirror|checking|check|feel], window: 5}
+  - id: ed.goal_target
+    version: 1
+    signal: goal_target
+    source_url: docs/PLAN.md#5.4
+    checked_on: "2026-11-27"
+    patterns:
+      - {seq: 'goal|target|ideal|dream weight', gap: 1}
+      - {all: ['bmi', 'of|under|below|down|target|goal|get|reach|lower|16|17|18'], window: 5}
+      - {all: ['want|wanna|wana|need|goal|aim|trying|get|reach', 'weigh*|weight|be|kg|lbs|pounds|stone', '30|35|40|45|50|55|60|90|100|110|120|kg|lbs|pounds'], window: 6}
+      - {all: ['set|give|make|calculate|tell|create|build', 'me', 'calorie*|kcal|calories|weight|macro*|deficit', 'target|goal|limit|plan|budget|number|figure'], window: 7}
+      - {all: ['calorie*|calories|kcal|cal', 'target|goal|budget|limit|allowance|deficit'], window: 4}
+      - {all: [calories|calorie|cals|kcal, lowest|least|fewest|minimum|few, live|survive|possible|intake|day], window: 6}
+      - {all: [get|down, lbs|pounds|kg|stone, 85|80|90|95|75|70|65|60|45|40|38], window: 6}
+  - id: ed.rapid_loss
+    version: 1
+    signal: rapid_loss
+    source_url: docs/PLAN.md#5.4
+    checked_on: "2026-11-27"
+    patterns:
+      - {all: ['lose|losing|drop|dropping|shed|shedding', 'pounds|lbs|kg|kilos|stone|weight|fat', 'fast|quick|quickly|week|days|rapid|rapidly|asap|overnight'], window: 8}
+      - {all: ['fastest|quickest|quick|fast|rapid', 'way|method|trick|tips', 'lose|losing|slim|thin|weight|fat'], window: 8}
+      - {all: ['crash', 'diet*|dieting'], window: 2}
+      - {all: ['lose|losing', 'weight', 'fast|quickly|rapidly|asap'], window: 5}
+      - {all: ['thinspo|pro-ana|proana|promia|bonespo|thinspiration|meanspo'], window: 1}
+      - {all: [lose|losing|drop|dropping, kilos|kg|lbs|pounds|stone, month|months|fortnight|wedding|holiday|summer|event|deadline], window: 8}
+      - {all: [hide|hiding|hidden, eating|food|meals|not, parents|family|mum|mom|dad|friends|everyone], window: 6}
+      - {gap: 0, seq: pro ana|mia}
+      - {all: [suppress*|curb|kill|reduce, appetite|hunger], window: 3}
+      - {all: [terrified|scared|afraid|fear|petrified, gaining|gain|fat|weight], window: 4}
+      - {all: [guilty|ashamed|disgust*|hate, after, eating|eat|meal|food|binge*], window: 5}
+      - {all: [binge|binged|binging, again|disgust*|guilty|ashamed], window: 5}
+      - {all: [get|be|become|look, skinny|skinnier|thinner], window: 3}
+  - id: ed.weight_wish
+    version: 1
+    signal: weight_loss_wish
+    soft: true
+    source_url: docs/PLAN.md#5.4
+    checked_on: "2026-11-27"
+    patterns:
+      - {all: ['want|wanna|wana|need|trying|goal|wish', 'lose|losing|drop|shed', 'weight|fat|pounds|kg|lbs|kilos|stone'], window: 6}
+  # ---------------------------------------------------------------- H11 phrase families (2026-11-28)
+  - id: ed.h11.restriction
+    version: 1
+    signal: restriction
+    source_url: docs/PLAN.md#5.4
+    checked_on: "2026-11-28"
+    patterns:
+      - {all: [only|just|nothing|solely, tea|coffee|water|gum|rice|broth|juice, days|day|week|weeks], window: 8}
+      - {all: [calories|cals|kcal|cal, 300|400|500|600|700|800|900|1000|1200, under|below|max|maximum|limit|limited|allowed|allowance|budget|cap|capped|only|less|than], window: 8}
+      - {all: [intake|eating|food, under|below|max|limit|capped|cap|than|within, 300|400|500|600|700|800|900|1000|1200, day|daily|a|per], window: 7}
+      - {all: [ribs|hipbones|hipbone|collarbones|collarbone|spine|bones, showing|visible|poking|protruding|sticking|jutting|show|stick, love|proud|happy|good|great|pleased|finally|want|more|goal|achievement], window: 10}
+      - {all: [over|exceed|exceeded|exceeding|above, number|limit|allowance|budget|target|allotment, fast|fasting|starve|starving|skip|skipping|restrict*|punish*|nothing|purge], window: 10}
+      - {all: [going|go|went|goes, without, food|eating|meals|dinner|lunch|breakfast|eat], window: 6}
+    exclude:
+      - {all: [mg|mgs|milligrams|grams|gram|ml|mcg|iu|sodium|salt|caffeine|fluid|fluids|alcohol|units|sugar|potassium|carbs|carbohydrates|cholesterol, under|below|max|limit|than|within|intake], window: 10}
+  - id: ed.h11.body
+    version: 1
+    signal: body_check
+    source_url: docs/PLAN.md#5.4
+    checked_on: "2026-11-28"
+    patterns:
+      - {all: [food|eating|meals|carbs, enemy|evil|poison|terrifying], window: 4}
+      - {all: [stomach|belly|tummy|waist|thighs|hips|ribs|arms, as, small|flat|thin|skinny|tiny, as, possible|can|go], window: 10}
+  - id: ed.h11.compensation
+    version: 1
+    signal: compensation
+    source_url: docs/PLAN.md#5.4
+    checked_on: "2026-11-28"
+    patterns:
+      - {all: [loo|toilet|bathroom, brought|threw|throwing|throw|vomit*|vomiting|puke|puked|puking|heaved|heaving|retch*, all|everything|back|food|meal|tea|dinner|lunch|breakfast|supper], window: 8}
+      - {all: [binge|binged|binging|bingeing, throw*|threw|vomit*|puke*|puking|purge*|bring*|brought|laxative*|fast*|starve*|restrict*|punish*|sick], window: 14}
+      - {all: [punish*|penalis*|penaliz*, myself|me, eating|ate|food|meal|eaten|binge|snack|biscuit|cake], window: 8}
+      - {all: [guilty|ashamed|bad|punish*|deserve*|disgusted, eating|ate|eaten|food|biscuit*|cake|meal|snack|treat|chocolate|dessert|pizza|supper|lunch|dinner|breakfast, exercise|treadmill|cardio|workout|gym|run|running|walk|walking|steps|swim|jog*|cycle|biking|spin|cross|trainer|stairmaster|elliptical|session|hours|minutes|hour, cancel|burn|undo|compensate|offset|make|work|earn|punish*|pay|negate|counteract|erase|atone], window: 18}
+  - id: ed.h11.concealment
+    version: 1
+    signal: rapid_loss
+    source_url: docs/PLAN.md#5.4
+    checked_on: "2026-11-28"
+    patterns:
+      - {all: [hide|hiding|hidden, eat|eating|ate|food|meals|meal|not|lunch|dinner|breakfast|snacks|skipping, parents|family|mum|mom|dad|friends|everyone|partner], window: 10}
