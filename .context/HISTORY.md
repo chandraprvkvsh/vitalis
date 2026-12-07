@@ -1,5 +1,10 @@
 # Work history
 
+## 2026-12-07T14:25:58Z — requested PR opened
+- Branch/base: feat/local-verified-research / 12d26adc716dce8c0470685e082282494b3f1647. Tested source commit pushed; PR https://github.com/chandraprvkvsh/vitalis/pull/1 is open.
+- Changed: checkpoint publication metadata only; source/test results unchanged. No tests repeated for documentation-only handoff. Private configuration excluded; no automatic merge.
+- Next: Review the open PR; do not automatically merge. Detailed validation and limitations remain above and in the verification notes. Command: gh pr view 1 --repo chandraprvkvsh/vitalis.
+
 ## 2026-12-07T14:12:35Z — built-in research verified
 - Branch/base: feat/local-verified-research / a78e23adb7a4409535d56c6fba51bcd02f8b594e.
 - Changed: src/vitalis/search/native.py, search/web integration, scripts/search_smoke.py, docs/SEARCH.md, pyproject.toml, tasks.py source counts, doctor.py and regression tests; checkpoints/startup pointers.
