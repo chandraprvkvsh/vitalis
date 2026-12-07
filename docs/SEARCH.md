@@ -1,6 +1,16 @@
 # Search (phase H4)
 
-How Vitalis uses the internet, what leaves the machine, and what the user is allowed to see as a result. Code is in `src/vitalis/search/`, tests in `tests/search/`. The search engine itself is the sibling package `verified-search`, reached only through an adapter.
+How Vitalis uses the internet, what leaves the machine, and what the user is allowed to see as a result. Code is in `src/vitalis/search/`, tests in `tests/search/`. The built-in backend uses a local SearxNG service; the legacy optional `verified-search` adapter is also supported.
+
+## Built-in backend
+
+Set `VITALIS_SEARXNG_URL=http://127.0.0.1:8888` in the environment of `vitalis serve` to opt in. The service must enable SearxNG's JSON search format. For systemd, add an `Environment=VITALIS_SEARXNG_URL=http://127.0.0.1:8888` line in a service override, reload the user manager, and restart Vitalis. The private LLM env file is not used for this setting. Without this opt-in, the optional legacy package is used if installed; otherwise search remains unavailable.
+
+`native.py` sends only the confirmed minimised query to the loopback provider. SearxNG and public source websites still use the internet. Only allowlisted tier 1/2 HTTPS pages on port 443 are fetched. Every redirect is checked again. DNS answers must all be public; the selected IP is pinned while TLS verifies the original hostname using HTTPX/httpcore's SNI extension. Proxy environment variables, URL credentials and cross-source cookies are excluded. Source requests have no LLM API key.
+
+At most four pages and two redirects per page are attempted sequentially, with an eight-second per-operation timeout, a 45-second budget checked between reads/requests, and a 512 KB body limit. At most two passages per page are selected by query-term overlap so one page cannot fill the evidence budget. Compressed responses are rejected. OS DNS resolution can exceed the operation budget; this is not a hard wall-clock deadline. PDF/JS-only/blocked pages fail closed.
+
+Search snippets never count as evidence. The backend extracts normalised visible paragraphs from fetched HTML, filters instruction markers, and requires query-term overlap. `claim_text` and `quote` are the same source passage: no generated paraphrase is labelled verified. This establishes quote provenance, **not clinical truth, relevance, completeness, or independent medical verification**. The existing adapter, tier-1 anchor, source tracing, safety lint and local-model answer pipeline still apply. Results are not cached. If no usable passage survives, the answer fails closed. This conservative backend may miss useful information; it never falls back to model-only medical advice.
 
 ## Rule of the whole feature
 A medical claim is shown only if a verified passage from a tier 1 or 2 source supports it. If search is unavailable, nothing verified comes back, or only low-tier sources do, the user sees "No reliable source found." and what was tried. There is no model-only answer: the model is not called unless at least one verified, allowlisted claim survives.

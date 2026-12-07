@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the search adapter against the REAL verified-search client. Not run by the tests, never in CI.
+"""Run the configured REAL search backend. Not run by the tests, never in CI.
 
 It uses the network (search providers, pages, and the LLM that verified-search is configured with), so it refuses
 to run unless you pass `--i-understand-this-uses-the-network`. It shows the exact query first and asks before
@@ -9,7 +9,7 @@ sending anything. It does NOT call the Vitalis model: it stops after the adapter
 
     scripts/search_smoke.py --i-understand-this-uses-the-network "does vitamin D reduce hip fractures?"
 
-Install the optional, separate verified-search package first (it is not part of this repository).
+Set VITALIS_SEARXNG_URL to a loopback SearxNG root, or install the optional verified-search package.
 Check the CPU load first; this script is not CPU heavy but
 the verified-search client talks to a local LLM.
 """
@@ -27,12 +27,14 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from vitalis.search import copy as search_copy  # noqa: E402
 from vitalis.search.adapter import (  # noqa: E402
+    Researcher,
     ResearchUnavailable,
     VerifiedSearchResearcher,
     adapt,
     verified_search_available,
 )
 from vitalis.search.minimise import minimise  # noqa: E402
+from vitalis.search.native import build_researcher  # noqa: E402
 
 FLAG = "--i-understand-this-uses-the-network"
 
@@ -51,8 +53,14 @@ def main(argv: list[str] | None = None) -> int:
     if not args.network_ok:
         print(f"Refusing to run: this uses the network. Pass {FLAG} to confirm.", file=sys.stderr)
         return 2
-    if not verified_search_available():
-        print("verified-search is not installed (a separate optional package, see docs/SEARCH.md).", file=sys.stderr)
+    researcher: Researcher | None = build_researcher()
+    if researcher is None and verified_search_available():
+        researcher = VerifiedSearchResearcher()
+    if researcher is None:
+        print(
+            "verified-search is not installed and local SearxNG is not configured (see docs/SEARCH.md).",
+            file=sys.stderr,
+        )
         return 3
     mini = minimise(args.question)
     if mini.blocked or not mini.query:
@@ -64,7 +72,6 @@ def main(argv: list[str] | None = None) -> int:
     if not args.yes and input("Send? [y/N] ").strip().lower() != "y":
         print("Cancelled. Nothing was sent.")
         return 0
-    researcher = VerifiedSearchResearcher()
     if args.with_llm:
         return run_full(args.question, researcher)
     try:
@@ -83,7 +90,7 @@ def main(argv: list[str] | None = None) -> int:
     return 0
 
 
-def run_full(question: str, researcher: VerifiedSearchResearcher) -> int:
+def run_full(question: str, researcher: Researcher) -> int:
     from vitalis.config import load_llm_settings
     from vitalis.db import open_database
     from vitalis.llm.client import LLMClient

@@ -476,11 +476,14 @@ class Tasks:
             )  # fmt: skip
         cited = {i: claim_map[i] for p in checked.points for i in p["claim_ids"]}
         newest = max(c.checked_on for c in cited.values())
+        source_count = len({c.source_url.split("#", 1)[0] for c in cited.values()})
         data = {
             "points": checked.points,
             "needs_clinician_reason": checked.needs_clinician_reason,
             "notice": checked.notice_text,
-            "uncertainty": f"{len(cited)} verified source{'s' if len(cited) != 1 else ''} used; newest checked {newest}",  # noqa: E501
+            "uncertainty": (
+                f"{source_count} verified source{'s' if source_count != 1 else ''} used; newest checked {newest}"
+            ),
             "sources": [
                 {"id": c.id, "url": c.source_url, "title": c.source_title, "tier": c.tier, "checked_on": c.checked_on,
                  "quote": c.quote}

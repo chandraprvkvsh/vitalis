@@ -31,9 +31,8 @@ dependencies = [
 
 [project.optional-dependencies]
 voice = ["faster-whisper"]
-# Internet search is an optional adapter (src/vitalis/search). It uses a separate package, `verified-search`, that is
-# NOT part of this repository and is not declared here. Vitalis runs and passes its tests without it; the adapter
-# imports it lazily. See docs/SEARCH.md.
+# Built-in internet search uses an explicitly configured loopback SearxNG service.
+# The optional legacy verified-search adapter remains supported. See docs/SEARCH.md.
 dev = [
   "pytest",
   "pytest-cov",
