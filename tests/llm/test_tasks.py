@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from dataclasses import replace
 from typing import Any
 
 from llm_helpers import FakeLLM, Rig, log_item, parse_reply
@@ -380,6 +381,14 @@ def test_answer_fails_closed_without_calling_the_model_when_nothing_is_verified(
         assert res.data["message"] == fixed.NO_SOURCES
         assert res.data["points"] == []
     assert rig.requests() == []
+
+
+def test_multiple_passages_from_one_page_count_as_one_source(rig: Rig) -> None:
+    second = replace(C1, id="C2", source_url=C1.source_url + "#second")
+    rig.reply({"points": [{"text": C1.quote, "claim_ids": ["C1", "C2"]}]})
+    res = tasks_for(rig).answer_with_sources("does walking help sleep", [C1, second])
+    assert res.status == "ok"
+    assert res.data["uncertainty"].startswith("1 verified source used;")
 
 
 def test_answer_fails_closed_when_every_point_is_invalid(rig: Rig) -> None:

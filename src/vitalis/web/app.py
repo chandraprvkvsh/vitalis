@@ -67,8 +67,9 @@ def _build_llm(db_path: Path, llm_settings: LLMSettings | None) -> Any | None:
 
 def _build_researcher() -> Researcher | None:
     from vitalis.search.adapter import VerifiedSearchResearcher, verified_search_available
+    from vitalis.search.native import build_researcher
 
-    return VerifiedSearchResearcher() if verified_search_available() else None
+    return build_researcher() or (VerifiedSearchResearcher() if verified_search_available() else None)
 
 
 def create_app(

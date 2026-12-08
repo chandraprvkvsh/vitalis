@@ -157,4 +157,8 @@ def clinician_question(request: Request, form: FormData) -> Response:
 
 
 def search_status() -> str:
+    from vitalis.search.native import build_researcher
+
+    if build_researcher() is not None:
+        return "available (local SearxNG)"
     return "available" if verified_search_available() else "not installed"

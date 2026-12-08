@@ -59,7 +59,7 @@ def socket_guard(request: pytest.FixtureRequest, monkeypatch: pytest.MonkeyPatch
 @pytest.fixture(autouse=True)
 def isolated_env(tmp_path: Any, monkeypatch: pytest.MonkeyPatch) -> None:
     """Keep tests away from the real home directory and any real LLM settings."""
-    for name in ("LLM_BASE_URL", "LLM_API_KEY", "LLM_MODEL", "FAKE_LLM_MODE"):
+    for name in ("LLM_BASE_URL", "LLM_API_KEY", "LLM_MODEL", "FAKE_LLM_MODE", "VITALIS_SEARXNG_URL"):
         monkeypatch.delenv(name, raising=False)
     monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path / "xdg-config"))
     monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path / "xdg-data"))
