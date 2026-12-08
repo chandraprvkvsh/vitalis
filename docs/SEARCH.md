@@ -4,6 +4,18 @@ How Vitalis uses the internet, what leaves the machine, and what the user is all
 
 ## Built-in backend
 
+The search and model code is shared on Linux and macOS. Run the foreground app
+with the same setting on either system:
+
+```sh
+VITALIS_SEARXNG_URL=http://127.0.0.1:8888 vitalis serve --port 8766
+```
+
+On a Mac, start Docker Desktop before using a containerised SearxNG service.
+The systemd example below is optional Linux service management; it is not a
+dependency of research, the CLI or the web app. The backend uses HTTPX/Python
+network and HTML APIs and does not select Linux voice or notification tools.
+
 Set `VITALIS_SEARXNG_URL=http://127.0.0.1:8888` in the environment of `vitalis serve` to opt in. The service must enable SearxNG's JSON search format. For systemd, add an `Environment=VITALIS_SEARXNG_URL=http://127.0.0.1:8888` line in a service override, reload the user manager, and restart Vitalis. The private LLM env file is not used for this setting. Without this opt-in, the optional legacy package is used if installed; otherwise search remains unavailable.
 
 `native.py` sends only the confirmed minimised query to the loopback provider. SearxNG and public source websites still use the internet. Only allowlisted tier 1/2 HTTPS pages on port 443 are fetched. Every redirect is checked again. DNS answers must all be public; the selected IP is pinned while TLS verifies the original hostname using HTTPX/httpcore's SNI extension. Proxy environment variables, URL credentials and cross-source cookies are excluded. Source requests have no LLM API key.

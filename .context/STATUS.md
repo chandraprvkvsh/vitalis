@@ -11,3 +11,7 @@
 - Next: Review the open PR; do not automatically merge. Detailed validation and limitations remain above and in the verification notes. Command: gh pr view 1 --repo chandraprvkvsh/vitalis.
 
 - Final handoff: requested source PR is open; no automatic merge. Checkpoint publication is recorded by the following documentation commit. Private runtime/configuration remains outside Git.
+
+- Portability task resumed 2026-12-08T01:10:13Z; branch feat/local-verified-research, inspected base f0dca1b8c612a385d70f13ecc7dc28d769fc9b81. User requests Linux and macOS compatibility and updated PRs. Preserve previous fixes and unrelated edits. Audit: Linux-only systemd app helper, bwrap-only coding smoke, mandatory thermal-run instructions, globally capped Next build workers and missing automatic Mac checks. Plan: OS-specific service adapters, isolated Docker Desktop coding check, platform-aware guidance/build limits, and native Mac CI for affected paths. Add focused regressions before fixes; no new full local suite requested/run. Next implement and test root platform adapters, then update app CI/docs and PRs.
+
+- Portability checkpoint 2026-12-08T01:31:47Z: production model/research behavior is OS-independent and unchanged. Added native Linux/macOS offline CI and common foreground setup docs. Focused Linux config/doctor/web-security 52 passed. Workflow YAML parsed with read-only token. Native Mac CI and requested final full Linux/Qwen runs pending. Next push reviewed CI/docs and collect results.

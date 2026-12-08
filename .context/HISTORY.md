@@ -1,5 +1,10 @@
 # Work history
 
+## 2026-12-08T01:31:47Z — native two-OS regression checks added
+- Branch/base: feat/local-verified-research / f0dca1b8c612a385d70f13ecc7dc28d769fc9b81. Changed .github/workflows/portability.yml and docs/SEARCH.md; production model/research behavior unchanged.
+- Verification: Linux focused config/doctor/web-security 52 passed; YAML parsed/read-only permissions checked. Native Mac and final Linux/Qwen checks pending.
+- Next: push existing PR update and collect native CI; no merge.
+
 ## 2026-12-07T14:25:58Z — requested PR opened
 - Branch/base: feat/local-verified-research / 12d26adc716dce8c0470685e082282494b3f1647. Tested source commit pushed; PR https://github.com/chandraprvkvsh/vitalis/pull/1 is open.
 - Changed: checkpoint publication metadata only; source/test results unchanged. No tests repeated for documentation-only handoff. Private configuration excluded; no automatic merge.
