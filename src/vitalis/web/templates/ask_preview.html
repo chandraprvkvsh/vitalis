@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block body %}
+{% for card in cards %}{{ m.safety_card(card) }}{% endfor %}
+<h2>{{ copy.ask_preview_heading }}</h2>
+<p class="exact-query">{{ shown }}</p>
+<p>Names, dates and other details were left out. Nothing is sent until you press Send.</p>
+<form method="post" action="/ask/send" class="inline">
+{{ m.csrf() }}
+<input type="hidden" name="token" value="{{ token }}">
+<button type="submit">Send</button>
+</form>
+<form method="post" action="/ask/cancel" class="inline">
+{{ m.csrf() }}
+<input type="hidden" name="token" value="{{ token }}">
+<button type="submit">Cancel</button>
+</form>
+{% endblock %}

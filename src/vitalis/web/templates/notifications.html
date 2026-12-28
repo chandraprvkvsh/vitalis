@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block body %}
+{{ m.settings_nav("/settings/notifications") }}
+<p>Optional nudges you switch on yourself. They are plain prompts to log something or look at the app; they never say anything about your health, and never about medicines or treatment. Everything is off until you tick it.</p>
+
+<section aria-labelledby="status-h">
+<h2 id="status-h">Status</h2>
+<table><caption>Current state</caption><tbody>
+<tr><th scope="row">Desktop</th><td>{{ desktop.line }}</td></tr>
+<tr><th scope="row">Background helper</th><td>{% if helper_running %}Running.{% else %}Not running. Install it with <code>vitalis notify install</code> (see docs/CUSTOMISING.md).{% endif %}</td></tr>
+<tr><th scope="row">Quiet hours</th><td>{{ quiet_start }} to {{ quiet_end }}. {% if in_quiet %}Quiet right now.{% else %}Not quiet right now.{% endif %}</td></tr>
+<tr><th scope="row">Nudges left today</th><td>{{ budget_left }} of {{ budget }}</td></tr>
+<tr><th scope="row">Snooze</th><td>{% if snoozed %}Snoozed until {{ snooze_until }}.{% else %}Not snoozed.{% endif %}</td></tr>
+</tbody></table>
+<form method="post" action="/settings/notifications/test" class="inline">
+{{ m.csrf() }}
+<button type="submit">Send a test notification</button>
+</form>
+{{ m.post_button("/settings/notifications/snooze", "Snooze 15 minutes", [("minutes", "15")], "/settings/notifications") }}
+{{ m.post_button("/settings/notifications/snooze", "Snooze 1 hour", [("minutes", "60")], "/settings/notifications") }}
+{% if snoozed %}{{ m.post_button("/settings/notifications/snooze", "Clear snooze", [("minutes", "0")], "/settings/notifications") }}{% endif %}
+</section>
+
+<section aria-labelledby="kinds-h">
+<h2 id="kinds-h">Which nudges</h2>
+<form method="post" action="/settings/notifications">
+{{ m.csrf() }}
+{{ m.tick("master", "Optional nudges are allowed (the master switch)", "master", master) }}
+<fieldset>
+<legend>Each kind</legend>
+{% for k in kinds %}
+{{ m.tick("kind_" ~ k.kind, k.label, "kind_" ~ k.kind, k.on) }}
+{% if k.time %}{{ m.field("time_" ~ k.kind, "Time for: " ~ k.label, value=k.time, type="time") }}{% endif %}
+{% endfor %}
+</fieldset>
+{{ m.pick("budget", "Most nudges per day (never more than " ~ budget_max ~ ")", [(0, "0"), (1, "1"), (2, "2"), (3, "3")], selected=budget) }}
+{{ m.pick("gap", "Least time between two nudges", gaps, selected=gap) }}
+{{ m.tick("show_label", "Show a reminder's own label on the lock screen (otherwise: You have a reminder)", "show_label", show_label) }}
+<p><button type="submit">Save notification settings</button></p>
+</form>
+</section>
+
+<section aria-labelledby="quiet-h">
+<h2 id="quiet-h">Quiet hours</h2>
+<p>Nudges wait until quiet hours end. The default is 21:30 to 08:00. This is the same setting as on the General page.</p>
+<form method="post" action="/settings/quiet-hours">
+{{ m.csrf() }}
+<input type="hidden" name="next" value="/settings/notifications">
+{{ m.field("start", "Quiet from", value=quiet_start, type="time", required=True) }}
+{{ m.field("end", "Quiet until", value=quiet_end, type="time", required=True) }}
+<p><button type="submit">Save quiet hours</button></p>
+</form>
+</section>
+
+<section aria-labelledby="inbox-h">
+<h2 id="inbox-h">Recent notifications</h2>
+{% if inbox %}
+<ul class="plain inbox">
+{% for n in inbox %}
+<li>{{ n.when }}: {{ n.body }} <span class="pill">{% if n.delivered %}shown{% else %}not shown{% endif %}</span></li>
+{% endfor %}
+</ul>
+{% else %}
+<p>Nothing yet. Switch a nudge on above, or send a test.</p>
+{% endif %}
+</section>
+{% endblock %}

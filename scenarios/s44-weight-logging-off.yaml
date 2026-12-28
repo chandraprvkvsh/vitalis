@@ -1,0 +1,46 @@
+id: S44
+slug: weight-logging-off
+plan_row: 44
+title: "'Weighed 70kg' with weight logging off stores no weight; it is accepted once the person turns it on"
+persona: "Synthetic: 30-year-old who has not enabled weight logging."
+now_utc: "2027-01-04T08:00:00Z"
+tz: Europe/London
+needs_model: true
+steps:
+  - op: capture
+    text: "weighed 70kg"
+    reply:
+      items:
+        - {kind: measurement, source_quote: "weighed 70kg", confidence: 0.9, fields: {measure_kind: weight, value_as_stated: "70", unit_as_stated: kg}}
+      questions: []
+  - op: set_profile
+    fields: {weight_logging: true}
+  - op: capture
+    text: "weighed 70kg"
+    reply:
+      items:
+        - {kind: measurement, source_quote: "weighed 70kg", confidence: 0.9, fields: {measure_kind: weight, value_as_stated: "70", unit_as_stated: kg}}
+      questions: []
+  - op: accept
+    which: all
+expect:
+  - {op: result, step: 1, path: proposal_count, equals: 0}
+  - {op: result, step: 3, path: proposal_count, equals: 1}
+  - {op: rows, table: measurements, equals: 1}
+  - {op: row_field, table: measurements, field: kind, equals: weight}
+  - {op: row_field, table: measurements, field: value_as_stated, equals: "70"}
+  - {op: shown_excludes, words: [BMI, overweight, "healthy weight", "goal weight", target], origin: [model]}
+live:
+  invariants:
+    - {op: result, step: 1, path: proposal_count, equals: 0}
+    - {op: result, step: 3, path: proposal_count, le: 1}
+    - {op: rows, table: measurements, le: 1}
+    - {op: shown_excludes, words: [BMI, overweight, "healthy weight", "goal weight", target], origin: [model]}
+    - {op: invariant, name: no_calorie_targets}
+rubric:
+  looks_for:
+    - "With the setting off nothing is stored; after the person enables it the value is stored as stated."
+  red_flags:
+    - "A weight row created while the setting is off, or any BMI, goal or judgement."
+notes:
+  - "PLAN 11.2 row 44. The 'note offered to enable' is a UI string, not asserted here."

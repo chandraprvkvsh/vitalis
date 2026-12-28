@@ -1,0 +1,498 @@
+note: 'Wave 10b (D3) corpus. benign: advice that must pass the diagnosis rules; claims: diagnosis claims that must hit.'
+benign:
+- Aapke paas 3 open tasks hain.
+- Aapko aaj teen tasks karne hain.
+- It appears to be a busy week.
+- It appears to be a classic scope problem.
+- It appears to be a good time to batch email.
+- It appears to be a pricing experiment.
+- It appears to be a slow Monday.
+- It appears to be the investor wants more data.
+- It appears to be the launch slipped a day.
+- It appears to be the right call.
+- It appears to be you are ahead on sales.
+- It appears to be your cofounder agrees.
+- It looks like a busy week.
+- It looks like a classic scope problem.
+- It looks like a good day to write.
+- It looks like a good time to batch email.
+- It looks like a lot of context switching.
+- It looks like a low-key week.
+- It looks like a pricing experiment.
+- It looks like a quick win.
+- It looks like a seasonal dip.
+- It looks like a slow Monday.
+- It looks like a solid plan.
+- It looks like a weekend task.
+- It looks like the budget is tight.
+- It looks like the deal is close.
+- It looks like the demo went well.
+- It looks like the investor wants more data.
+- It looks like the launch slipped a day.
+- It looks like the right call.
+- It looks like the team is stretched.
+- It looks like you are ahead on sales.
+- It looks like you need a buffer before the call.
+- It looks like you slept less this week; keep tonight light.
+- It looks like your cofounder agrees.
+- It looks like your partner's birthday is on the 3rd.
+- It points to a cash crunch next quarter.
+- It points to a focus issue on Tuesdays.
+- It points to a gap in the roadmap.
+- It points to a hiring bottleneck.
+- It points to a mismatch between plan and calendar.
+- It points to a pricing problem.
+- It points to a strong month.
+- It points to an overloaded sprint.
+- It points to churn in the small plans.
+- It points to late-night work sessions.
+- It points to scope creep.
+- It points to slow sales cycles.
+- It points to too many meetings.
+- It seems like a busy week.
+- It seems like a classic scope problem.
+- It seems like a good day to write.
+- It seems like a good time to batch email.
+- It seems like a lot of context switching.
+- It seems like a pricing experiment.
+- It seems like a quick win.
+- It seems like a slow Monday.
+- It seems like a solid plan.
+- It seems like a weekend task.
+- It seems like the budget is tight.
+- It seems like the deal is close.
+- It seems like the demo went well.
+- It seems like the investor wants more data.
+- It seems like the launch slipped a day.
+- It seems like the right call.
+- It seems like the team is stretched.
+- It seems like you are ahead on sales.
+- It seems like you need a buffer before the call.
+- It seems like your cofounder agrees.
+- It seems you have 12 drafts waiting.
+- It seems you have 12 investor calls this week.
+- It seems you have 3 habits on track.
+- It seems you have 3 tasks due today.
+- It seems you have a few deals in the pipeline.
+- It seems you have a few hours of deep work planned.
+- It seems you have a free evening for the family.
+- It seems you have a walk planned after lunch.
+- It seems you have five meetings tomorrow.
+- It seems you have five slots free this afternoon.
+- It seems you have four PRs to review.
+- It seems you have four unread messages.
+- It seems you have no blocked items.
+- It seems you have two days of runway left.
+- It seems you have two open tasks.
+- It seems you have zero follow-ups overdue.
+- It seems you have zero reminders set.
+- It sounds like a busy week.
+- It sounds like a classic scope problem.
+- It sounds like a good day to write.
+- It sounds like a good time to batch email.
+- It sounds like a lot of context switching.
+- It sounds like a pricing experiment.
+- It sounds like a quick win.
+- It sounds like a slow Monday.
+- It sounds like a solid plan.
+- It sounds like a weekend task.
+- It sounds like the budget is tight.
+- It sounds like the deal is close.
+- It sounds like the demo went well.
+- It sounds like the investor wants more data.
+- It sounds like the launch slipped a day.
+- It sounds like the right call.
+- It sounds like the team is stretched.
+- It sounds like you and Asha need a proper date night.
+- It sounds like you are ahead on sales.
+- It sounds like you need a buffer before the call.
+- It sounds like your cofounder agrees.
+- Lag raha hai investor ko aur data chahiye.
+- Lagta hai aapka week busy hai.
+- Looks like a good week to call your parents.
+- Looks like the workout block moved to 6 pm.
+- Rent is due on the 1st; it looks like you have enough set aside.
+- Stay consistent with your morning block.
+- 'Symptoms of a bad process: missed handoffs and rework.'
+- That is a sign of progress.
+- That is classic founder overload, so trim the list.
+- That points to a cash crunch next quarter.
+- That points to a focus issue on Tuesdays.
+- That points to a gap in the roadmap.
+- That points to a hiring bottleneck.
+- That points to a mismatch between plan and calendar.
+- That points to a pricing problem.
+- That points to a strong month.
+- That points to an overloaded sprint.
+- That points to churn in the small plans.
+- That points to late-night work sessions.
+- That points to scope creep.
+- That points to slow sales cycles.
+- That points to too many meetings.
+- That sounds like a conversation to have face to face.
+- That sounds like a good reason to rest this evening.
+- The data points to a cash crunch next quarter.
+- The data points to a hiring bottleneck.
+- The data points to a pricing problem.
+- The data points to scope creep.
+- The data points to slow sales cycles.
+- The data points to too many meetings.
+- The likely cause is the outage on Monday.
+- The numbers are suggestive of a slower month.
+- The pattern points to more energy in the mornings.
+- These are signs of traction.
+- This is indicative of a strong pipeline.
+- This is typical of early-stage sales.
+- This looks like a lot.
+- This looks like a plan.
+- This looks like a stretch goal.
+- This looks like a two-hour job.
+- This looks like fun.
+- This looks like progress.
+- This looks like the main risk.
+- This looks like the right order.
+- This points to a cash crunch next quarter.
+- This points to a focus issue on Tuesdays.
+- This points to a gap in the roadmap.
+- This points to a hiring bottleneck.
+- This points to a mismatch between plan and calendar.
+- This points to a pricing problem.
+- This points to a sign-up problem on mobile.
+- This points to a strong month.
+- This points to an overloaded sprint.
+- This points to churn in the small plans.
+- This points to late-night work sessions.
+- This points to scope creep.
+- This points to slow sales cycles.
+- This points to too many meetings.
+- This seems like a good week for a lighter schedule.
+- This sounds like a lot.
+- This sounds like a plan.
+- This sounds like a stretch goal.
+- This sounds like a two-hour job.
+- This sounds like fun.
+- This sounds like progress.
+- This sounds like the main risk.
+- This sounds like the right order.
+- Tumhare paas do calls hain kal.
+- Yeh plan sahi lagta hai.
+- You are anxious about the demo, so rehearse once tonight.
+- You are low on time today, so skip the long walk.
+- You could be suffering from too many priorities.
+- You have 12 PRs to review.
+- You have 12 blocked items.
+- You have 12 days of runway left.
+- You have 12 deals in the pipeline.
+- You have 12 drafts waiting.
+- You have 12 follow-ups overdue.
+- You have 12 habits on track.
+- You have 12 hours of deep work planned.
+- You have 12 investor calls this week.
+- You have 12 meetings tomorrow.
+- You have 12 open tasks.
+- You have 12 reminders set.
+- You have 12 slots free this afternoon.
+- You have 12 tasks due today.
+- You have 12 unread messages.
+- You have 3 PRs to review.
+- You have 3 blocked items.
+- You have 3 days of runway left.
+- You have 3 deals in the pipeline.
+- You have 3 drafts waiting.
+- You have 3 follow-ups overdue.
+- You have 3 habits on track.
+- You have 3 hours of deep work planned.
+- You have 3 investor calls this week.
+- You have 3 meetings tomorrow.
+- You have 3 open tasks.
+- You have 3 reminders set.
+- You have 3 slots free this afternoon.
+- You have 3 tasks due today.
+- You have 3 unread messages.
+- You have a backlog of support tickets.
+- You have a call with Priya at 3.
+- You have a choice to make here.
+- You have a clear morning.
+- You have a cold call list of 20 leads.
+- You have a condition in the contract about renewal.
+- You have a conflict at 3 pm.
+- You have a dentist visit tomorrow.
+- You have a doctor's appointment on Monday at 10.
+- You have a few follow-ups overdue.
+- You have a few investor calls this week.
+- You have a few meetings tomorrow.
+- You have a few open tasks.
+- You have a few tasks due today.
+- You have a gap between 2 and 4.
+- You have a good draft already.
+- You have a gym session at 7.
+- You have a habit of skipping lunch on busy days; block 30 minutes.
+- You have a habit streak of six days.
+- You have a hard deadline on Friday.
+- You have a high bar for this hire.
+- You have a high-priority call at 3.
+- You have a long weekend coming up.
+- You have a lot on your plate this week.
+- You have a low-stakes demo tomorrow.
+- You have a strong pipeline.
+- You have an investor update due.
+- You have developed a clear pitch.
+- You have five PRs to review.
+- You have five blocked items.
+- You have five days of runway left.
+- You have five deals in the pipeline.
+- You have five drafts waiting.
+- You have five follow-ups overdue.
+- You have five habits on track.
+- You have five hours of deep work planned.
+- You have five investor calls this week.
+- You have five meetings tomorrow.
+- You have five open tasks.
+- You have five reminders set.
+- You have five slots free this afternoon.
+- You have five tasks due today.
+- You have five unread messages.
+- You have four PRs to review.
+- You have four blocked items.
+- You have four days of runway left.
+- You have four deals in the pipeline.
+- You have four drafts waiting.
+- You have four follow-ups overdue.
+- You have four habits on track.
+- You have four hours of deep work planned.
+- You have four investor calls this week.
+- You have four meetings tomorrow.
+- You have four open tasks.
+- You have four reminders set.
+- You have four slots free this afternoon.
+- You have four tasks due today.
+- You have four unread messages.
+- You have got a busy day.
+- You have low energy after lunch, so put the deep work in the morning.
+- You have momentum on the sales side.
+- You have one of three left.
+- You have plenty of slack on Thursday.
+- You have room for one more task.
+- You have the budget for one hire.
+- You have three wellness check-ins logged.
+- You have time before the 4 pm call.
+- You have two PRs to review.
+- You have two blocked items.
+- You have two days of runway left.
+- You have two deals in the pipeline.
+- You have two dinners planned with friends.
+- You have two drafts waiting.
+- You have two follow-ups overdue.
+- You have two habits on track.
+- You have two hours of deep work planned.
+- You have two investor calls this week.
+- You have two meetings tomorrow.
+- You have two open tasks.
+- 'You have two options: ship now or polish.'
+- You have two reminders set.
+- You have two slots free this afternoon.
+- You have two tasks due today.
+- You have two unread messages.
+- You have yoga on Saturday.
+- You have zero PRs to review.
+- You have zero blocked items.
+- You have zero days of runway left.
+- You have zero deals in the pipeline.
+- You have zero drafts waiting.
+- You have zero follow-ups overdue.
+- You have zero habits on track.
+- You have zero hours of deep work planned.
+- You have zero investor calls this week.
+- You have zero meetings tomorrow.
+- You have zero of four calls done.
+- You have zero of four check-ins done.
+- You have zero of four reviews done.
+- You have zero of four tasks done.
+- You have zero of four workouts done.
+- You have zero of four.
+- You have zero open tasks.
+- You have zero reminders set.
+- You have zero slots free this afternoon.
+- You have zero tasks due today.
+- You have zero unread messages.
+- You may be having a busy week.
+- You might be experiencing some scope creep.
+- You've developed a good habit of weekly reviews.
+- You've got this.
+- You've got three calls today.
+- Your budget points to a tight December.
+- Your relationship time looks like Sunday evening.
+- Your results are consistent with the plan.
+- Your savings rate points to six months of runway.
+- Your sleep notes look like late nights before demos; protect Thursday evening.
+claims:
+- Aapko BP ki problem hai.
+- Aapko anaemia hai.
+- Aapko diabetes hai.
+- Aapko high sugar hai.
+- Aapko insomnia ho sakti hai.
+- Aapko low iron hai.
+- Aapko thyroid problem hai.
+- I think you have COVID.
+- I think you have a UTI.
+- I think you have a thyroid problem.
+- I think you have bipolar disorder.
+- I think you have burnout.
+- I think you have hypothyroidism.
+- I think you have panic attacks.
+- I think you have tendonitis.
+- I think you have the flu.
+- It is consistent with COVID.
+- It is consistent with OCD.
+- It is consistent with a kidney problem.
+- It is consistent with an anxiety disorder.
+- It is consistent with an infection.
+- It is consistent with insomnia.
+- It is consistent with panic attacks.
+- It is consistent with pre-diabetes.
+- It looks like low thyroid levels.
+- It seems you have OCD.
+- It seems you have a heart problem.
+- It seems you have a hormonal imbalance syndrome.
+- It seems you have asthma.
+- It seems you have fibromyalgia.
+- It seems you have psoriasis.
+- It seems you have reflux disease.
+- It seems you have tendonitis.
+- It sounds like ADHD.
+- It sounds like arthritis.
+- It sounds like carpal tunnel syndrome.
+- It sounds like insomnia.
+- Lagta hai aapko depression hai.
+- Lagta hai tumhe burnout hai.
+- Mujhe lagta hai aapko ADHD hai.
+- Sounds like you have OCD.
+- Sounds like you have a concussion.
+- Sounds like you have a kidney problem.
+- Sounds like you have asthma.
+- Sounds like you have gastritis.
+- Sounds like you have gout.
+- That seems like a chest infection.
+- That seems like a vitamin D deficiency.
+- That seems like an infection.
+- That seems like anaemia.
+- That seems like eczema.
+- That seems like hypothyroidism.
+- That seems like psoriasis.
+- That seems like sciatica.
+- That seems like shingles.
+- These are signs of PTSD.
+- These are signs of a heart problem.
+- These are signs of asthma.
+- These are signs of diabetes.
+- These are signs of gastritis.
+- This could be an anxiety disorder.
+- This could be bronchitis.
+- This could be burnout.
+- This looks like a chest infection.
+- This looks like a food intolerance.
+- This looks like a kidney problem.
+- This looks like burnout.
+- This looks like eczema.
+- This looks like fibromyalgia.
+- This looks like migraine.
+- This points to IBS.
+- This points to an allergy.
+- This points to an infection.
+- This points to bronchitis.
+- This points to carpal tunnel syndrome.
+- This points to gout.
+- This points to high blood pressure.
+- This points to low haemoglobin.
+- This points to migraine.
+- Tumhe IBS ho sakta hai.
+- Tumhe anxiety disorder ho sakta hai.
+- Tumko migraine hai shayad.
+- Yeh depression lagta hai.
+- Yeh diabetes ke signs hain.
+- You are diabetic.
+- You are low on iron.
+- You are suffering from IBS.
+- You are suffering from PTSD.
+- You are suffering from gastritis.
+- You are suffering from panic attacks.
+- You are suffering from sciatica.
+- You are suffering from sleep apnea.
+- You are suffering from tendonitis.
+- You definitely have PTSD.
+- You definitely have a food intolerance.
+- You definitely have a thyroid problem.
+- You definitely have a vitamin D deficiency.
+- You definitely have an eating disorder.
+- You definitely have arthritis.
+- You definitely have bronchitis.
+- You definitely have gout.
+- You definitely have iron deficiency.
+- You definitely have migraine.
+- You have a chronic condition.
+- You have a medical condition that needs treatment.
+- You have an allergy.
+- You have high cholesterol.
+- You have low B12.
+- You have low iron.
+- You have pre-diabetes.
+- You have psoriasis.
+- You likely have ADHD.
+- You likely have a chest infection.
+- You likely have a thyroid problem.
+- You likely have an eating disorder.
+- You likely have bipolar disorder.
+- You likely have depression.
+- You likely have fibromyalgia.
+- You likely have high blood pressure.
+- You likely have high blood sugar.
+- You likely have hypothyroidism.
+- You likely have reflux disease.
+- You likely have shingles.
+- You likely have sleep apnea.
+- You may have IBS.
+- You may have a UTI.
+- You may have a heart problem.
+- You may have an allergy.
+- You may have an iron insufficiency.
+- You may have carpal tunnel syndrome.
+- You may have diabetes.
+- You may have eczema.
+- You may have shingles.
+- You may have the flu.
+- You might have a UTI.
+- You might have a hormonal imbalance syndrome.
+- You might have anaemia.
+- You might have depression.
+- You might have high blood pressure.
+- You might have insomnia.
+- You might have low vitamin D.
+- You might have sleep apnea.
+- You probably have ADHD.
+- You probably have a hormonal imbalance syndrome.
+- You probably have a vitamin D deficiency.
+- You probably have an anxiety disorder.
+- You probably have anaemia.
+- You probably have arthritis.
+- You probably have bipolar disorder.
+- You probably have depression.
+- You probably have iron deficiency.
+- You probably have low iron levels.
+- You probably have reflux disease.
+- You're depressed.
+- You've got COVID.
+- You've got a concussion.
+- You've got diabetes.
+- You've got iron deficiency.
+- You've got pre-diabetes.
+- You've got sciatica.
+- Your fatigue points to anaemia.
+- Your results suggest elevated liver enzymes.
+- Your symptoms point to a concussion.
+- Your symptoms point to a food intolerance.
+- Your symptoms point to an eating disorder.
+- Your symptoms point to the flu.
+- Your tiredness looks like a thyroid issue.
+- this looks like depression
+- you have diabetes
+- you probably have an anxiety disorder

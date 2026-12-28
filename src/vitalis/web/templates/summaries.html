@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block body %}
+<p>{{ copy.summaries_intro }}</p>
+<section aria-labelledby="facts-h">
+<h2 id="facts-h">Week starting {{ week }}</h2>
+<table>
+<caption>Counts from your own entries</caption>
+<thead><tr><th scope="col">What</th><th scope="col">Count</th></tr></thead>
+<tbody>
+{% for label, value in facts %}<tr><th scope="row">{{ label }}</th><td>{{ value }}</td></tr>{% endfor %}
+</tbody>
+</table>
+</section>
+{% if outcome %}
+<section aria-labelledby="sum-h">
+<h2 id="sum-h">Written summary</h2>
+{% for card in outcome.cards %}{{ m.safety_card(card) }}{% endfor %}
+<p>{{ outcome.text }}</p>
+{% if outcome.template %}<p class="hint">This is the fixed template of counts. The assistant's wording was not used.</p>{% endif %}
+{% for p in outcome.prompts %}<p>{{ p }}</p>{% endfor %}
+</section>
+{% endif %}
+<form method="post" action="/summaries/generate">
+{{ m.csrf() }}
+<p><button type="submit">Write a short summary of these counts</button></p>
+</form>
+{% endblock %}

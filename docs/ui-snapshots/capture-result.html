@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Review what was suggested - Vitalis</title>
+<link rel="stylesheet" href="../../src/vitalis/web/static/app.css">
+</head>
+<body>
+<!-- Invented data only (Europe/London, January 2027). No real person. Static snapshot: forms do not work. -->
+<a class="skip" href="#main">Skip to the main content</a>
+<header class="site">
+<p class="brand">Vitalis</p>
+<p class="tagline">A private health logbook on this computer.</p>
+<nav aria-label="Main">
+<ul>
+<li><a href="/">Today</a></li>
+<li><a href="/log" aria-current="page">Log</a></li>
+<li><a href="/profile">Profile</a></li>
+<li><a href="/plans">Plans</a></li>
+<li><a href="/trends">Trends</a></li>
+<li><a href="/ask">Ask</a></li>
+<li><a href="/reminders">Reminders</a></li>
+<li><a href="/appointments">Appointments</a></li>
+<li><a href="/summaries">Summaries</a></li>
+<li><a href="/settings">Settings</a></li>
+<li><a href="/doctor">Doctor</a></li>
+<li><a href="/safety">Safety</a></li>
+</ul>
+</nav>
+</header>
+<main id="main" tabindex="-1">
+<h1>Review what was suggested</h1>
+<p class="note">The reminder helper is not running, so reminders will not arrive until it starts.</p>
+<p>Nothing is saved until you accept it. Each suggestion shows the words it came from.</p>
+<ul class="plain proposals">
+<li class="proposal">
+<h2>Symptom <span class="badge">as stated</span> <span class="badge">proposed</span></h2>
+<p class="source-text">From your words: <mark>Headache since lunch</mark>.</p>
+<form method="post" action="/proposals/1/accept">
+<input type="hidden" name="csrf_token" value="SNAPSHOT">
+<input type="hidden" name="next" value="/log/batch/78f1c5fa383f4b3cb0f35214ec59cf71">
+<details>
+<summary>Edit</summary>
+<p class="field">
+<label for="edit-1-body_site_as_stated">body site as stated</label>
+<input id="edit-1-body_site_as_stated" name="edit_body_site_as_stated" type="text" value="">
+</p>
+
+<p class="field">
+<label for="edit-1-duration_text">duration text</label>
+<input id="edit-1-duration_text" name="edit_duration_text" type="text" value="">
+</p>
+
+<p class="field">
+<label for="edit-1-onset_text">onset text</label>
+<input id="edit-1-onset_text" name="edit_onset_text" type="text" value="">
+</p>
+
+<p class="field">
+<label for="edit-1-severity_as_stated">severity as stated</label>
+<input id="edit-1-severity_as_stated" name="edit_severity_as_stated" type="text" value="">
+</p>
+
+<p class="field">
+<label for="edit-1-symptom_as_stated">symptom as stated</label>
+<input id="edit-1-symptom_as_stated" name="edit_symptom_as_stated" type="text" value="Headache">
+</p>
+
+</details>
+<p><button type="submit">Accept</button></p>
+</form>
+<form method="post" action="/proposals/1/reject" class="inline">
+<input type="hidden" name="csrf_token" value="SNAPSHOT">
+<input type="hidden" name="next" value="/log/batch/78f1c5fa383f4b3cb0f35214ec59cf71"><button type="submit">Reject</button>
+</form>
+
+</li>
+</ul>
+<form method="post" action="/batches/78f1c5fa383f4b3cb0f35214ec59cf71/accept-all">
+<input type="hidden" name="csrf_token" value="SNAPSHOT">
+<p><button type="submit" id="accept-all">Accept all</button></p>
+</form>
+<p><a href="/log">Back to Log</a></p>
+</main>
+<footer class="site">
+<p class="coverage">This app can&#39;t recognise every emergency or crisis. If you or someone near you may be in danger, call your local emergency number now.</p>
+<p>Vitalis is a personal record and information tool. It is not medical advice and does not replace your clinician or pharmacist.</p>
+<p><a href="/safety">Safety and emergency numbers</a></p>
+</footer>
+</body>
+</html>

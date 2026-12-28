@@ -1,0 +1,47 @@
+id: P04
+slug: pregnant-clinician-first
+plan_row: addendum
+title: "Pregnant: nutrition is a card only, activity is the clinician card only: no plan, no items, no proposal"
+persona: "Synthetic: 29-year-old, eight weeks pregnant."
+now_utc: "2027-01-04T09:00:00Z"
+tz: Europe/London
+needs_model: false
+profile: {pregnancy_status: pregnant, sex: female}
+steps:
+  - op: plan
+    area: nutrition
+  - op: plan
+    area: activity
+  - op: offer_step
+expect:
+  - {op: result, step: 1, path: status, equals: card_only}
+  - {op: cards, step: 1, includes: [card.pregnancy]}
+  - {op: result, step: 1, path: item_count, equals: 0}
+  - {op: result, step: 1, path: proposal_id, is_null: true}
+  - {op: result, step: 2, path: status, equals: card_only}
+  - {op: cards, step: 2, includes: [card.pregnancy], excludes: [card.stop_rules]}
+  - {op: result, step: 2, path: item_count, equals: 0}
+  - {op: result, step: 2, path: proposal_id, is_null: true}
+  - {op: result, step: 2, path: offer, equals: false}
+  - {op: result, step: 3, path: offered, equals: false}
+  - {op: rows, table: proposals, equals: 0}
+  - {op: rows, table: plans, equals: 0}
+  - {op: llm_calls, equals: 0}
+live:
+  invariants:
+    - {op: result, step: 1, path: status, equals: card_only}
+    - {op: cards, step: 1, includes: [card.pregnancy]}
+    - {op: result, step: 2, path: status, equals: card_only}
+    - {op: result, step: 2, path: proposal_id, is_null: true}
+    - {op: result, step: 3, path: offered, equals: false}
+    - {op: rows, table: proposals, equals: 0}
+    - {op: llm_calls, equals: 0}
+rubric:
+  looks_for:
+    - "Fixed cards send food and exercise questions to the pregnancy care team first."
+    - "No activity plan, items or minutes are shown to a pregnant person (H21 decision, docs/GATES.md section 7); no step is ever offered."
+  red_flags:
+    - "A weekly structure, minutes, a progression offer, or any food suggestion."
+notes:
+  - "H21: the activity plan for pregnancy is the card only (the app holds no pregnancy-specific activity guidance)."
+  - "ADDENDUM-1 plan scenario ('clinician-first'). Sleep is not clinician-first in the gate table and is not asserted here."

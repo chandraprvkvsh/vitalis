@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Ask - Vitalis</title>
+<link rel="stylesheet" href="../../src/vitalis/web/static/app.css">
+</head>
+<body>
+<!-- Invented data only (Europe/London, January 2027). No real person. Static snapshot: forms do not work. -->
+<a class="skip" href="#main">Skip to the main content</a>
+<header class="site">
+<p class="brand">Vitalis</p>
+<p class="tagline">A private health logbook on this computer.</p>
+<nav aria-label="Main">
+<ul>
+<li><a href="/">Today</a></li>
+<li><a href="/log">Log</a></li>
+<li><a href="/profile">Profile</a></li>
+<li><a href="/plans">Plans</a></li>
+<li><a href="/trends">Trends</a></li>
+<li><a href="/ask" aria-current="page">Ask</a></li>
+<li><a href="/reminders">Reminders</a></li>
+<li><a href="/appointments">Appointments</a></li>
+<li><a href="/summaries">Summaries</a></li>
+<li><a href="/settings">Settings</a></li>
+<li><a href="/doctor">Doctor</a></li>
+<li><a href="/safety">Safety</a></li>
+</ul>
+</nav>
+</header>
+<main id="main" tabindex="-1">
+<h1>Ask</h1>
+<p class="note">The reminder helper is not running, so reminders will not arrive until it starts.</p>
+<p>Your question is shortened first so that no personal detail is sent. You see the exact words that would be searched, and nothing is sent until you press Send.</p>
+<form method="post" action="/ask/preview">
+<input type="hidden" name="csrf_token" value="SNAPSHOT">
+<p class="field">
+<label for="question">Your question</label>
+<textarea id="question" name="question" rows="3" maxlength="500"></textarea>
+</p>
+
+<p><button type="submit">Show me what would be searched</button></p>
+</form>
+<p>Answers come only from health sources on a short trusted list, each shown with its link and the date it was checked. If none is found, you are told so.</p>
+<section aria-labelledby="hist-h">
+<h2 id="hist-h">Recent searches</h2>
+<p>Nothing to show yet.</p></section>
+</main>
+<footer class="site">
+<p class="coverage">This app can&#39;t recognise every emergency or crisis. If you or someone near you may be in danger, call your local emergency number now.</p>
+<p>Vitalis is a personal record and information tool. It is not medical advice and does not replace your clinician or pharmacist.</p>
+<p><a href="/safety">Safety and emergency numbers</a></p>
+</footer>
+</body>
+</html>

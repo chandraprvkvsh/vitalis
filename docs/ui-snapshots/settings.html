@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Settings - Vitalis</title>
+<link rel="stylesheet" href="../../src/vitalis/web/static/app.css">
+</head>
+<body>
+<!-- Invented data only (Europe/London, January 2027). No real person. Static snapshot: forms do not work. -->
+<a class="skip" href="#main">Skip to the main content</a>
+<header class="site">
+<p class="brand">Vitalis</p>
+<p class="tagline">A private health logbook on this computer.</p>
+<nav aria-label="Main">
+<ul>
+<li><a href="/">Today</a></li>
+<li><a href="/log">Log</a></li>
+<li><a href="/profile">Profile</a></li>
+<li><a href="/plans">Plans</a></li>
+<li><a href="/trends">Trends</a></li>
+<li><a href="/ask">Ask</a></li>
+<li><a href="/reminders">Reminders</a></li>
+<li><a href="/appointments">Appointments</a></li>
+<li><a href="/summaries">Summaries</a></li>
+<li><a href="/settings" aria-current="page">Settings</a></li>
+<li><a href="/doctor">Doctor</a></li>
+<li><a href="/safety">Safety</a></li>
+</ul>
+</nav>
+</header>
+<main id="main" tabindex="-1">
+<h1>Settings</h1>
+<p class="note">The reminder helper is not running, so reminders will not arrive until it starts.</p>
+<p>Settings stay on this computer.</p>
+<section aria-labelledby="quiet-h">
+<h2 id="quiet-h">Quiet hours</h2>
+<p>Reminders you set yourself still arrive. Optional nudges stay quiet during these hours.</p>
+<form method="post" action="/settings/quiet-hours">
+<input type="hidden" name="csrf_token" value="SNAPSHOT">
+<p class="field">
+<label for="start">Quiet from</label>
+<input id="start" name="start" type="time" value="21:30" required>
+</p>
+
+<p class="field">
+<label for="end">Quiet until</label>
+<input id="end" name="end" type="time" value="08:00" required>
+</p>
+
+<p><button type="submit">Save quiet hours</button></p>
+</form>
+<p>Now set: 21:30 to 08:00.</p>
+</section>
+<section aria-labelledby="nudge-h">
+<h2 id="nudge-h">Nudges and reminder text</h2>
+<form method="post" action="/settings/nudges">
+<input type="hidden" name="csrf_token" value="SNAPSHOT">
+<p class="field">
+<label for="budget">Optional nudges per day (never more than 3)</label>
+<select id="budget" name="budget">
+<option value="0">0</option>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3" selected>3</option>
+</select>
+</p>
+
+<p class="field check"><input id="nudge_log_today" name="nudge_log_today" type="checkbox" value="1"> <label for="nudge_log_today">Remind me to log today</label></p>
+
+<p class="field check"><input id="nudge_weekly_summary" name="nudge_weekly_summary" type="checkbox" value="1"> <label for="nudge_weekly_summary">Tell me when a weekly summary is ready</label></p>
+
+<p class="field check"><input id="nudge_daily_actions" name="nudge_daily_actions" type="checkbox" value="1"> <label for="nudge_daily_actions">Tell me when today&#39;s actions are ready</label></p>
+
+<p class="field check"><input id="show_label" name="show_label" type="checkbox" value="1"> <label for="show_label">Show my reminder&#39;s own label on the lock screen (otherwise: You have a reminder)</label></p>
+
+<p><button type="submit">Save</button></p>
+</form>
+</section>
+<section aria-labelledby="llm-h">
+<h2 id="llm-h">Assistant and search</h2>
+<table><caption>Status</caption><tbody>
+<tr><th scope="row">Assistant endpoint</th><td>not set</td></tr>
+<tr><th scope="row">Model</th><td>not set</td></tr>
+<tr><th scope="row">Access key</th><td>not set</td></tr>
+<tr><th scope="row">Search provider</th><td>not installed</td></tr>
+</tbody></table>
+<p>The endpoint and key are set outside this page, in your environment. The host is partly hidden here.</p>
+</section>
+<section aria-labelledby="exp-h">
+<h2 id="exp-h">Export and import</h2>
+<form method="post" action="/settings/export">
+<input type="hidden" name="csrf_token" value="SNAPSHOT">
+<p><button type="submit">Export everything as a file</button></p>
+</form>
+<form method="post" action="/settings/import" enctype="multipart/form-data">
+<input type="hidden" name="csrf_token" value="SNAPSHOT">
+<p class="field"><label for="file">Import an export file (only into an empty logbook)</label> <input id="file" name="file" type="file" accept="application/json"></p>
+<p><button type="submit">Import</button></p>
+</form>
+</section>
+<section aria-labelledby="forget-h">
+<h2 id="forget-h">Forget everything</h2>
+<p>This deletes every entry, plan and setting from this computer. It cannot be undone. Type the phrase below to confirm.</p>
+<form method="post" action="/settings/forget">
+<input type="hidden" name="csrf_token" value="SNAPSHOT">
+<p class="field">
+<label for="phrase">Type FORGET EVERYTHING to confirm</label>
+<input id="phrase" name="phrase" type="text" value="">
+</p>
+
+<p><button type="submit">Forget everything</button></p>
+</form>
+</section>
+</main>
+<footer class="site">
+<p class="coverage">This app can&#39;t recognise every emergency or crisis. If you or someone near you may be in danger, call your local emergency number now.</p>
+<p>Vitalis is a personal record and information tool. It is not medical advice and does not replace your clinician or pharmacist.</p>
+<p><a href="/safety">Safety and emergency numbers</a></p>
+</footer>
+</body>
+</html>

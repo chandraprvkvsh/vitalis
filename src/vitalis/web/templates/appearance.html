@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block body %}
+{{ m.settings_nav("/settings/appearance") }}
+<p>These choices change only how Vitalis looks. They are saved in this logbook, not in the browser, and every control works without JavaScript.</p>
+{% if error %}<p class="flash flash-error" role="alert">{{ error }}</p>{% endif %}
+<form method="post" action="/settings/appearance">
+{{ m.csrf() }}
+{{ m.pick("theme", "Theme", themes, selected=form.theme) }}
+<p class="hint">High contrast uses black and white with a yellow accent; health status text stays at full strength there.</p>
+<fieldset>
+<legend>Accent colour</legend>
+{% for name, label, hex in accents %}
+<p class="field check"><input id="accent-{{ name }}" name="accent" type="radio" value="{{ name }}"{% if form.accent == name %} checked{% endif %}> <label for="accent-{{ name }}"><span class="swatch swatch-{{ name }}" aria-hidden="true"></span>{{ label }} ({{ hex }})</label></p>
+{% endfor %}
+<p class="field check"><input id="accent-custom" name="accent" type="radio" value="custom"{% if form.accent == "custom" %} checked{% endif %}> <label for="accent-custom">Custom</label></p>
+{{ m.field("accent_custom", "Custom colour (#rrggbb)", value=form.accent_custom, hint="Used only when Custom is chosen. Colours that are too light to read are refused.") }}
+<p class="hint">Contrast of the chosen accent on the page: {{ contrast_light }}:1 in the light theme, {{ contrast_dark }}:1 in the dark theme (4.5:1 is the minimum). Dark themes lighten the colour if needed.</p>
+</fieldset>
+{{ m.pick("density", "Density", densities, selected=form.density) }}
+{{ m.pick("text", "Text size", sizes, selected=form.text) }}
+{{ m.pick("motion", "Motion", motions, selected=form.motion) }}
+{{ m.tick("shortcuts", "Keyboard shortcuts (off by default; they need JavaScript, nothing else does)", "shortcuts", form.shortcuts) }}
+<p><button type="submit">Save appearance</button></p>
+</form>
+
+<section aria-labelledby="cards-h">
+<h2 id="cards-h">Today page cards</h2>
+<p>Show, hide and reorder the cards on Today. When a safety rule has switched plans off, the daily card still explains why, even if hidden.</p>
+<ul class="plain">
+{% for id, name, shown in cards %}
+<li class="cardrow">
+<span class="name">{{ name }}</span>
+<span class="pill">{% if shown %}Shown{% else %}Hidden{% endif %}</span>
+{% if loop.first %}<button type="button" disabled>Move up</button>{% else %}{{ m.post_button("/settings/appearance/cards", "Move up", [("card", id), ("action", "up")]) }}{% endif %}
+{% if loop.last %}<button type="button" disabled>Move down</button>{% else %}{{ m.post_button("/settings/appearance/cards", "Move down", [("card", id), ("action", "down")]) }}{% endif %}
+{{ m.post_button("/settings/appearance/cards", "Hide" if shown else "Show", [("card", id), ("action", "hide" if shown else "show")]) }}
+</li>
+{% endfor %}
+</ul>
+</section>
+
+<section aria-labelledby="keys-h">
+<h2 id="keys-h">Keyboard shortcuts</h2>
+<p>Available only when the shortcut setting above is on. Press the first key, then the second.</p>
+<dl class="keys">
+{% for keys, label, href in shortcuts %}
+<dt><kbd>{{ keys }}</kbd></dt><dd><a href="{{ href }}">{{ label }}</a></dd>
+{% endfor %}
+</dl>
+</section>
+
+<section aria-labelledby="reset-h">
+<h2 id="reset-h">Reset</h2>
+<form method="post" action="/settings/appearance/reset">
+{{ m.csrf() }}
+<p><button type="submit">Reset appearance to the defaults</button></p>
+</form>
+</section>
+{% endblock %}

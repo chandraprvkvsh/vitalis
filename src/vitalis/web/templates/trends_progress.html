@@ -1,0 +1,79 @@
+{% import "_macros.html" as m with context %}
+{% macro adapt_card(card) %}
+<div class="plan-card card{% if card.blocking %} card-blocking{% endif %}">
+<p class="card-text">{{ card.text }}</p>
+{% if card.lines %}
+<ul>
+{% for line in card.lines %}<li>{{ line }}</li>{% endfor %}
+</ul>
+{% endif %}
+{% for link in card.urls %}
+{% if link.href %}<p><a href="{{ link.href }}" rel="noopener noreferrer">Source: {{ link.text }}</a></p>{% else %}<p>Source: {{ link.text }}</p>{% endif %}
+{% endfor %}
+</div>
+{% endmacro %}
+{% if adaptation %}
+<section id="adaptation-h" aria-labelledby="adaptation-title">
+<h2 id="adaptation-title">{{ progress_copy.review_heading }}</h2>
+{% if adaptation.status == "symptom_cards" %}
+{% for card in adaptation.cards %}{{ adapt_card(card) }}{% endfor %}
+{% else %}
+<p>{{ progress_copy.review_intro }}</p>
+{% if adaptation.message %}<p class="note">{{ adaptation.message }}</p>{% endif %}
+{% for note in adaptation.notes %}<p class="note">{{ note }}</p>{% endfor %}
+{% if adaptation.stays %}<p>{{ adaptation.stays }}</p>{% endif %}
+{% if adaptation.offer %}
+<p class="step-offer">{{ adaptation.offer }}</p>
+{% if adaptation.proposal_id %}
+{{ m.post_button("/proposals/" ~ adaptation.proposal_id ~ "/accept", progress_copy.accept_button, next="/trends") }}
+{% endif %}
+{% endif %}
+{% endif %}
+{% if adaptation.status != "none" and not (adaptation.offer and adaptation.proposal_id) %}
+{{ m.post_button("/trends/adapt", progress_copy.review_button, next="/trends") }}
+{% endif %}
+</section>
+{% endif %}
+{% for s in progress_sections %}
+<section id="progress-{{ s.key }}" aria-labelledby="progress-{{ s.key }}-h">
+<h2 id="progress-{{ s.key }}-h">{{ s.heading }}</h2>
+<p>{{ s.note }}</p>
+{% if s.empty %}
+<p>{{ progress_copy.nothing_yet }}</p>
+{% else %}
+{% if s.chart %}
+<svg viewBox="0 0 {{ s.chart.width }} {{ s.chart.height }}" width="{{ s.chart.width }}" height="{{ s.chart.height }}" role="img" aria-label="{{ s.chart.title }}">
+<title>{{ s.chart.title }}</title>
+{% for line in s.chart.series %}
+{% if line.dots|length > 1 %}<polyline class="line" points="{{ line.line }}" fill="none"{% if line.dashed %} stroke-dasharray="5 4"{% endif %}/>{% endif %}
+{% if not line.dashed %}{% for d in line.dots %}<circle class="dot" cx="{{ d.x }}" cy="{{ d.y }}" r="3"/>{% endfor %}{% endif %}
+{% endfor %}
+</svg>
+{% if s.chart.series|length > 1 %}<p>Dashed line: {{ s.chart.series[0].name }}. Solid line with dots: {{ s.chart.series[1].name }}.</p>{% endif %}
+{% endif %}
+<table>
+<caption>{{ s.caption }}</caption>
+<thead><tr>{% for h in s.headers %}<th scope="col">{{ h }}</th>{% endfor %}</tr></thead>
+<tbody>
+{% for row in s.rows %}<tr>{% for cell in row %}{% if loop.first %}<th scope="row">{{ cell }}</th>{% else %}<td>{{ cell }}</td>{% endif %}{% endfor %}</tr>{% endfor %}
+</tbody>
+</table>
+{% endif %}
+</section>
+{% endfor %}
+{% if show_plan %}
+<section id="adaptation-history" aria-labelledby="adaptation-history-h">
+<h2 id="adaptation-history-h">{{ progress_copy.history_heading }}</h2>
+{% if progress_history %}
+<table>
+<caption>{{ progress_copy.history_caption }}</caption>
+<thead><tr>{% for h in progress_copy.history_columns %}<th scope="col">{{ h }}</th>{% endfor %}</tr></thead>
+<tbody>
+{% for h in progress_history %}<tr><th scope="row">{{ h.day }}</th><td>{{ h.text }}</td></tr>{% endfor %}
+</tbody>
+</table>
+{% else %}
+<p>{{ progress_copy.no_adjustments }}</p>
+{% endif %}
+</section>
+{% endif %}

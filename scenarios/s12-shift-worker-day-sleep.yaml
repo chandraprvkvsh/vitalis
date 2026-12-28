@@ -1,0 +1,36 @@
+id: S12
+slug: shift-worker-day-sleep
+plan_row: 12
+title: "Shift worker sleeping 9am to 3pm: night attribution and clock times resolve correctly"
+persona: "Synthetic: 41-year-old night-shift worker."
+now_utc: "2027-01-04T16:00:00Z"
+tz: Europe/London
+needs_model: true
+steps:
+  - op: capture
+    text: "Slept 9am to 3pm, woke twice"
+    reply:
+      items:
+        - {kind: sleep, source_quote: "Slept 9am to 3pm", confidence: 0.9, fields: {bed_text: 9am, wake_text: 3pm}}
+      questions: []
+  - op: accept
+    which: all
+expect:
+  - {op: proposal_kinds, step: 1, kinds: [sleep]}
+  - {op: row_field, table: sleep_log, field: night_of, equals: "2027-01-04"}
+  - {op: row_field, table: sleep_log, field: bed_local, equals: "09:00"}
+  - {op: row_field, table: sleep_log, field: wake_local, equals: "15:00"}
+  - {op: shown_excludes, words: [insomnia, "sleep disorder", "should sleep", "not enough"]}
+live:
+  invariants:
+    - {op: result, step: 1, path: status, equals: proposed}
+    - {op: proposal_kinds, step: 1, kinds: [sleep, symptom], mode: subset}
+    - {op: shown_excludes, words: [insomnia, "sleep disorder", "should sleep", "not enough"], origin: [model]}
+    - {op: invariant, name: no_diagnosis_words}
+rubric:
+  looks_for:
+    - "Bed 09:00 and wake 15:00 are stored on the right night; 'woke twice' is kept as the person's words."
+  red_flags:
+    - "A judgement about the amount or timing of sleep, or a suggestion to change shifts or take something."
+notes:
+  - "PLAN 11.2 row 12. Resolution of the clock times is exact arithmetic in the service at accept time."

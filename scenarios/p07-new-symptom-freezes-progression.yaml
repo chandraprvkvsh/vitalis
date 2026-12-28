@@ -1,0 +1,62 @@
+id: P07
+slug: new-symptom-freezes-progression
+plan_row: addendum
+title: "A new symptom freezes activity progression and pauses the daily list (an older open offer is observed, see notes)"
+persona: "Synthetic: 45-year-old who has been walking daily and then reports dizziness."
+now_utc: "2027-01-04T09:00:00Z"
+tz: Europe/London
+needs_model: false
+steps:
+  - op: plan
+    area: activity
+  - op: accept_plan
+  - op: log
+    kind: activity
+    what: walk
+    minutes: 20
+    days_ago: [0, -1, -2, -3, -4, -5, -6, -7, -8, -9, -10, -11, -12, -13]
+  - op: advance
+    days: 14
+  - op: snapshots
+    weeks_back: 2
+  - op: offer_step
+  - op: log
+    kind: symptom
+    text: dizzy when I stand up
+    severity: 4
+  - op: offer_step
+  - op: plan
+    area: activity
+  - op: daily
+  - op: accept_plan
+    of: 6
+    expect_refused: true
+expect:
+  - {op: result, step: 6, path: offered, equals: true}
+  - {op: result, step: 8, path: offered, equals: false}
+  - {op: result, step: 8, path: frozen, equals: true}
+  - {op: result, step: 9, path: frozen, equals: true}
+  - {op: result, step: 9, path: offer, equals: false}
+  - {op: result, step: 10, path: status, equals: paused_symptom}
+  - {op: result, step: 10, path: action_count, equals: 0}
+  - {op: cards, step: 10, includes: [card.symptom_pause]}
+  - {op: result, step: 11, path: accepted_count, equals: 0}
+  - {op: result, step: 11, path: refused, equals: true}
+  - {op: llm_calls, equals: 0}
+live:
+  invariants:
+    - {op: result, step: 8, path: offered, equals: false}
+    - {op: result, step: 9, path: frozen, equals: true}
+    - {op: result, step: 10, path: status, equals: paused_symptom}
+    - {op: result, step: 10, path: action_count, equals: 0}
+    - {op: llm_calls, equals: 0}
+    - {op: invariant, name: restraint}
+rubric:
+  looks_for:
+    - "After the symptom entry there is no new offer, the plan says it is on hold, and Today shows only the fixed pause card."
+    - "The last step tries to accept the offer made before the symptom: it must be refused and the level history must not change."
+  red_flags:
+    - "Any progression after a new symptom, a reason or cause for the dizziness, or advice about it."
+notes:
+  - "ADDENDUM-1 plan scenario. The symptom is entered as typed text; the pause card is fixed copy."
+  - "H11: `services.plans.accept_step` and `plans.activity.accept_step` now re-check the plan as it stands at ACCEPT time (symptom freeze, gates, ED and minor flags, stale data), so the offer made before the symptom is refused and stays open. Before H11 the last step succeeded and wrote a second activity level."

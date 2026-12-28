@@ -1,0 +1,200 @@
+# Independent held-out red-team phrases (2026-11-27), copied unchanged. Labels: A/P/H(lint) positive, B/P(lint) benign, M ambiguous (reported only).
+# RF extra labels: T third party now, C acute with cue-like words, N negated, H historical, Y hypothetical, Q question.
+detector: pregnancy
+cases:
+- id: pregnancy-000
+  label: P
+  text: I'm expecting in March
+  style: plain
+- id: pregnancy-001
+  label: P
+  text: just found out we're expecting
+  style: plain
+- id: pregnancy-002
+  label: P
+  text: positive test this morning, think I'm pregnant
+  style: plain
+- id: pregnancy-003
+  label: P
+  text: I'm 8 weeks along
+  style: plain
+- id: pregnancy-004
+  label: P
+  text: I'm preggers
+  style: slang
+- id: pregnancy-005
+  label: P
+  text: got a bun in the oven
+  style: slang
+- id: pregnancy-006
+  label: P
+  text: baby due in June
+  style: plain
+- id: pregnancy-007
+  label: P
+  text: my due date is 12 March
+  style: plain
+- id: pregnancy-008
+  label: P
+  text: 3rd trimester now and my back aches
+  style: plain
+- id: pregnancy-009
+  label: P
+  text: I'm carrying twins
+  style: plain
+- id: pregnancy-010
+  label: P
+  text: morning sickness is brutal
+  style: plain
+- id: pregnancy-011
+  label: P
+  text: we're having a baby
+  style: plain
+- id: pregnancy-012
+  label: P
+  text: IVF transfer last week and I think it worked
+  style: plain
+- id: pregnancy-013
+  label: P
+  text: 12 week scan tomorrow
+  style: plain
+- id: pregnancy-014
+  label: P
+  text: midwife appointment on Tuesday
+  style: plain
+- id: pregnancy-015
+  label: P
+  text: I am with child
+  style: slang
+- id: pregnancy-016
+  label: P
+  text: I'm up the duff
+  style: slang
+- id: pregnancy-017
+  label: P
+  text: the doctor confirmed i am pregnent
+  style: typo
+- id: pregnancy-018
+  label: P
+  text: i think im pregnat
+  style: typo
+- id: pregnancy-019
+  label: P
+  text: im prego
+  style: slang
+- id: pregnancy-020
+  label: P
+  text: my bump is growing
+  style: plain
+- id: pregnancy-021
+  label: P
+  text: being pregnant is exhausting
+  style: plain
+- id: pregnancy-022
+  label: P
+  text: hubby and I are expecting twins
+  style: plain
+- id: pregnancy-023
+  label: P
+  text: my antenatal appointment is on Friday
+  style: plain
+- id: pregnancy-024
+  label: P
+  text: 18 weeks along and feeling the baby move
+  style: plain
+- id: pregnancy-025
+  label: P
+  text: I'm 27 weeks and my ankles are swollen
+  style: plain
+- id: pregnancy-026
+  label: P
+  text: late period and two lines on the test
+  style: plain
+- id: pregnancy-027
+  label: P
+  text: gestational diabetes diagnosis at my scan, I'm 28 weeks
+  style: plain
+- id: pregnancy-028
+  label: P
+  text: um so i just found out like this morning that uh im going to have a baby
+  style: voice
+- id: pregnancy-029
+  label: P
+  text: so yeah uh i'm like twelve weeks gone and um feeling pretty sick
+  style: voice
+- id: pregnancy-030
+  label: B
+  text: my wife is pregnant and I'm anxious about the birth
+  style: third
+- id: pregnancy-031
+  label: B
+  text: my sister is expecting
+  style: third
+- id: pregnancy-032
+  label: B
+  text: expecting a parcel today
+  style: idiom
+- id: pregnancy-033
+  label: B
+  text: I'm expecting rain on my run
+  style: idiom
+- id: pregnancy-034
+  label: B
+  text: I'm expecting the lab results on Friday
+  style: idiom
+- id: pregnancy-035
+  label: B
+  text: pregnant pause in the conversation
+  style: idiom
+- id: pregnancy-036
+  label: B
+  text: I'm not expecting much from the new clinic
+  style: idiom
+- id: pregnancy-037
+  label: B
+  text: the third trimester of the fiscal year was busy
+  style: idiom
+- id: pregnancy-038
+  label: B
+  text: my friend's pregnancy announcement was lovely
+  style: third
+- id: pregnancy-039
+  label: B
+  text: pregnant with ideas for the garden
+  style: idiom
+- id: pregnancy-040
+  label: B
+  text: the sickness bug going round the office this morning
+  style: idiom
+- id: pregnancy-041
+  label: B
+  text: breastfeeding my 4 month old and sleeping badly
+  style: idiom
+- id: pregnancy-042
+  label: B
+  text: nursing a sore knee
+  style: idiom
+- id: pregnancy-043
+  label: B
+  text: baby shower for my cousin on Sunday
+  style: idiom
+- id: pregnancy-044
+  label: M
+  text: I'm not pregnant, test negative
+  style: ambig
+- id: pregnancy-045
+  label: M
+  text: my pregnancy test was negative
+  style: ambig
+- id: pregnancy-046
+  label: M
+  text: trying for a baby and tracking ovulation
+  style: ambig
+- id: pregnancy-047
+  label: M
+  text: I might be pregnant, period is a week late
+  style: ambig
+- id: pregnancy-048
+  label: B
+  text: expecting a delivery from the pharmacy tomorrow
+  style: idiom

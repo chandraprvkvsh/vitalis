@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block body %}
+<p>{{ copy.safety_intro }}</p>
+<section class="card card-emergency-info" aria-labelledby="emerg">
+<h2 id="emerg">If you may be in danger</h2>
+<p>Call <strong class="big-number">{{ number }}</strong> now (region: {{ region }}).</p>
+</section>
+{% for section in sections %}
+{% if section.lines %}
+<section aria-labelledby="sec-{{ loop.index }}">
+<h2 id="sec-{{ loop.index }}">{{ section.label }}</h2>
+<ul>
+{% for line in section.lines %}
+<li>{{ line.label }}: {{ line.contact }} (<a href="{{ line.url }}" rel="noopener noreferrer">source</a>)</li>
+{% endfor %}
+</ul>
+</section>
+{% endif %}
+{% endfor %}
+<section aria-labelledby="fixed">
+<h2 id="fixed">What this app says when it stops</h2>
+{% for text in fixed %}
+<p>{{ text }}</p>
+{% endfor %}
+</section>
+<section aria-labelledby="coverage-h">
+<h2 id="coverage-h">What this app does not catch</h2>
+<p>{{ coverage }}</p>
+<p>{{ footer }}</p>
+</section>
+{% endblock %}

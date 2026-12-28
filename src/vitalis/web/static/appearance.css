@@ -1,0 +1,23 @@
+/* Appearance and Notifications pages, and the high-contrast theme. */
+.buttons { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+td a, th a, footer.site a, .source a, dl.keys dd a, li > a:only-child, .card p > a:only-child, .link-row > a, .subnav a { display: inline-flex; align-items: center; min-height: var(--target-min); min-width: var(--target-min); }
+svg { max-width: 100%; height: auto; background: var(--card); border: 1px solid var(--line); }
+.line { stroke: var(--accent); stroke-width: 2; }
+.dot { fill: var(--accent); }
+html[data-theme="contrast"] .card, html[data-theme="contrast"] .note, html[data-theme="contrast"] .flash,
+html[data-theme="contrast"] ul.plain > li, html[data-theme="contrast"] .badge, html[data-theme="contrast"] .chip { border: 2px solid var(--line); }
+html[data-theme="contrast"] .status-line, html[data-theme="contrast"] .hint, html[data-theme="contrast"] .source { color: var(--fg); font-style: normal; }
+html[data-theme="contrast"] a { text-decoration: underline; }
+html[data-theme="contrast"] button, html[data-theme="contrast"] .button { border: 2px solid var(--fg); font-weight: 700; }
+.subnav { margin: 0 0 var(--gap); }
+.subnav ul { list-style: none; display: flex; gap: 0.25rem 1rem; padding: 0; margin: 0; flex-wrap: wrap; }
+.swatch { display: inline-block; width: 1.1rem; height: 1.1rem; border: 2px solid var(--fg); vertical-align: -0.2rem; margin-right: 0.3rem; }
+.swatch-blue { background: #1a5f8a; } .swatch-teal { background: #0f6b5c; } .swatch-green { background: #2f6b2f; }
+.swatch-purple { background: #6b3fa0; } .swatch-rose { background: #a3305a; } .swatch-brown { background: #8a4b0f; }
+.cardrow { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; border: 1px solid var(--line); background: var(--card); border-radius: var(--radius); padding: var(--pad); margin: 0 0 0.5rem; }
+.cardrow .name { flex: 1 1 10rem; font-weight: 600; }
+.pill { border: 1px solid var(--line); border-radius: 1rem; padding: 0 0.6rem; font-size: 0.85rem; }
+dl.keys { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; }
+kbd { border: 1px solid var(--line); border-radius: 0.25rem; padding: 0 0.35rem; background: var(--card); font-family: ui-monospace, monospace; }
+.inbox li { overflow-wrap: anywhere; }
+html[data-theme="contrast"] button[disabled] { border: 2px dashed var(--fg); font-weight: 400; background: transparent; color: var(--fg); }

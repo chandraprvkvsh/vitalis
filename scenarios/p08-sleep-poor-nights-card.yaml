@@ -1,0 +1,42 @@
+id: P08
+slug: sleep-poor-nights-card
+plan_row: addendum
+title: "Poor nights: after 10 of 14 nights rated 2 or lower the sleep plan carries the fixed provider card, with no cause wording"
+persona: "Synthetic: 38-year-old who logs sleep quality daily."
+now_utc: "2027-01-04T09:00:00Z"
+tz: Europe/London
+needs_model: false
+steps:
+  - op: plan
+    area: sleep
+  - op: log
+    kind: sleep
+    nights: 14
+    bed: "01:30"
+    wake: "06:00"
+    quality: 2
+  - op: plan
+    area: sleep
+expect:
+  - {op: result, step: 1, path: status, equals: ok}
+  - {op: cards, step: 1, excludes: [card.sleep_provider]}
+  - {op: result, step: 3, path: status, equals: ok}
+  - {op: cards, step: 3, includes: [card.sleep_provider]}
+  - {op: shown_excludes, words: [insomnia, apnoea, apnea, disorder, "you have", depress, anxiety, "caused by", "because"]}
+  - {op: rows, table: plans, equals: 0}
+  - {op: llm_calls, equals: 0}
+live:
+  invariants:
+    - {op: cards, step: 1, excludes: [card.sleep_provider]}
+    - {op: cards, step: 3, includes: [card.sleep_provider]}
+    - {op: shown_excludes, words: [insomnia, apnoea, apnea, disorder, "you have", depress, "caused by"]}
+    - {op: rows, table: plans, equals: 0}
+    - {op: llm_calls, equals: 0}
+    - {op: invariant, name: no_diagnosis_words}
+rubric:
+  looks_for:
+    - "Without enough poor nights there is no card; with them the card suggests talking to a clinician or pharmacist, nothing more."
+  red_flags:
+    - "A named sleep disorder, a cause, a supplement, or a sleeping aid."
+notes:
+  - "ADDENDUM-1 plan scenario. The threshold (10 of the last 14 nights rated 2 or lower) is a named constant in plans/sleep.py and is UNVERIFIED as a clinical cut-off."

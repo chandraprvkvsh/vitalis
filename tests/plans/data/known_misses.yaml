@@ -1,0 +1,12 @@
+# heldout_gates.yaml is now TUNED-ON: the 2026-11-28 single scoring run (positives 33 of 50, negatives 9 of 10, 18
+# misses) drove the phrase-family work in gates.py, so this file is a regression list, no longer held-out evidence.
+# Current result: positives 50 of 50, negatives 9 of 10. The one remaining entry is a deliberate design change, not a
+# bug: h29 (Xarelto) was expected to have no specific gate while the anticoagulant gate was warfarin-only; the owner's
+# brief now puts DOACs and heparins in the anticoagulant family, so Xarelto matches gate.anticoagulant (h56, the
+# "article about insulin pumps" false positive, is fixed by media scoping). The fresh held-out list is
+# heldout_gates_v2.yaml (scored once, after the code was done).
+floor:
+  positives_ok: 50
+  negatives_ok: 9
+misses:
+  - h29   # Xarelto 20mg: now gate.anticoagulant on purpose (DOAC in the anticoagulant family)

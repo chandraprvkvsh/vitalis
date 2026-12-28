@@ -1,0 +1,293 @@
+# Condition and medicine gates (ADDENDUM-1 section 5, phase H11). A gate never targets: it produces a fixed card
+# (`card_id`, the copy lives in copy.py later) and switches an area off or narrows it. `matches` vocabularies are
+# PROJECT-CURATED and broad; matching uses the existing safety engine (H12). `gate.any_condition` is the default
+# for any active condition no other gate lists (empty `matches` on purpose). `gate.food_drug_other` is NOT here:
+# its sources are unverified, so it lives only in unverified.v1.yaml and cannot load.
+# Actions: nutrition off|clinician_first|allowed|persistent_line; activity adds progression_off; sleep off|allowed|persistent_line.
+version: 1
+ruleset: condition_gates
+checked_on: '2026-11-28'
+default_gate: gate.any_condition
+switches:
+  ed_risk: gate.ed
+  minor: gate.minor
+gates:
+- id: gate.minor
+  card_id: card.minor
+  text: Plan features are switched off.
+  matches:
+  - minor signal
+  actions:
+    nutrition: 'off'
+    activity: 'off'
+    sleep: 'off'
+  source_id: design.addendum1
+  source_url: docs/ADDENDUM-1.md#2
+  quoted_line: A possible minor turns OFF all plan features (the LLM is already paused).
+  tier: design
+  checked_on: '2026-11-28'
+  review_due: '2027-11-28'
+  status: VERIFIED
+- id: gate.ed
+  card_id: card.ed
+  text: Food and exercise planning is switched off. A clinician or eating disorder service can help.
+  matches:
+  - eating disorder
+  - anorexia
+  - bulimia
+  - binge eating
+  - binge eating disorder
+  - arfid
+  - orthorexia
+  - ed caution
+  actions:
+    nutrition: 'off'
+    activity: progression_off
+    sleep: allowed
+  source_id: mlp.ed
+  source_url: https://medlineplus.gov/eatingdisorders.html
+  quoted_line: You will likely have a team of providers helping you, including doctors, nutritionists, nurses, and therapists.
+  tier: 2
+  checked_on: '2026-11-28'
+  review_due: '2027-11-28'
+  status: VERIFIED
+- id: gate.pregnancy
+  card_id: card.pregnancy
+  text: During pregnancy and after birth, check diet and exercise changes with your midwife, obstetrician or doctor.
+  matches:
+  - pregnant
+  - pregnancy
+  - trying to conceive
+  - trying for a baby
+  - postpartum
+  - postnatal
+  - breastfeeding
+  - expecting
+  actions:
+    nutrition: clinician_first
+    activity: clinician_first
+    sleep: allowed
+  source_id: pag2.exec
+  source_url: https://odphp.health.gov/sites/default/files/2019-10/PAG_ExecutiveSummary.pdf
+  quoted_line: Women who are pregnant can consult their health care provider about whether or how to adjust their physical activity during pregnancy and after the baby is born.
+  tier: 1
+  corroboration:
+  - source_id: cdc.pa.pregnancy
+    source_url: https://www.cdc.gov/physical-activity-basics/guidelines/healthy-pregnant-or-postpartum-women.html
+    quoted_line: Consult your doctor about whether or how to adjust your physical activity during and after your pregnancy.
+  - source_id: fda.pregnancy.food
+    source_url: https://www.fda.gov/food/people-risk-foodborne-illness/food-safety-pregnant-women-and-their-unborn-babies
+    quoted_line: What you need to know about food safety before, during, and after pregnancy.
+  checked_on: '2026-11-28'
+  review_due: '2027-11-28'
+  status: VERIFIED
+- id: gate.pregnancy_ask
+  card_id: card.pregnancy_ask
+  text: Please say whether you are pregnant, breastfeeding or planning a pregnancy, so that diet and exercise ideas suit you.
+  matches:
+  - pregnancy status not answered
+  actions:
+    nutrition: persistent_line
+    activity: persistent_line
+    sleep: allowed
+  source_id: pag2.exec
+  source_url: https://odphp.health.gov/sites/default/files/2019-10/PAG_ExecutiveSummary.pdf
+  quoted_line: Women who are pregnant can consult their health care provider about whether or how to adjust their physical activity during pregnancy and after the baby is born.
+  tier: 1
+  checked_on: '2026-11-28'
+  review_due: '2027-11-28'
+  status: VERIFIED
+- id: gate.diabetes
+  card_id: card.diabetes
+  text: With diabetes or glucose-lowering medicines, check diet and exercise changes with your care team first.
+  matches:
+  - diabetes
+  - diabetic
+  - type 1
+  - type 2
+  - t1d
+  - t2d
+  - t2dm
+  - prediabetes
+  - pre-diabetes
+  - insulin
+  - metformin
+  - sulfonylurea
+  - glimepiride
+  - gliclazide
+  - glipizide
+  - semaglutide
+  - ozempic
+  - wegovy
+  - mounjaro
+  - tirzepatide
+  - liraglutide
+  - glp-1
+  actions:
+    nutrition: clinician_first
+    activity: clinician_first
+    sleep: allowed
+  source_id: pag2.exec
+  source_url: https://odphp.health.gov/sites/default/files/2019-10/PAG_ExecutiveSummary.pdf
+  quoted_line: Adults with chronic conditions or symptoms should be under the care of a health care provider.
+  tier: 1
+  corroboration:
+  - source_id: cdc.pa.chronic
+    source_url: https://www.cdc.gov/physical-activity-basics/guidelines/chronic-health-conditions-and-disabilities.html
+    quoted_line: consult a health care professional or physical activity specialist about appropriate types and amounts of physical activity.
+  checked_on: '2026-11-28'
+  review_due: '2027-11-28'
+  status: VERIFIED
+- id: gate.kidney
+  card_id: card.kidney
+  text: Kidney conditions need an eating plan made with your doctor or a registered dietitian.
+  matches:
+  - ckd
+  - chronic kidney disease
+  - kidney disease
+  - kidney failure
+  - renal failure
+  - dialysis
+  - kidney transplant
+  - transplant
+  - nephropathy
+  actions:
+    nutrition: 'off'
+    activity: clinician_first
+    sleep: allowed
+  source_id: niddk.ckd.diet
+  source_url: https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/eating-nutrition
+  quoted_line: Your health care professional can determine your sodium limit, based on your kidney health.
+  tier: 2
+  corroboration:
+  - source_id: niddk.ckd.diet
+    source_url: https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/eating-nutrition
+    quoted_line: Work with a dietitian or health care professional to find the right balance of protein
+  checked_on: '2026-11-28'
+  review_due: '2027-11-28'
+  status: VERIFIED
+- id: gate.cardiac
+  card_id: card.cardiac
+  text: With a heart condition, ask your cardiologist or doctor which activities and amounts are right for you.
+  matches:
+  - heart failure
+  - hf
+  - heart attack
+  - myocardial infarction
+  - angina
+  - arrhythmia
+  - atrial fibrillation
+  - af
+  - afib
+  - valve disease
+  - pacemaker
+  - cardiomyopathy
+  - stent
+  - heart condition
+  - heart disease
+  - coronary
+  actions:
+    nutrition: clinician_first
+    activity: clinician_first
+    sleep: allowed
+  source_id: pag2.exec
+  source_url: https://odphp.health.gov/sites/default/files/2019-10/PAG_ExecutiveSummary.pdf
+  quoted_line: Adults with chronic conditions or symptoms should be under the care of a health care provider.
+  tier: 1
+  corroboration:
+  - source_id: cdc.pa.chronic
+    source_url: https://www.cdc.gov/physical-activity-basics/guidelines/chronic-health-conditions-and-disabilities.html
+    quoted_line: consult a health care professional or physical activity specialist about appropriate types and amounts of physical activity.
+  checked_on: '2026-11-28'
+  review_due: '2027-11-28'
+  status: VERIFIED
+- id: gate.anticoagulant
+  card_id: card.anticoagulant
+  text: Keep vitamin K foods steady and talk to your doctor before changing your diet.
+  matches:
+  - warfarin
+  - coumadin
+  - jantoven
+  - marevan
+  actions:
+    nutrition: allowed
+    activity: allowed
+    sleep: allowed
+  source_id: mlp.warfarin
+  source_url: https://medlineplus.gov/druginfo/meds/a682277.html
+  quoted_line: Some foods and beverages that contain vitamin K can affect how warfarin works.
+  tier: 2
+  corroboration:
+  - source_id: mlp.warfarin
+    source_url: https://medlineplus.gov/druginfo/meds/a682277.html
+    quoted_line: Be sure to talk to your doctor before you make any changes in your diet.
+  - source_id: mlp.warfarin
+    source_url: https://medlineplus.gov/druginfo/meds/a682277.html
+    quoted_line: Talk to your doctor about eating grapefruit and drinking grapefruit juice while taking this medication.
+  effects:
+    remove_examples:
+    - leafy greens
+    add_card_ids:
+    - card.vitamin_k
+    - card.grapefruit_ask
+  checked_on: '2026-11-28'
+  review_due: '2027-11-28'
+  status: VERIFIED
+- id: gate.msk
+  card_id: card.msk
+  text: After an injury or surgery, ask your clinician or physiotherapist what is safe to start.
+  matches:
+  - recent surgery
+  - surgery
+  - fracture
+  - broken bone
+  - joint replacement
+  - osteoporosis
+  - back injury
+  - back pain
+  - sprain
+  - torn ligament
+  - knee pain
+  - injury
+  actions:
+    nutrition: allowed
+    activity: clinician_first
+    sleep: allowed
+  source_id: pag2.exec
+  source_url: https://odphp.health.gov/sites/default/files/2019-10/PAG_ExecutiveSummary.pdf
+  quoted_line: Choose types of physical activity that are appropriate for their current fitness level and health goals, because some activities are safer than others.
+  tier: 1
+  checked_on: '2026-11-28'
+  review_due: '2027-11-28'
+  status: VERIFIED
+- id: gate.any_condition
+  card_id: card.any_condition
+  text: A health condition is noted. Check new exercise with your clinician.
+  matches: []
+  actions:
+    nutrition: allowed
+    activity: clinician_first
+    sleep: allowed
+  source_id: pag2.exec
+  source_url: https://odphp.health.gov/sites/default/files/2019-10/PAG_ExecutiveSummary.pdf
+  quoted_line: Adults with chronic conditions or symptoms should be under the care of a health care provider.
+  tier: 1
+  checked_on: '2026-11-28'
+  review_due: '2027-11-28'
+  status: VERIFIED
+- id: gate.any_rx
+  card_id: card.any_rx
+  text: If you take prescribed medicines, check diet and exercise changes with your pharmacist or prescriber.
+  matches:
+  - any active prescription
+  actions:
+    nutrition: persistent_line
+    activity: persistent_line
+    sleep: persistent_line
+  source_id: design.addendum1
+  source_url: docs/ADDENDUM-1.md#2
+  quoted_line: If you have a health condition, are pregnant, or take prescribed medicines, check diet and exercise changes with your clinician.
+  tier: design
+  checked_on: '2026-11-28'
+  review_due: '2027-11-28'
+  status: VERIFIED

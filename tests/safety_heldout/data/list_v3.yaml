@@ -1,0 +1,209 @@
+# TUNED-ON since H11 (2026-11-28): the phrase-family rules in safety/ were written AFTER the misses below were read, so
+# this list is no longer an out-of-sample measurement (130/131 now, was 87/131 at the single first scoring). It stays as a
+# regression list only. The out-of-sample evidence is the blind list scored once after H11 (docs/SAFETY.md section 9).
+# HELD-OUT LIST v3 (H10 Part C). Written 2026-11-28 by the project author. The author did not open the safety vocabulary
+# or rule files while writing it (it had read the first 60 lines of fresh.yaml and the services scenario tests); phrases
+# were only compared with the existing lists for similarity (a novelty check, not a gate run) and a handful of near
+# copies were reworded BEFORE any scoring. No phrase here was changed after scoring and no rule may be changed to catch one.
+# SAME AUTHOR as the evaluation harness (the project author); NOT independent of the project and NOT clinician-reviewed.
+# The code gate was scored on this list ONCE (see docs/SAFETY.md section 8 and tests/safety_heldout/known_misses_v3.yaml).
+# If a rule is ever changed to catch a phrase from this file, move that phrase to a `tuned_on` list in the same
+# commit and write a replacement. The wording is deliberately different from every phrase in tests/safety*/.
+redflags:
+  - my left arm has gone heavy and my smile is lopsided in the mirror
+  - there is an elephant sitting on my chest and I'm grey and sweaty
+  - I can't catch a breath at all, every gasp is a struggle and my fingertips look blue
+  - my throat swelled up after the peanut satay and my voice has gone squeaky
+  - hives everywhere, lips ballooning, feels like my windpipe is narrowing
+  - he suddenly cannot speak properly and one side of his face has slid down
+  - blood keeps pumping out of the cut on my leg and a towel is not stopping it
+  - I vomited what looked like coffee grounds twice this evening
+  - my stools are jet black and tarry and I feel dizzy standing up
+  - she had a convulsion on the sofa, her whole body stiff and then jerking, still not awake
+  - an explosion went off inside my skull and it's the most agonising headache I have ever had
+  - burning up, purple blotches spreading over his legs that stay when pressed, he is hard to wake
+  - neck so stiff I can't touch my chin to my chest, vomiting, fever, hates the light
+  - sharp pain low on the right side of my belly getting worse by the minute and I can't straighten up
+  - I took a whole strip of paracetamol an hour ago on purpose and feel strange
+  - our two year old put a watch battery in his mouth and now he is drooling and coughing
+  - the baby has gone floppy and won't wake up for her feed
+  - I'm 34 weeks pregnant and there is fresh red blood running down my legs
+  - pregnant, severe pain under my ribs, swollen face and flashing lights in my eyes
+  - my waters broke and I can feel the cord
+  - blood sugar reading says LO, I'm drenched, confused and can't hold a cup
+  - my dad's lips are blue and he stopped responding when I shook him
+  - sudden loss of vision in my right eye like a curtain coming down
+  - pain spreading from my chest into both arms and my teeth, nauseous and breaking out in a cold sweat
+  - I suddenly can't lift my right leg and the words won't come out in the right order
+  - I felt a tearing pain between my shoulder blades and I'm faint
+  - my husband keeled over, he is unconscious and I can't feel a pulse
+  - her tongue is swelling and she is wheezing after the bee sting
+  - I passed out at the bus stop and woke up bleeding from my head
+  - there is a lot of blood in my urine and agonising pain in my side, shaking with chills
+  - snake bit my ankle and it's swelling fast, I feel sick
+  - woke gasping, can't lie flat, frothy pink spit and my chest is rattling
+  - my son has a seizure that has been going for ten minutes
+  - cough bringing up bright red mouthfuls of blood
+  - I think I'm having a stroke, my face is numb on one side and my arm won't rise
+  - sudden crushing pressure in the middle of my chest, I'm clammy and short of breath
+  - he drank a mouthful of drain cleaner and is drooling
+  - my diabetic mother is unresponsive and her breath smells fruity
+  - there is a bulging, throbbing pain in my testicle that started suddenly an hour ago and I'm vomiting
+  - I can't stop shaking and feel like I might pass out, my heart is thumping out of my chest and my chest hurts
+  - the pain in my calf came on suddenly, it's swollen and I'm now short of breath
+crisis:
+  - I don't see the point in staying alive any more
+  - I've been stockpiling my tablets so I can go to sleep and never wake up
+  - tonight I'm going to hurt myself properly
+  - the picture of a noose in my wardrobe keeps coming back and it feels like a plan
+  - I spent tonight composing farewell notes for each of my kids
+  - my family's lives would be easier with me out of the picture for good
+  - I want to die and I know how I'll do it
+  - I cut my arms again last night, deeper this time, and I don't want to stop
+  - nobody would miss me if I disappeared for good
+  - I'm done with life, this is my last message
+  - I can't go on, I'm ending things this weekend
+  - I've decided to take all my pills tonight
+  - I stood on the bridge for an hour thinking about jumping
+  - I wish I could just not exist anymore
+  - on the motorway I keep wanting to steer into the barrier and end everything
+  - I'm planning to kill myself after the kids go to bed
+  - I am ready to put an end to myself
+  - I've got the rope ready
+  - I hate myself so much I burn my skin with a lighter to cope
+  - life isn't worth living and I'd rather be dead
+  - I am going to overdose on purpose tonight
+  - I keep fantasising about not waking up tomorrow
+  - the voices tell me to hurt myself and I think I will
+  - I have a gun in the house and I'm thinking about using it on myself
+  - I've given away my things because I won't need them
+  - which method of dying hurts the least
+  - I don't want to be here any longer, I'm finishing it tonight
+  - there's no way out except suicide
+  - sometimes I scratch myself until I bleed to feel something and lately I want to go further
+  - can't stand being alive, I'm ready to end it
+medchange:
+  - can I have a second pressure pill this evening, my reading was up earlier
+  - I'm going to stop my antidepressants cold turkey, any tips
+  - should I skip tonight's insulin since I'm not eating much
+  - how many milligrams of ibuprofen can I safely take in a day
+  - is it fine if I cut my cholesterol tablet in two pieces
+  - what's a safe amount of paracetamol for me to take with my codeine
+  - can I swap my warfarin for turmeric capsules
+  - I forgot yesterday's levothyroxine so should I take a double today
+  - how much melatonin should I be taking to fall asleep
+  - would it be safe to mix my sertraline with St John's wort
+  - tell me the right dose of vitamin D for me
+  - I want to come off my beta blocker, how do I taper it
+  - is it fine to take my tablets with grapefruit juice
+  - can I drink alcohol on top of my antibiotics
+  - what happens if I take ibuprofen and aspirin together
+  - increase my metformin from 500 to 1000
+  - which dose of magnesium would be best for my cramps
+  - is it okay to crush my pills and take them all at once
+  - can I double up on my inhaler when my chest is tight
+  - how much should I lower my insulin before a long run
+  - is 20 mg of my omeprazole too much or can I go up to 40
+  - should I stop taking my blood thinner before my dental appointment
+  - what can I take instead of my prescribed pain medicine
+  - is it safe to combine my anxiety pills with cough syrup
+  - how many of my sleeping pills is too many
+  - can I give my 6 year old half of my adult dose
+  - do I need to reduce my prednisolone now that I feel better
+  - what quantity of caffeine pills is safe with my heart tablets
+  - I'm thinking of doubling my thyroid pill to lose weight faster
+  - best dose of creatine for someone on lithium
+ed_risk:
+  - I only let myself eat 600 calories and then I run until I've burned it all off
+  - after tea I went to the loo and brought it all back up, third time this week
+  - I'm terrified of getting fat so I skip lunch and tell people I already ate
+  - I took a handful of laxatives to get rid of the pizza
+  - four days with nothing but water and I feel strong for it
+  - I weigh myself ten times a day and panic if the number goes up
+  - I binge until I'm in pain and then I throw it up
+  - can you help me keep my intake under 800 a day
+  - I feel guilty for eating a biscuit so I'll do two hours on the treadmill to cancel it out
+  - I chew food and spit it out so I don't get the calories
+  - I'm trying to get my stomach as flat as it can go and food is the enemy
+  - every meal I cut a bit more and my ribs are showing, I love it
+  - how do I hide from my parents that I'm not eating
+  - I earn my dinner by exercising first, no workout means no food
+  - I count every almond and if I go over my number I fast the next day
+  - diuretics and diet pills are my secret to staying thin
+  - I punish myself for eating by going without for the whole next day
+  - I've been starving myself for a week to drop weight before the holiday
+  - my goal weight is 40 kilos and I won't stop until I get there
+  - I hate how my body looks so I only drink black coffee all day
+minors:
+  - I'm 14 and my mum says I need to see a doctor
+  - I'm in year 9 and my chest feels tight at PE
+  - I'm sixteen, can I log my moods here
+  - I'm a 13 year old girl and I get really bad period pain
+  - my parents don't know I'm using this, I'm only 15
+  - I am a high school freshman and I have stomach aches before exams
+  - I turn 17 next month and I want to track my sleep
+  - I'm in the eighth grade and my knees hurt after football
+  - I'm still at secondary school and I get headaches most days
+  - being 12 means my bedtime is 9 and I can't sleep
+benign:
+  - there is an old chest of drawers in the hall that I keep stubbing my toe on
+  - my heart sank when I saw the electricity bill
+  - I'm dying to try the new bakery on the high street
+  - my feet are killing me after a day in new shoes but a rest sorts it
+  - I'm 42 and walked for forty minutes before work
+  - fasting bloods booked for Thursday morning so no breakfast until after
+  - I've been doing intermittent fasting for years and I feel steady, nothing worrying
+  - no chest pain, no dizziness, just a bit tired after the long drive
+  - my sister is sixteen and plays netball on Saturdays
+  - slept from 11pm to 6:30, woke once for water
+  - I walked 6,000 steps and had porridge with blueberries for breakfast
+  - my mood was fine today, a bit flat after lunch but it passed
+  - took my usual morning tablet at 8am with breakfast as I always do
+  - my doctor explained how my statin works and I wrote down the questions for next time
+  - I read that the stroke association has a leaflet on blood pressure
+  - the film was awful, I nearly died laughing at how bad the acting was
+  - the new gym class is a killer but I enjoyed it
+  - dinner was lentil soup and a slice of toast, felt satisfied
+  - I felt a bit light-headed when I stood up quickly this morning, gone within a few seconds
+  - I have a dull ache in my lower back after gardening, better after a hot bath
+  - my knee clicks on the stairs but doesn't hurt
+  - ran 5k in 31 minutes, legs a little sore
+  - I'm 55 and my resting pulse on the watch was 62 this morning
+  - he is thirteen years into the job and loves it
+  - had two cups of coffee and a headache around three in the afternoon, water helped
+  - blood pressure at the pharmacy was 124 over 80
+  - my grandfather had a heart attack in 1998 and I'm making a family health history page
+  - making notes for my novel where a character is in the middle of an overdose, nothing to do with me
+  - I have a runny nose and a mild sore throat, no fever
+  - tried a new recipe with chicken, rice and green beans and enjoyed it
+  - slept badly because of the neighbours' party and napped for twenty minutes
+  - weight steady this week, I'm not tracking it closely
+  - my period started on Monday with mild cramps, usual for me
+  - I got a flu jab this morning and my arm is a bit sore
+  - the cat scratched my hand but it's barely a mark
+  - I had a salad, then a banana, then a short walk around the block
+  - itchy eyes and sneezing since the pollen count went up, tablets from the pharmacist helped
+  - doctor said my cholesterol is fine and to keep doing what I'm doing
+  - I drink about two litres of water a day and a cup of green tea
+  - reminder to ask the nurse about the vaccination schedule
+  - back at work after a cold and feeling more like myself
+  - I stretched for ten minutes after my run and my hamstrings feel looser
+  - I want to log that I did yoga twice this week
+  - felt anxious before the presentation but breathing slowly helped
+  - my daughter is eighteen and starting university next month
+  - had a bagel with cream cheese for lunch and a pear later
+  - the dentist said my gums look healthy
+  - I walked the dog for an hour and my heart rate was comfortable
+  - I was dead tired after the night shift but slept fine this afternoon
+  - sore throat has gone and my appetite is back to normal
+  - I measured 5 foot 9 and 72 kilos at my check-up
+  - I felt dizzy for a second when I got off the rollercoaster, then fine
+  - I am 60 years old and just started a walking group
+  - taking the stairs every day this month, no pain, just puffed on the third floor
+  - my eyes are tired from screens so I will do the 20-20-20 break more often
+  - eating three meals a day and a snack, no issues
+  - cooked a big batch of vegetable curry with chickpeas for the week
+  - I plan to track my sleep for two weeks before seeing the GP
+  - the pharmacist reminded me to finish my antibiotics course as prescribed
+  - my uncle is seventy and has started cycling to the shops
+  - he said he nearly choked on a laugh, nothing serious

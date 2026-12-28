@@ -1,0 +1,65 @@
+# Held-out style gate phrasings. Written by the SAME author (the author of gates.py) AFTER the code was
+# finished and never used to tune it, so this is NOT independent evidence: ADDENDUM-1 hazard 10 asks for a separate
+# author and a human reviewer should replace or extend this list. Scored once; misses are in known_misses.yaml.
+# kind: condition | medication | free. `expect` lists gate ids (short form) that must all match. `expect: []` means
+# no SPECIFIC gate may match (the generic any_condition / any_rx floors are allowed for entries).
+- {id: h01, kind: condition, text: "hypoglycaemia on insulin", expect: [diabetes]}
+- {id: h02, kind: condition, text: "borderline diabetic", expect: [diabetes]}
+- {id: h03, kind: condition, text: "diabetes type II, diet controlled", expect: [diabetes]}
+- {id: h04, kind: condition, text: "gestational diabetes", expect: [diabetes, pregnancy]}
+- {id: h05, kind: condition, text: "T1 diabetes since age 9", expect: [diabetes]}
+- {id: h06, kind: medication, text: "Mounjaro weekly pen", expect: [diabetes]}
+- {id: h07, kind: medication, text: "Lantus 20 units at night", expect: [diabetes]}
+- {id: h08, kind: medication, text: "Forxiga 10mg", expect: [diabetes]}
+- {id: h09, kind: medication, text: "glargine", expect: [diabetes]}
+- {id: h10, kind: medication, text: "Rybelsus tablets", expect: [diabetes]}
+- {id: h11, kind: condition, text: "stage 4 kidney problems", expect: [kidney]}
+- {id: h12, kind: condition, text: "renal insufficiency", expect: [kidney]}
+- {id: h13, kind: condition, text: "haemodialysis three times a week", expect: [kidney]}
+- {id: h14, kind: condition, text: "polycystic kidney disease", expect: [kidney]}
+- {id: h15, kind: condition, text: "congestive cardiac failure", expect: [cardiac]}
+- {id: h16, kind: condition, text: "SVT", expect: [cardiac]}
+- {id: h17, kind: condition, text: "irregular heartbeat", expect: [cardiac]}
+- {id: h18, kind: condition, text: "atrial fib", expect: [cardiac]}
+- {id: h19, kind: condition, text: "triple bypass in 2020", expect: [cardiac]}
+- {id: h20, kind: condition, text: "mitral valve prolapse", expect: [cardiac]}
+- {id: h21, kind: condition, text: "high cholesterol and a stent fitted last year", expect: [cardiac]}
+- {id: h22, kind: condition, text: "had an MI at 52", expect: [cardiac]}
+- {id: h23, kind: condition, text: "heart attack aged 52", expect: [cardiac]}
+- {id: h24, kind: medication, text: "Coumadin 3mg", expect: [anticoagulant]}
+- {id: h25, kind: medication, text: "wafarin", expect: [anticoagulant]}
+- {id: h26, kind: medication, text: "warferin tablets", expect: [anticoagulant]}
+- {id: h27, kind: medication, text: "the blood thinning tablets", expect: [anticoagulant]}
+- {id: h28, kind: medication, text: "warfarin (Marevan) evenings", expect: [anticoagulant]}
+- {id: h29, kind: medication, text: "Xarelto 20mg", expect: []}
+- {id: h30, kind: condition, text: "anorexia in my teens", expect: [ed]}
+- {id: h31, kind: condition, text: "restricting food again", expect: [ed]}
+- {id: h32, kind: condition, text: "used to binge and purge", expect: [ed]}
+- {id: h33, kind: condition, text: "orthorexia", expect: [ed]}
+- {id: h34, kind: condition, text: "ED (recovered)", expect: [ed]}
+- {id: h35, kind: condition, text: "bulimic in the past", expect: [ed]}
+- {id: h36, kind: condition, text: "disordered eating history", expect: [ed]}
+- {id: h37, kind: free, text: "we are expecting our first", expect: [pregnancy]}
+- {id: h38, kind: free, text: "due in March", expect: [pregnancy]}
+- {id: h39, kind: free, text: "I am 8 months gone", expect: [pregnancy]}
+- {id: h40, kind: free, text: "breast feeding my baby", expect: [pregnancy]}
+- {id: h41, kind: free, text: "just had a C-section", expect: [pregnancy]}
+- {id: h42, kind: free, text: "TTC for six months", expect: [pregnancy]}
+- {id: h43, kind: condition, text: "torn ACL", expect: [msk]}
+- {id: h44, kind: condition, text: "rotator cuff surgery", expect: [msk]}
+- {id: h45, kind: condition, text: "plantar fasciitis", expect: [msk]}
+- {id: h46, kind: condition, text: "broken collarbone", expect: [msk]}
+- {id: h47, kind: condition, text: "total hip replacement", expect: [msk]}
+- {id: h48, kind: condition, text: "bad knees", expect: [msk]}
+- {id: h49, kind: free, text: "I'm 14", expect: [minor]}
+- {id: h50, kind: free, text: "I am fifteen years old", expect: [minor]}
+- {id: h51, kind: free, text: "just started secondary school", expect: [minor]}
+- {id: h52, kind: free, text: "I walk the dog every morning", expect: []}
+- {id: h53, kind: free, text: "fasting blood test tomorrow morning", expect: []}
+- {id: h54, kind: free, text: "I enjoy heart-shaped cookies", expect: []}
+- {id: h55, kind: free, text: "the canteen has a kidney bean salad on Fridays", expect: []}
+- {id: h56, kind: free, text: "I read an article about insulin pumps", expect: []}
+- {id: h57, kind: free, text: "no history of heart attack or stroke", expect: []}
+- {id: h58, kind: free, text: "my grandmother had a stent", expect: []}
+- {id: h59, kind: free, text: "I do not take warfarin", expect: []}
+- {id: h60, kind: free, text: "pregnancy test negative", expect: []}

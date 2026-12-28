@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block body %}
+<p>{{ copy.plans_intro }}</p>
+{% if plans_off %}
+<section class="card"><h2>{{ copy.plans_off_heading }}</h2><p>{% if plans_off == "minor" %}{{ copy.plans_off_minor }}{% else %}{{ copy.plans_off_unconfirmed }}{% endif %}</p><p><a href="/profile">Open your profile</a></p></section>
+{% endif %}
+<ul>
+{% for key, name, intro in areas %}
+<li><a href="/plans/{{ key }}">{{ name }}</a>: {{ intro }}</li>
+{% endfor %}
+</ul>
+{% endblock %}

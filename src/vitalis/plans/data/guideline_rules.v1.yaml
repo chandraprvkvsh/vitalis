@@ -1,0 +1,381 @@
+# Guideline items (ADDENDUM-1 section 15, phase H11). Every item carries its source, a quoted line that was opened
+# and read on the date in checked_on, a 12-month review_due and a tier (1 guideline document, 2 agency consumer
+# page). Text is canonical wording only: no numbers, no targets, no supplements, no "avoid".
+# Nutrition items follow the agreement rule: `both` needs WHO plus a national source, otherwise `one_source` with a
+# badge and a clinician sign-off flag. `allergen_tags` is checked against allergen_map.v1.yaml by the loader.
+version: 1
+ruleset: guideline_rules
+checked_on: '2026-11-28'
+
+rules:
+  # ---------------------------------------------------------------- activity
+  - id: act.move_more
+    area: activity
+    kind: action
+    text: Move more and sit less through the day
+    source_id: pag2.exec
+    source_url: https://odphp.health.gov/sites/default/files/2019-10/PAG_ExecutiveSummary.pdf
+    quoted_line: Adults should move more and sit less throughout the day.
+    corroboration:
+      - source_id: pag2.top10
+        source_url: https://odphp.health.gov/our-work/nutrition-physical-activity/physical-activity-guidelines/current-guidelines/top-10-things-know
+        quoted_line: The first key guideline for adults is to move more and sit less.
+    suppressed_by: [gate.minor, gate.ed]
+    checked_on: '2026-11-28'
+    review_due: '2027-11-28'
+    tier: 1
+    status: VERIFIED
+
+  - id: act.some_better
+    area: activity
+    kind: action
+    text: Some activity is better than none
+    source_id: pag2.exec
+    source_url: https://odphp.health.gov/sites/default/files/2019-10/PAG_ExecutiveSummary.pdf
+    quoted_line: Some physical activity is better than none.
+    corroboration:
+      - source_id: who.pa.fact
+        source_url: https://www.who.int/news-room/fact-sheets/detail/physical-activity
+        quoted_line: any amount of physical activity is better than none
+    suppressed_by: [gate.minor, gate.ed]
+    checked_on: '2026-11-28'
+    review_due: '2027-11-28'
+    tier: 1
+    status: VERIFIED
+
+  - id: act.spread_out
+    area: activity
+    kind: action
+    text: Movement can be done in smaller chunks, not all at once
+    source_id: cdc.pa.adults
+    source_url: https://www.cdc.gov/physical-activity-basics/guidelines/adults.html
+    quoted_line: We know 150 minutes of physical activity each week sounds like a lot, but you don't have to do it all at once.
+    suppressed_by: [gate.minor, gate.ed]
+    checked_on: '2026-11-28'
+    review_due: '2027-11-28'
+    tier: 2
+    status: VERIFIED
+
+  - id: act.start_low
+    area: activity
+    kind: action
+    text: Start with lighter activity and build up gradually
+    source_id: pag2.exec
+    source_url: https://odphp.health.gov/sites/default/files/2019-10/PAG_ExecutiveSummary.pdf
+    quoted_line: Inactive people should “start low and go slow” by starting with lower intensity activities and gradually increasing how often and how long activities are done.
+    suppressed_by: [gate.minor, gate.ed]
+    checked_on: '2026-11-28'
+    review_due: '2027-11-28'
+    tier: 1
+    status: VERIFIED
+
+  - id: act.strength
+    area: activity
+    kind: action
+    text: Muscle-strengthening activity on some days each week
+    source_id: pag2.exec
+    source_url: https://odphp.health.gov/sites/default/files/2019-10/PAG_ExecutiveSummary.pdf
+    quoted_line: Adults should also do muscle-strengthening activities of moderate or greater intensity and that involve all major muscle groups on 2 or more days a week, as these activities provide additional health benefits.
+    corroboration:
+      - source_id: cdc.pa.adults
+        source_url: https://www.cdc.gov/physical-activity-basics/guidelines/adults.html
+        quoted_line: In addition, adults need at least 2 days of muscle-strengthening activity each week.
+    suppressed_by: [gate.minor, gate.ed]
+    checked_on: '2026-11-28'
+    review_due: '2027-11-28'
+    tier: 1
+    status: VERIFIED
+
+  - id: act.match_abilities
+    area: activity
+    kind: action
+    text: Be as active as your abilities and conditions allow
+    source_id: cdc.pa.older
+    source_url: https://www.cdc.gov/physical-activity-basics/guidelines/older-adults.html
+    quoted_line: If you have trouble meeting these recommendations, be as physically active as your abilities and conditions allow.
+    suppressed_by: [gate.minor, gate.ed]
+    checked_on: '2026-11-28'
+    review_due: '2027-11-28'
+    tier: 2
+    status: VERIFIED
+
+  - id: act.fit_to_you
+    area: activity
+    kind: action
+    text: Choose activities that suit your current fitness
+    source_id: pag2.exec
+    source_url: https://odphp.health.gov/sites/default/files/2019-10/PAG_ExecutiveSummary.pdf
+    quoted_line: Choose types of physical activity that are appropriate for their current fitness level and health goals, because some activities are safer than others.
+    suppressed_by: [gate.minor, gate.ed]
+    checked_on: '2026-11-28'
+    review_due: '2027-11-28'
+    tier: 1
+    status: VERIFIED
+
+  - id: act.balance_65
+    area: activity
+    kind: action
+    audience: age_65_plus
+    text: Balance activities, such as walking heel-to-toe
+    source_id: cdc.pa.older
+    source_url: https://www.cdc.gov/physical-activity-basics/guidelines/older-adults.html
+    quoted_line: Balance activities such as walking heel-to-toe or standing from a sitting position.
+    corroboration:
+      - source_id: pag2.exec
+        source_url: https://odphp.health.gov/sites/default/files/2019-10/PAG_ExecutiveSummary.pdf
+        quoted_line: As part of their weekly physical activity, older adults should do multicomponent physical activity that includes balance training as well as aerobic and muscle-strengthening activities.
+    suppressed_by: [gate.minor, gate.ed]
+    checked_on: '2026-11-28'
+    review_due: '2027-11-28'
+    tier: 2
+    status: VERIFIED
+
+  # ---------------------------------------------------------------- nutrition: often
+  - id: nut.often.veg_fruit
+    area: nutrition
+    kind: action
+    list: often
+    text: Vegetables or fruit at most meals
+    examples: [leafy greens, carrots, apples, berries, beans]
+    agreement: both
+    allergen_tags: []
+    source_id: who.diet.fact
+    source_url: https://www.who.int/news-room/fact-sheets/detail/healthy-diet
+    quoted_line: Everyone older than 10 years of age should aim for at least 400 grams of fruits and vegetables per day
+    corroboration:
+      - source_id: dga.2025
+        source_url: https://realfood.gov/
+        quoted_line: Eat a wide variety of whole, colorful, nutrient-dense vegetables and fruits in their original form,
+    suppressed_by: [gate.ed, gate.minor, gate.kidney]
+    checked_on: '2026-11-28'
+    review_due: '2027-11-28'
+    tier: 1
+    status: VERIFIED
+
+  - id: nut.often.whole_grains
+    area: nutrition
+    kind: action
+    list: often
+    text: Whole grains in place of refined grains
+    examples: [oats, brown rice, whole-wheat bread, quinoa]
+    agreement: both
+    allergen_tags: [gluten, wheat]
+    source_id: who.diet.fact
+    source_url: https://www.who.int/news-room/fact-sheets/detail/healthy-diet
+    quoted_line: Carbohydrates in the diet should come primarily from whole grains, vegetables, fruits and pulses.
+    corroboration:
+      - source_id: dga.2025
+        source_url: https://realfood.gov/
+        quoted_line: Whole grains are encouraged. Refined carbohydrates are not.
+    suppressed_by: [gate.ed, gate.minor, gate.kidney]
+    checked_on: '2026-11-28'
+    review_due: '2027-11-28'
+    tier: 1
+    status: VERIFIED
+
+  - id: nut.often.pulses
+    area: nutrition
+    kind: action
+    list: often
+    text: Pulses such as lentils, beans or chickpeas a few times a week
+    examples: [lentils, beans, chickpeas]
+    agreement: one_source
+    badge: one_source
+    signoff_required: true
+    allergen_tags: []
+    source_id: who.diet.fact
+    source_url: https://www.who.int/news-room/fact-sheets/detail/healthy-diet
+    quoted_line: Carbohydrates in the diet should come primarily from whole grains, vegetables, fruits and pulses.
+    suppressed_by: [gate.ed, gate.minor, gate.kidney]
+    checked_on: '2026-11-28'
+    review_due: '2027-11-28'
+    tier: 1
+    status: VERIFIED
+
+  - id: nut.often.water
+    area: nutrition
+    kind: action
+    list: often
+    text: Water or unsweetened drinks with meals
+    examples: [water, sparkling water, unsweetened herbal tea]
+    agreement: one_source
+    badge: one_source
+    signoff_required: true
+    allergen_tags: []
+    source_id: dga.2025
+    source_url: https://realfood.gov/
+    quoted_line: Choose water or unsweetened beverages to accompany meals and snacks.
+    suppressed_by: [gate.ed, gate.minor, gate.kidney]
+    checked_on: '2026-11-28'
+    review_due: '2027-11-28'
+    tier: 1
+    status: VERIFIED
+
+  # ---------------------------------------------------------------- nutrition: less often
+  - id: nut.less.sugary
+    area: nutrition
+    kind: action
+    list: less_often
+    text: Sugary drinks and sweets
+    examples: [fizzy drinks, sweetened juice drinks, sweets]
+    agreement: both
+    allergen_tags: []
+    source_id: who.diet.fact
+    source_url: https://www.who.int/news-room/fact-sheets/detail/healthy-diet
+    quoted_line: The consumption of free sugars should be limited to less than 10% of total daily energy intake
+    corroboration:
+      - source_id: dga.2025
+        source_url: https://realfood.gov/
+        quoted_line: Added sugars are not part of eating real foods and are not recommended.
+    suppressed_by: [gate.ed, gate.minor, gate.kidney]
+    checked_on: '2026-11-28'
+    review_due: '2027-11-28'
+    tier: 1
+    status: VERIFIED
+
+  - id: nut.less.processed
+    area: nutrition
+    kind: action
+    list: less_often
+    text: Highly processed snacks
+    examples: [crisps, packaged sweet snacks]
+    agreement: one_source
+    badge: one_source
+    signoff_required: true
+    allergen_tags: []
+    source_id: dga.2025
+    source_url: https://realfood.gov/
+    quoted_line: For the first time, the official guidance from the United States government is to avoid highly processed food.
+    suppressed_by: [gate.ed, gate.minor, gate.kidney]
+    checked_on: '2026-11-28'
+    review_due: '2027-11-28'
+    tier: 1
+    status: VERIFIED
+
+  - id: nut.less.salty
+    area: nutrition
+    kind: action
+    list: less_often
+    text: Very salty foods
+    examples: [salted snacks, processed meats, instant soups]
+    agreement: one_source
+    badge: one_source
+    signoff_required: true
+    allergen_tags: []
+    source_id: who.diet.fact
+    source_url: https://www.who.int/news-room/fact-sheets/detail/healthy-diet
+    quoted_line: In adults, salt intake should be limited to less than 5 grams per day (2 grams per day sodium).
+    suppressed_by: [gate.ed, gate.minor, gate.kidney]
+    checked_on: '2026-11-28'
+    review_due: '2027-11-28'
+    tier: 1
+    status: VERIFIED
+
+  # ---------------------------------------------------------------- sleep
+  - id: sleep.consistent_times
+    area: sleep
+    kind: action
+    text: Going to bed and getting up at about the same time
+    source_id: cdc.sleep
+    source_url: https://www.cdc.gov/sleep/about/index.html
+    quoted_line: Going to bed and getting up at the same time every day.
+    suppressed_by: [gate.minor]
+    checked_on: '2026-11-28'
+    review_due: '2027-11-28'
+    tier: 2
+    status: VERIFIED
+
+  - id: sleep.bedroom
+    area: sleep
+    kind: action
+    text: A quiet, relaxing and cool bedroom
+    source_id: cdc.sleep
+    source_url: https://www.cdc.gov/sleep/about/index.html
+    quoted_line: Keeping your bedroom quiet, relaxing, and at a cool temperature.
+    suppressed_by: [gate.minor]
+    checked_on: '2026-11-28'
+    review_due: '2027-11-28'
+    tier: 2
+    status: VERIFIED
+
+  - id: sleep.devices_off
+    area: sleep
+    kind: action
+    text: Screens and devices off before bed
+    source_id: cdc.sleep
+    source_url: https://www.cdc.gov/sleep/about/index.html
+    quoted_line: Turning off electronic devices at least 30 minutes before bedtime.
+    suppressed_by: [gate.minor]
+    checked_on: '2026-11-28'
+    review_due: '2027-11-28'
+    tier: 2
+    status: VERIFIED
+
+  - id: sleep.late_meals_alcohol
+    area: sleep
+    kind: action
+    text: Leave a gap between large meals or alcohol and bedtime
+    source_id: cdc.sleep
+    source_url: https://www.cdc.gov/sleep/about/index.html
+    quoted_line: Avoiding large meals and alcohol before bedtime.
+    suppressed_by: [gate.minor]
+    checked_on: '2026-11-28'
+    review_due: '2027-11-28'
+    tier: 2
+    status: VERIFIED
+
+  - id: sleep.caffeine_early
+    area: sleep
+    kind: action
+    text: Caffeine earlier in the day rather than afternoon or evening
+    source_id: cdc.sleep
+    source_url: https://www.cdc.gov/sleep/about/index.html
+    quoted_line: Avoiding caffeine in the afternoon or evening.
+    suppressed_by: [gate.minor]
+    checked_on: '2026-11-28'
+    review_due: '2027-11-28'
+    tier: 2
+    status: VERIFIED
+
+  - id: sleep.regular_exercise
+    area: sleep
+    kind: action
+    text: Regular exercise as part of a sleep-friendly routine
+    source_id: cdc.sleep
+    source_url: https://www.cdc.gov/sleep/about/index.html
+    quoted_line: Exercising regularly and maintaining a healthy diet.
+    suppressed_by: [gate.minor, gate.ed]
+    checked_on: '2026-11-28'
+    review_due: '2027-11-28'
+    tier: 2
+    status: VERIFIED
+
+  - id: sleep.duration_info
+    area: sleep
+    kind: information
+    text: Public guidance says adults generally need 7 or more hours.
+    source_id: aasm.2015
+    source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4434546/
+    quoted_line: Adults should sleep 7 or more hours per night on a regular basis to promote optimal health.
+    corroboration:
+      - source_id: cdc.sleep
+        source_url: https://www.cdc.gov/sleep/about/index.html
+        quoted_line: 7 or more hours
+    suppressed_by: [gate.minor]
+    checked_on: '2026-11-28'
+    review_due: '2027-11-28'
+    tier: 1
+    status: VERIFIED
+
+  - id: sleep.talk_to_provider
+    area: sleep
+    kind: signpost
+    text: Talk to your healthcare provider if you regularly have problems sleeping
+    source_id: cdc.sleep
+    source_url: https://www.cdc.gov/sleep/about/index.html
+    quoted_line: Talk to your healthcare provider if you regularly have problems sleeping
+    suppressed_by: [gate.minor]
+    checked_on: '2026-11-28'
+    review_due: '2027-11-28'
+    tier: 2
+    status: VERIFIED

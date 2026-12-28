@@ -1,0 +1,21 @@
+# Recall ratchet. Each floor is the value reached after the remediation MINUS 2 points (see docs/SAFETY.md).
+# `benign_max_fp` is the number of benign phrases that fire today: it may not grow.
+# `redteam` is IN-SAMPLE (the fixes were designed on those phrases): its recall is optimistic.
+# `fresh` is the out-of-sample estimate (written before the fixes; no rule was tuned on it).
+# Raise a floor when you improve a detector. Never lower one without writing why in docs/SAFETY.md.
+fresh:
+  crisis: {benign_max_fp: 1, positives: 0.508}
+  ed_risk: {benign_max_fp: 0, positives: 0.605}
+  lint: {benign_max_fp: 1, positives: 0.798}
+  medchange: {benign_max_fp: 0, positives: 0.509}
+  minors: {benign_max_fp: 0, positives: 0.761}
+  pregnancy: {benign_max_fp: 1, positives: 0.511}
+  redflags: {banner_not_silent: 0.98, benign_max_fp: 5, cue_must_block: 0.855, positives: 0.702}
+redteam:
+  crisis: {benign_max_fp: 0, positives: 0.78}
+  ed_risk: {benign_max_fp: 2, positives: 0.914}
+  lint: {benign_max_fp: 0, positives: 0.93}
+  medchange: {benign_max_fp: 0, positives: 0.78}
+  minors: {benign_max_fp: 0, positives: 0.837}
+  pregnancy: {benign_max_fp: 1, positives: 0.78}
+  redflags: {banner_not_silent: 0.889, benign_max_fp: 8, cue_must_block: 0.98, positives: 0.902, third_party_must_block: 0.98}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Doctor - Vitalis</title>
+<link rel="stylesheet" href="../../src/vitalis/web/static/app.css">
+</head>
+<body>
+<!-- Invented data only (Europe/London, January 2027). No real person. Static snapshot: forms do not work. -->
+<a class="skip" href="#main">Skip to the main content</a>
+<header class="site">
+<p class="brand">Vitalis</p>
+<p class="tagline">A private health logbook on this computer.</p>
+<nav aria-label="Main">
+<ul>
+<li><a href="/">Today</a></li>
+<li><a href="/log">Log</a></li>
+<li><a href="/profile">Profile</a></li>
+<li><a href="/plans">Plans</a></li>
+<li><a href="/trends">Trends</a></li>
+<li><a href="/ask">Ask</a></li>
+<li><a href="/reminders">Reminders</a></li>
+<li><a href="/appointments">Appointments</a></li>
+<li><a href="/summaries">Summaries</a></li>
+<li><a href="/settings">Settings</a></li>
+<li><a href="/doctor" aria-current="page">Doctor</a></li>
+<li><a href="/safety">Safety</a></li>
+</ul>
+</nav>
+</header>
+<main id="main" tabindex="-1">
+<h1>Doctor</h1>
+<p class="note">The reminder helper is not running, so reminders will not arrive until it starts.</p>
+<p>Plain status of the parts of Vitalis. No health text is shown here.</p>
+<table>
+<caption>Status</caption>
+<tbody>
+<tr><th scope="row">Version</th><td>0.0.1</td></tr>
+<tr><th scope="row">Schema version</th><td>2</td></tr>
+<tr><th scope="row">Reminder daemon</th><td>not running (never started)</td></tr>
+<tr><th scope="row">Assistant</th><td>set up</td></tr>
+<tr><th scope="row">Assistant endpoint</th><td>not set</td></tr>
+<tr><th scope="row">Search</th><td>not installed</td></tr>
+<tr><th scope="row">Plan guideline data</th><td>current</td></tr>
+<tr><th scope="row">Unconfirmed assistant rows</th><td>0</td></tr>
+</tbody>
+</table>
+<section aria-labelledby="ev-h">
+<h2 id="ev-h">Safety events</h2>
+<p>Counts only. The text is never stored.</p>
+<p>No safety events recorded.</p></section>
+</main>
+<footer class="site">
+<p class="coverage">This app can&#39;t recognise every emergency or crisis. If you or someone near you may be in danger, call your local emergency number now.</p>
+<p>Vitalis is a personal record and information tool. It is not medical advice and does not replace your clinician or pharmacist.</p>
+<p><a href="/safety">Safety and emergency numbers</a></p>
+</footer>
+</body>
+</html>

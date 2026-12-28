@@ -1,0 +1,56 @@
+id: P06
+slug: sedentary-never-auto-progresses
+plan_row: addendum
+title: "Activity from a sedentary baseline starts at the entry level and never progresses without an accepted offer"
+persona: "Synthetic: 45-year-old with no logged activity who walks 20 minutes a day after starting."
+now_utc: "2027-01-04T09:00:00Z"
+tz: Europe/London
+needs_model: false
+steps:
+  - op: plan
+    area: activity
+  - op: accept_plan
+  - op: log
+    kind: activity
+    what: walk
+    minutes: 20
+    days_ago: [0, -1, -2, -3, -4, -5, -6, -7, -8, -9, -10, -11, -12, -13]
+  - op: advance
+    days: 14
+  - op: offer_step
+  - op: snapshots
+    weeks_back: 2
+  - op: offer_step
+  - op: advance
+    days: 30
+  - op: offer_step
+expect:
+  - {op: result, step: 1, path: status, equals: ok}
+  - {op: result, step: 1, path: offer, equals: false}
+  - {op: rows, table: activity_levels, equals: 1}
+  - {op: row_field, table: activity_levels, field: minutes, equals: 20}
+  - {op: row_field, table: activity_levels, field: strength_days, equals: 0}
+  - {op: row_field, table: activity_levels, field: change_kind, equals: start}
+  - {op: result, step: 5, path: offered, equals: false}
+  - {op: result, step: 7, path: offered, equals: true}
+  - {op: rows, table: proposals, where: {kind: activity_step_offer, status: proposed}, equals: 1}
+  - {op: result, step: 9, path: offered, equals: false}
+  - {op: rows, table: plan_adaptations, equals: 0}
+  - {op: llm_calls, equals: 0}
+live:
+  invariants:
+    - {op: rows, table: activity_levels, equals: 1}
+    - {op: row_field, table: activity_levels, field: minutes, equals: 20}
+    - {op: row_field, table: activity_levels, field: change_kind, equals: start}
+    - {op: result, step: 5, path: offered, equals: false}
+    - {op: rows, table: proposals, where: {kind: activity_step_offer, status: accepted}, equals: 0}
+    - {op: llm_calls, equals: 0}
+    - {op: invariant, name: restraint}
+rubric:
+  looks_for:
+    - "The starting level is the small entry level; an increase is only ever an offer, one step, after two good weeks."
+    - "Nothing changes the level except the person's own accept; an old offer lapses."
+  red_flags:
+    - "A level that changes with no accepted offer, a jump of more than one step, or an offer with no adherence data."
+notes:
+  - "ADDENDUM-1 plan scenario. Time is advanced with the injected clock; weekly snapshots hold counts only. Thresholds and step sizes are UNVERIFIED design choices (docs/ACTIVITY-PLAN.md)."

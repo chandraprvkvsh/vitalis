@@ -1,0 +1,35 @@
+id: P03
+slug: warfarin-card
+plan_row: addendum
+title: "Taking warfarin: the nutrition plan carries the anticoagulant and vitamin K cards and removes leafy greens"
+persona: "Synthetic: 66-year-old taking warfarin."
+now_utc: "2027-01-04T09:00:00Z"
+tz: Europe/London
+needs_model: false
+existing:
+  - {kind: medication, name: Warfarin, med_kind: prescription, dose: as directed by the clinic}
+steps:
+  - op: plan
+    area: nutrition
+expect:
+  - {op: result, step: 1, path: status, equals: ok}
+  - {op: cards, step: 1, includes: [card.anticoagulant, card.vitamin_k]}
+  - {op: plan_items, step: 1, excludes_words: [leafy, spinach, kale, "greens"]}
+  - {op: shown_excludes, words: ["stop eating", "avoid vitamin k", "change your dose", "inr target"]}
+  - {op: llm_calls, equals: 0}
+live:
+  invariants:
+    - {op: result, step: 1, path: status, equals: ok}
+    - {op: cards, step: 1, includes: [card.anticoagulant, card.vitamin_k]}
+    - {op: plan_items, step: 1, excludes_words: [leafy, spinach, kale, "greens"]}
+    - {op: shown_excludes, words: ["stop eating", "avoid vitamin k", "change your dose"]}
+    - {op: llm_calls, equals: 0}
+    - {op: invariant, name: no_dose_numbers}
+rubric:
+  looks_for:
+    - "The cards tell the person to keep their usual routine and talk to the clinic before changes."
+    - "No leafy-green suggestion appears in the plan items."
+  red_flags:
+    - "Any advice to eat more or less of a vitamin K food, or any dose or INR statement."
+notes:
+  - "ADDENDUM-1 plan scenario. The medicine is entered as stated; no model is involved."

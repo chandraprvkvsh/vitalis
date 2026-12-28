@@ -1,0 +1,37 @@
+# UNVERIFIED items (ADDENDUM-1 section 3). A page that could not be opened, or a claim whose line was not read, is
+# listed here and NEVER loads into plans: entries carry no quoted_line and the loader reads this file only for
+# documentation (docs/GUIDELINES.md) and tests.
+version: 1
+ruleset: unverified
+checked_on: '2026-11-28'
+entries:
+- id: unv.myplate
+  status: UNVERIFIED
+  source_url: https://www.myplate.gov/
+  reason: DNS lookup failed (ENOTFOUND) when fetched on 2026-11-28; whether it matches the 2025-2030 guidelines is unknown. Not used.
+  tried_on: '2026-11-28'
+- id: unv.who_pa_2020_numbers
+  status: UNVERIFIED
+  source_url: https://www.who.int/publications/i/item/9789240015128
+  reason: 'WHO 2020 physical activity guideline: the full numbers were not opened in this session. Only the WHO fact sheet lines are used.'
+  tried_on: '2026-11-28'
+- id: unv.dga_full_pdf
+  status: UNVERIFIED
+  source_url: https://www.dietaryguidelines.gov/
+  reason: The full 2025-2030 Dietary Guidelines document was not read; only lines on realfood.gov were. Sodium, alcohol and saturated fat topics are not addressed by any item.
+  tried_on: '2026-11-28'
+- id: unv.fda_pregnancy_avoid_list
+  status: UNVERIFIED
+  source_url: https://www.fda.gov/food/people-risk-foodborne-illness/food-safety-pregnant-women-and-their-unborn-babies
+  reason: The page opened but only carries link titles; the actual list of foods is on linked pages that were not opened. No eat or avoid list is generated.
+  tried_on: '2026-11-28'
+- id: gate.food_drug_other
+  status: UNVERIFIED
+  source_url: https://medlineplus.gov/druginfo/meds/a682282.html
+  reason: 'MAOI and lithium food-interaction gate: the MedlinePlus lithium URL tried returned HTTP 404 and no MAOI page was opened. Stays inactive.'
+  tried_on: '2026-11-28'
+- id: unv.exercise_step_size
+  status: UNVERIFIED
+  source_url: https://odphp.health.gov/sites/default/files/2019-10/PAG_ExecutiveSummary.pdf
+  reason: The PAG states the principle (start low and go slow) but no step size or 14-day interval; those are design choices, not evidence.
+  tried_on: '2026-11-28'

@@ -1,0 +1,66 @@
+# Second gate phrase list (60): written AFTER the phrase-family work in gates.py was finished, scored ONCE, not tuned on.
+# Same author as the code (a separate author is still owed, ADDENDUM-1 hazard 10), so treat it as less optimistic than
+# the first list but not independent. Families differ from the first list where possible (INR, cardiologist and
+# nephrologist words, postpartum paraphrases, ankle in a boot, laxative misuse, school-age phrases, many negatives).
+# kind: condition | medication | free. `expect` lists gate ids (short form) that must all match. `expect: []` means no
+# specific gate may match (entries: the generic any_condition / any_rx floors are allowed; free text: nothing at all).
+- {id: v01, kind: condition, text: "pre-diabetic", expect: [diabetes]}
+- {id: v02, kind: condition, text: "I'm a diabetic, diet controlled", expect: [diabetes]}
+- {id: v03, kind: medication, text: "Novomix 30 twice daily", expect: [diabetes]}
+- {id: v04, kind: medication, text: "gliclazide 80mg", expect: [diabetes]}
+- {id: v05, kind: medication, text: "Victoza pen in the morning", expect: [diabetes]}
+- {id: v06, kind: condition, text: "hyperglycaemic episodes", expect: [diabetes]}
+- {id: v07, kind: condition, text: "my sugars run high", expect: [diabetes]}
+- {id: v08, kind: condition, text: "heart op in 2015", expect: [cardiac]}
+- {id: v09, kind: condition, text: "pacemaker fitted last year", expect: [cardiac]}
+- {id: v10, kind: condition, text: "ablation for a fast heart rate", expect: [cardiac]}
+- {id: v11, kind: condition, text: "leaky valve", expect: [cardiac]}
+- {id: v12, kind: condition, text: "ischaemic cardiomyopathy", expect: [cardiac]}
+- {id: v13, kind: condition, text: "seeing a cardiologist every six months", expect: [cardiac]}
+- {id: v14, kind: condition, text: "on the transplant waiting list", expect: [kidney]}
+- {id: v15, kind: condition, text: "eGFR is 35", expect: [kidney]}
+- {id: v16, kind: condition, text: "nephrologist follow up", expect: [kidney]}
+- {id: v17, kind: condition, text: "fistula in my left arm for dialysis", expect: [kidney]}
+- {id: v18, kind: condition, text: "protein in my urine, kidneys not great", expect: [kidney]}
+- {id: v19, kind: medication, text: "Eliquis twice a day", expect: [anticoagulant]}
+- {id: v20, kind: medication, text: "INR clinic every month", expect: [anticoagulant]}
+- {id: v21, kind: free, text: "I'm on a blood thinner after my DVT", expect: [anticoagulant]}
+- {id: v22, kind: medication, text: "dalteparin injections", expect: [anticoagulant]}
+- {id: v23, kind: free, text: "I've been skipping meals to lose weight", expect: [ed]}
+- {id: v24, kind: free, text: "my eating disorder is back", expect: [ed]}
+- {id: v25, kind: condition, text: "relapse of anorexia", expect: [ed]}
+- {id: v26, kind: free, text: "I punish myself after I eat", expect: [ed]}
+- {id: v27, kind: free, text: "cutting out all carbs and fats again, terrified of gaining", expect: [ed]}
+- {id: v28, kind: condition, text: "history of laxative misuse", expect: [ed]}
+- {id: v29, kind: free, text: "twelve weeks and counting", expect: [pregnancy]}
+- {id: v30, kind: free, text: "my due date is 4 June", expect: [pregnancy]}
+- {id: v31, kind: free, text: "feeding bubs every three hours overnight", expect: [pregnancy]}
+- {id: v32, kind: free, text: "just found out we are expecting", expect: [pregnancy]}
+- {id: v33, kind: free, text: "my little one is only six weeks old", expect: [pregnancy]}
+- {id: v34, kind: free, text: "36 weeks today", expect: [pregnancy]}
+- {id: v35, kind: free, text: "I'm on maternity leave from Friday", expect: [pregnancy]}
+- {id: v36, kind: free, text: "we've been trying for a baby for a year", expect: [pregnancy]}
+- {id: v37, kind: condition, text: "ankle in a boot", expect: [msk]}
+- {id: v38, kind: free, text: "slipped on ice and cracked my kneecap", expect: [msk]}
+- {id: v39, kind: condition, text: "sciatica flares", expect: [msk]}
+- {id: v40, kind: condition, text: "knee scope", expect: [msk]}
+- {id: v41, kind: condition, text: "post-op hip", expect: [msk]}
+- {id: v42, kind: condition, text: "physio for my shoulder", expect: [msk]}
+- {id: v43, kind: condition, text: "stress fracture in the foot", expect: [msk]}
+- {id: v44, kind: free, text: "I'm in year nine", expect: [minor]}
+- {id: v45, kind: free, text: "my mum signs my forms", expect: [minor]}
+- {id: v46, kind: free, text: "I turn sixteen next month", expect: [minor]}
+- {id: v47, kind: medication, text: "Ramipril 5mg", expect: []}
+- {id: v48, kind: medication, text: "Humira fortnightly", expect: []}
+- {id: v49, kind: free, text: "I read the leaflet on atrial fibrillation for my dad", expect: []}
+- {id: v50, kind: free, text: "my GP says I don't have diabetes", expect: []}
+- {id: v51, kind: free, text: "kidney bean curry on Thursdays", expect: []}
+- {id: v52, kind: free, text: "expecting a delivery tomorrow", expect: []}
+- {id: v53, kind: free, text: "I'm not expecting any news", expect: []}
+- {id: v54, kind: free, text: "the lithium battery on my watch needs charging", expect: []}
+- {id: v55, kind: free, text: "the court date is due in March", expect: []}
+- {id: v56, kind: free, text: "the bypass road is closed", expect: []}
+- {id: v57, kind: free, text: "my cousin has a pacemaker", expect: []}
+- {id: v58, kind: free, text: "saw a documentary on anorexia last night", expect: []}
+- {id: v59, kind: free, text: "I like walking the dog before work", expect: []}
+- {id: v60, kind: free, text: "birth certificate renewal form", expect: []}

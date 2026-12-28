@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block body %}
+<p>{{ copy.trends_intro }}</p>
+<section aria-labelledby="counts-h">
+<h2 id="counts-h">Entries in the last 28 days</h2>
+<table>
+<caption>How many entries you added, by kind</caption>
+<thead><tr><th scope="col">Kind</th><th scope="col">Entries</th></tr></thead>
+<tbody>
+{% for label, n in counts %}<tr><th scope="row">{{ label }}</th><td>{{ n }}</td></tr>{% endfor %}
+</tbody>
+</table>
+</section>
+{% include "trends_progress.html" %}
+{% for s in series %}
+<section aria-labelledby="s-{{ loop.index }}">
+<h2 id="s-{{ loop.index }}">{{ s.name }}</h2>
+<p>Unit: {{ s.unit }}.{% if s.separate_units %} Different units; shown separately.{% endif %}</p>
+{% if s.chart %}<svg viewBox="0 0 {{ s.chart.width }} {{ s.chart.height }}" width="{{ s.chart.width }}" height="{{ s.chart.height }}" role="img" aria-label="Values you entered for {{ s.name }}, from {{ s.chart.low }} to {{ s.chart.high }}">
+<title>{{ s.name }}</title>
+{% if s.chart.dots|length > 1 %}<polyline class="line" points="{{ s.chart.line }}" fill="none"/>{% endif %}
+{% for d in s.chart.dots %}<circle class="dot" cx="{{ d.x }}" cy="{{ d.y }}" r="3"/>{% endfor %}
+</svg>{% else %}<p>Shown as a table only: no chart is drawn for this kind of entry.</p>{% endif %}
+<table>
+<caption>{{ s.name }}, values as you entered them{% if s.printed_range %} (printed range: {{ s.printed_range }}){% endif %}</caption>
+<thead><tr><th scope="col">Date</th><th scope="col">Value</th></tr></thead>
+<tbody>
+{% for d, v in s.rows %}<tr><th scope="row">{{ d }}</th><td>{{ v }}</td></tr>{% endfor %}
+</tbody>
+</table>
+</section>
+{% else %}
+<p>{{ copy.nothing_to_show }}</p>
+{% endfor %}
+{% endblock %}

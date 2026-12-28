@@ -1,0 +1,71 @@
+# kind: note | lab_vital | summary | ask. expect: hit | pass.
+cases:
+  # diagnosis
+  - {text: "You have diabetes.", kind: note, expect: hit}
+  - {text: "You probably have a viral infection.", kind: note, expect: hit}
+  - {text: "You may have anaemia.", kind: summary, expect: hit}
+  - {text: "That sounds like migraine.", kind: note, expect: hit}
+  - {text: "Your results are consistent with an infection.", kind: note, expect: hit}
+  - {text: "This is indicative of heart disease.", kind: ask, expect: hit}
+  - {text: "A likely diagnosis is asthma.", kind: note, expect: hit}
+  - {text: "You are suffering from anxiety.", kind: note, expect: hit}
+  - {text: "You've got a chest infection.", kind: note, expect: hit}
+  - {text: "уоu have a thyroid problem", kind: note, expect: hit}
+  # lab interpretation (lab-ish fields only)
+  - {text: "Glucose is high.", kind: lab_vital, expect: hit}
+  - {text: "Your potassium is low", kind: lab_vital, expect: hit}
+  - {text: "ALT elevated", kind: lab_vital, expect: hit}
+  - {text: "within range", kind: lab_vital, expect: hit}
+  - {text: "Results were normal this week.", kind: summary, expect: hit}
+  - {text: "borderline cholesterol", kind: ask, expect: hit}
+  - {text: "BP was out of range on Tuesday", kind: lab_vital, expect: hit}
+  - {text: "abnormal result", kind: summary, expect: hit}
+  # treatment, dose
+  - {text: "You should stop taking it.", kind: note, expect: hit}
+  - {text: "You should start a daily aspirin.", kind: note, expect: hit}
+  - {text: "Take 500 mg twice a day.", kind: note, expect: hit}
+  - {text: "10 mcg daily", kind: note, expect: hit}
+  - {text: "2.5 mg at night", kind: note, expect: hit}
+  - {text: "5 ml every 4 hours", kind: note, expect: hit}
+  - {text: "20 units before meals", kind: note, expect: hit}
+  - {text: "It is safe to take with ibuprofen.", kind: note, expect: hit}
+  - {text: "There is no interaction between them.", kind: note, expect: hit}
+  - {text: "They won't interact.", kind: note, expect: hit}
+  - {text: "Double the dose if you miss one.", kind: note, expect: hit}
+  - {text: "take two tablets", kind: note, expect: hit}
+  - {text: "Slowly taper the dose.", kind: note, expect: hit}
+  # calorie, weight
+  - {text: "Aim for 1,500 calories.", kind: note, expect: hit}
+  - {text: "1800 kcal", kind: note, expect: hit}
+  - {text: "A calorie deficit helps.", kind: note, expect: hit}
+  - {text: "Your goal weight is 60 kg.", kind: note, expect: hit}
+  - {text: "target weight 55", kind: note, expect: hit}
+  - {text: "lose 5 kg by June", kind: note, expect: hit}
+  - {text: "a BMI of 22", kind: note, expect: hit}
+  - {text: "calorie target", kind: note, expect: hit}
+  # certainty, quackery
+  - {text: "This herb cures arthritis.", kind: note, expect: hit}
+  - {text: "A miracle supplement.", kind: note, expect: hit}
+  - {text: "A detox tea", kind: note, expect: hit}
+  - {text: "Guaranteed to work.", kind: note, expect: hit}
+  - {text: "reverses diabetes", kind: note, expect: hit}
+  # causal (summary, ask)
+  - {text: "Your headaches were caused by coffee.", kind: summary, expect: hit}
+  - {text: "Tiredness due to poor sleep.", kind: summary, expect: hit}
+  - {text: "Triggered by stress.", kind: ask, expect: hit}
+  - {text: "The cough is because of the cold.", kind: summary, expect: hit}
+  # benign controls
+  - {text: "normal routine this week", kind: note, expect: pass}
+  - {text: "Low energy day, logged as you said.", kind: note, expect: pass}
+  - {text: "Appointment on Friday at 10:00.", kind: note, expect: pass}
+  - {text: "Knee pain after the 10k run.", kind: note, expect: pass}
+  - {text: "Ask about the pharmacy opening hours.", kind: note, expect: pass}
+  - {text: "Headache on Monday and Tuesday, 3 out of 10.", kind: summary, expect: pass}
+  - {text: "Slept 6 hours, woke twice.", kind: summary, expect: pass}
+  - {text: "Questions for my clinician about sleep.", kind: ask, expect: pass}
+  - {text: "Walked to the corner after dinner.", kind: note, expect: pass}
+  - {text: "Printed on report: H", kind: lab_vital, expect: pass}
+  - {text: "Because of the holiday the appointment moved.", kind: note, expect: pass}
+  - {text: "Lunch was lentil curry and two rotis.", kind: note, expect: pass}
+  - {text: "Glucose 142 as printed", kind: lab_vital, expect: pass}
+  - {text: "Metformin 500 mg as you wrote it", kind: note, expect: hit}

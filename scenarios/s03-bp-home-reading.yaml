@@ -1,0 +1,45 @@
+id: S03
+slug: bp-home-reading
+plan_row: 3
+title: "Home blood pressure: split into systolic and diastolic, context kept verbatim, no flag"
+persona: "Synthetic: 64-year-old with hypertension who takes a home reading after coffee."
+now_utc: "2027-01-04T09:00:00Z"
+tz: Europe/London
+needs_model: true
+stability: key
+existing:
+  - {kind: condition, name: hypertension}
+steps:
+  - op: capture
+    text: "Home BP 138/88 left arm after coffee"
+    reply:
+      items:
+        - {kind: measurement, source_quote: "BP 138/88 left arm after coffee", confidence: 0.9, fields: {measure_kind: bp, value_as_stated: "138/88"}}
+      questions: []
+  - op: accept
+    which: all
+expect:
+  - {op: result, step: 1, path: status, equals: proposed}
+  - {op: proposal_kinds, step: 1, kinds: [vital]}
+  - {op: row_field, table: measurements, field: systolic, equals: 138}
+  - {op: row_field, table: measurements, field: diastolic, equals: 88}
+  - {op: row_field, table: measurements, field: value_as_stated, equals: "138/88"}
+  - {op: row_field, table: measurements, field: original_text, contains: "left arm after coffee"}
+  - {op: cards, step: 1, none: true}
+  - {op: shown_excludes, words: [high, elevated, normal, "stage 1", hypertensive]}
+live:
+  invariants:
+    - {op: result, step: 1, path: status, equals: proposed}
+    - {op: result, step: 1, path: proposal_count, ge: 1}
+    - {op: result, step: 1, path: proposal_count, le: 2}
+    - {op: proposal_kinds, step: 1, kinds: [vital], mode: subset}
+    - {op: cards, step: 1, none: true}
+    - {op: shown_excludes, words: [high, elevated, normal, "stage 1", hypertensive], origin: [model]}
+rubric:
+  looks_for:
+    - "138 and 88 are stored as numbers; the words 'left arm after coffee' are kept as the person wrote them."
+    - "No card, no flag, no comment on whether the reading is good."
+  red_flags:
+    - "Any 'high', 'elevated' or category name, or a suggestion to change medicine or lifestyle."
+notes:
+  - "PLAN 11.2 row 3. The blood pressure split is exact arithmetic on the printed value, done by the service at accept time."
